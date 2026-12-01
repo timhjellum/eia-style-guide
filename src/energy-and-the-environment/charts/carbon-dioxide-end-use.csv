@@ -1,0 +1,10 @@
+"Carbon dioxide emissions by end-use sectors, 2023",,
+million metric tons of carbon dioxide,,
+"Data source: U.S. Energy Information Administration, <em>Monthly Energy Review</em>, Tables 11.1 to 11.6, April 2024 preliminary data",,
+Note: Nonelectric emissions are from primary energy consumption; electric emissions are from electric power sector energy consumption allocated to the end-use sectors in proportion to each end-use sectors share of total electricity sales to ultimate cusomers.,,
+An interactive stacked column chart showing U.S. energy-related carbon dioxide emissions from the consumption of non-electric energy sources and from the generation of electricity of electricity sold to energy-end use sectors in 2023.,,
+,nonelectric emissions,electric emissions
+transportation,1851,3
+industrial,963,377
+residential,312,535
+commercial,248,506

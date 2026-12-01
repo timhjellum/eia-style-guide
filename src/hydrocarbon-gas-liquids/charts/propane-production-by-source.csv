@@ -1,0 +1,16 @@
+"U.S. propane production by source, 2013-2022",,
+million barrels per day,,
+"Data source: U.S. Energy Information Administration, <em>Petroleum Supply Annual</em>, August 2023",,
+,,
+An interactive stacked column chart showing amounts of U.S. propane production from petroleum refineries and natural gas processing plants in 2013 through 2022.,,
+,natural gas processing plants,petroleum refineries
+2013,0.823,0.284
+2014,0.985,0.306
+2015,1.144,0.283
+2016,1.166,0.307
+2017,1.236,0.307
+2018,1.401,0.301
+2019,1.589,0.288
+2020,1.682,0.264
+2021,1.744,0.278
+2022,1.871,0.283

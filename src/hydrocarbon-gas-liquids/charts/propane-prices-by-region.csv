@@ -1,0 +1,12 @@
+"Average monthly winter residential propane prices by region, 2018-2023",,,,
+dollars per gallon,,,,
+"Data source: U.S. Energy Information Administration, <em>Heating Oil and Propane Update</em>, March 2023",,,,
+Note: Prices are nominal prices and are retail delivered prices. Regions are Petroleum Administration for Defense Districts.,,,,
+An interactive line chart showing U.S. average monthly winter (October through March) residential propane prices by region in winters of 2018-2019 through 2022-2023.,,,,
+,Gulf Coast,East Coast,Rocky Mountain,Midwest
+Oct,3.06,3.00,2.49,1.82
+Nov,3.10,3.02,2.57,1.90
+Dec,3.13,3.05,2.64,1.93
+Jan,3.19,3.09,2.72,1.97
+Feb,3.25,3.14,2.78,2.03
+Mar,3.30,3.18,2.80,2.05

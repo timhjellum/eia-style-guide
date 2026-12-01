@@ -1,0 +1,17 @@
+@gradient-background: rgba(246, 246, 246, 1);
+
+
+<<<<<<< HEAD
+.gradient(@origin: 180deg, @color-1: rgba(254, 254, 254, 1), @stop-1: 0%, @color-2: rgba(253, 253, 253, 1), @stop-2: 50%, @color-3: rgba(244, 244, 244, 1), @stop-3: 90%, @color-4: rgba(238, 238, 238, 1), @stop-4: 100%) {
+    background-color: @color-4;
+    background: linear-gradient(@origin, @color-1 @stop-1, @color-2 @stop-2, @color-3 @stop-3, @color-4 @stop-4);
+    background-repeat: no-repeat;
+}
+
+//.gradient(180deg,rgba(254, 254, 254, 1) 0%, rgba(253, 253, 253, 1) 50%, rgba(244, 244, 244, 1) 90%, rgba(238, 238, 238, 1) 100%);
+=======
+.gradient (@origin: top, @fallback: @gradient-background, @stops) {
+    background-color: @fallback;
+    background: linear-gradient(@origin, @stops) @fallback no-repeat;
+}
+>>>>>>> ded9afb40c0e5479dd3a9681cad116aacbed8297

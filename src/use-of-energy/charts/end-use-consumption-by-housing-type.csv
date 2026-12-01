@@ -1,0 +1,12 @@
+"End-use consumption shares by types of U.S. homes, 2015",,,,,,
+percentage of total consumption,,,,,,
+"Data source: U.S. Energy Information Administration, <em>2015 Residential Energy Consumption Survey</em>",,,,,,
+Note: Shares are a percentage of annual site energy consumption. Site energy consumption excludes the losses in electricity generation and delivery.,,,,,,
+An interactive segmented bar chart showing U.S. energy end-use consumption by type of energy use by types of homes in 2015.,,,,,,
+,space heating,air conditioning,water heating,lighting,refrigeration,all other
+all homes,43,8,19,5,3,21
+single-family detached,46,8,17,5,3,21
+single-family attached,47,7,19,5,3,20
+"apartments, 2-4 units",39,5,27,5,3,21
+"apartments, 5+ units",25,7,32,7,5,24
+mobile homes,33,9,24,5,4,26

@@ -1,0 +1,1478 @@
+<<<<<<< HEAD
+:root {
+    --eia-blue-1: #9ed7f0;
+    --eia-blue-2: #73c5e9;
+    --eia-blue-3: #4db6e3;
+    --eia-blue-4: #26a6dd;
+    --eia-blue: #0096d7;
+    --eia-blue-6: #0080b7;
+    --eia-blue-7: #006997;
+    --eia-blue-8: #005376;
+    --eia-blue-9: #003952;
+    --eia-red-1: #dcb1b6;
+    --eia-red-2: #cc8f96;
+    --eia-red-3: #bf7079;
+    --eia-red-4: #b1525d;
+    --eia-red: #a33340;
+    --eia-red-6: #8b2b36;
+    --eia-red-7: #72242d;
+    --eia-red-8: #5a1c23;
+    --eia-red-9: #3e1318;
+    --eia-green-1: #c1d7b1;
+    --eia-green-2: #a6c68e;
+    --eia-green-3: #8eb670;
+    --eia-green-4: #75a751;
+    --eia-green: #5d9732;
+    --eia-green-6: #4f802b;
+    --eia-green-7: #416a23;
+    --eia-green-8: #33531c;
+    --eia-green-9: #233913;
+    --eia-yellow-1: #ffea9f;
+    --eia-yellow-2: #ffe074;
+    --eia-yellow-3: #ffd84e;
+    --eia-yellow-4: #ffcf28;
+    --eia-yellow: #ffc702;
+    --eia-yellow-6: #d9a902;
+    --eia-yellow-7: #b38b01;
+    --eia-yellow-8: #8c6d01;
+    --eia-yellow-9: #614c01;
+    --eia-orange-1: #ffc8aa;
+    --eia-orange-2: #ffb084;
+    --eia-orange-3: #ff9a62;
+    --eia-orange-4: #ff8541;
+    --eia-orange: #ff6f1f;
+    --eia-orange-6: #d95e1a;
+    --eia-orange-7: #b34e16;
+    --eia-orange-8: #8c3d11;
+    --eia-orange-9: #612a0c;
+    --eia-brown-1: #e6caae;
+    --eia-brown-2: #dbb28a;
+    --eia-brown-3: #d19d6a;
+    --eia-brown-4: #c7884a;
+    --eia-brown: #bd732a;
+    --eia-brown-6: #a16224;
+    --eia-brown-7: #84511d;
+    --eia-brown-8: #683f17;
+    --eia-brown-9: #482c10;
+    --eia-purple-1: #bdb5cc;
+    --eia-purple-2: #9f94b6;
+    --eia-purple-3: #8577a2;
+    --eia-purple-4: #6b598e;
+    --eia-purple: #513c7a;
+    --eia-purple-6: #453368;
+    --eia-purple-7: #392a55;
+    --eia-purple-8: #2d2143;
+    --eia-purple-9: #1f172e;
+    --eia-white: #ffffff;
+    --eia-grey-1: #e6e6e6;
+    --eia-grey-2: #cccccc;
+    --eia-grey-3: #b3b3b3;
+    --eia-grey-4: #999999;
+    --eia-grey: #808080;
+    --eia-grey-6: #666666;
+    --eia-grey-7: #4d4d4d;
+    --eia-grey-8: #333333;
+    --eia-grey-9: #191919;
+    --eia-black: #000000;
+
+
+
+    --eia-508-red-color: #892b36; //use shade(@eia-red, 16%). This yields #892b36
+
+
+    --eia-508-yellow-color: #876901; //shade 47% for the text/link color (yields #876901)
+    --eia-508-yellow-bg-color: #fff4cc; //tint 80% for the background (yields #fff4cc)
+
+    --eia-508-green-color: #467126; //use shade(@eia-green, 25%). This yields #467126
+    --eia-508-call-out-bg-color: #ededed;
+    --eia-508-dark-grey: var(--eia-grey-8);
+    --transparent: transparent;
+    --eia-508-link-color: #007eb5;
+    --eia-508-hover-underline-color: #007eb5;
+    --eia-508-focus-bg-color: #007eb5;
+
+    --eia-link-color: #007eb5;
+    --eia-dark-link-color: #003c57;
+    --eia-white: #fff;
+    //--eia-yellow: #ffd84e;
+    //--eia-green: #5d9732; // base color
+    --report-green: #5e9c30;
+
+    //--eia-red: #a33340; // base color
+    //--eia-yellow: #ffc702; // base color
+    //--eia-brown: #bd732a; // tan
+    //--eia-orange: #ff6f1f; // base color
+    //--eia-purple: #513c7a; // base color
+    // +++++
+    //--eia-white: rgb(255, 255, 255); // base color white
+    //--eia-black: rgb(0, 0, 0); // base color black
+    --eia-muted-blue: #66a0b9;
+    --eia-muted-green: #92a753;
+    --eia-muted-brown: #a27d33;
+    --eia-yellow-mono: #d0d0d0; // top swoosh
+    --eia-blue-mono: #6e6e6e; // top swoosh
+    --eia-dash-color: #d6d6d6;
+    --eia-divider-color: #d6d6d6;
+    --eia-table-highlight-color: #f7f7f7;
+
+    --eia-darker-blue: #003c57;
+    --eia-dark-blue: #003953;
+    --eia-light-blue: #76d5ff;
+
+    --eia-dark-green: #2a4b11;
+    --eia-light-green: #bed5ad;
+
+    --eia-dark-red: #410e14;
+    --eia-light-red: #daadb3;
+
+    --eia-dark-yellow: #806401;
+    --eia-light-yellow: #ffe99a;
+
+    --eia-light-orange: #ffddc5;
+    --eia-dark-orange: #de611c;
+
+    --eia-dark-purple: #362852;
+    --eia-light-purple: #b9b1ca;
+
+    --gradient-background: rgba(246, 246, 246, 1);
+    --eia-divider: #e3e5e6;
+    --button_green: #7da85b;
+    --eia-greyish-blue: #a9c1da;
+
+    --port-blue: #3380a2;
+    --eia-blue-module-background: #dff2fb;
+    --alert-background: #e8cccf;
+    --eia-date-light: #928b81;
+
+    // drop
+    --select-bg-color-inactive: var(--eia-white);
+    --select-bg-color-hover: var(--eia-white);
+    --select-bg-color-focus: var(--eia-white);
+
+    --select-border-inactive: 2px solid var(--eia-grey-8);
+    --select-border-hover: 2px solid var(--eia-blue);
+    --select-border-expanded: 2px solid var(--eia-link-color);
+
+    --select-color-inactive: #999;
+    --select-color-hover: var(--eia-black);
+
+    // drop: active state
+    --select-drop-active-color: var(--eia-white);
+    --select-drop-active-color-hover: var(--eia-white);
+    --select-drop-active-bg-color: var(--eia-link-color);
+    --select-drop-active-bg-color-hover: var(--eia-blue);
+
+    // tabs: active state
+    --select-tabs-active-color: var(--eia-black);
+    --select-tabs-active-color-hover: var(--eia-black);
+    --select-tabs-active-bg-color: var(--eia-white);
+    --select-tabs-active-bg-color-hover: var(--eia-white);
+
+    // drop: links
+    --select-drop-color: var(--eia-grey-8);
+    --select-drop-color-hover: var(--eia-blue);
+    --select-drop-bg-color-hover: rgba(var(--eia-blue), .1); //#f7f7f7;
+    --select-drop-bg-color: var(--eia-white);
+
+    // drop: arrow
+    --arrow-color-inactive: #666;
+    --arrow-color-hover: var(--eia-blue);
+    --arrow-color: var(--eia-link-color);
+
+    --select-border-radius: 4px;
+    --select-height: 36px;
+
+    --font-family: Jost, sans-serif;
+
+    --eia-tab-content-top: 4px solid var(--eia-light-grey-45);
+    --eia-tab-content-top-margin-top: -4px;
+
+    --eia-tab-color-active: #000;
+    --eia-tab-color-active-hover: var(--eia-blue);
+    --eia-tab-color-inactive: var(--eia-blue);
+    --eia-tab-color-inactive-hover: var(--eia-blue);
+
+    --eia-tab-border-color-inactive: var(--eia-blue);
+    --eia-tab-border-color-active: var(--eia-white);
+
+    --eia-tab-border-bottom-color-inactive: var(--eia-blue);
+    --eia-tab-border-bottom-color-active: var(--eia-white);
+
+    --eia-tab-border-width: 1px;
+    --eia-tab-border-bottom-width: 1px;
+
+    --eia-tab-background-color-inactive: var(--eia-white);
+    --eia-tab-background-color-active: var(--eia-white);
+    --eia-tab-border-width: 1px;
+    --eia-tab-border-bottom-width: 1px;
+    --eia-tab-border-bottom-margin: -1px;
+    --eia-tab-border-color: var(--eia-blue);
+
+
+
+
+
+    --default-page-width: 990px;
+    --header-height: 94;
+    --header-shrunk-height: 50;
+    --header-mobile-height: 40;
+    --search-panel-height: 40;
+    --header-full-wdth-height: 50;
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
+html {
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    //box-sizing: border-box;
+
+    a {
+        color: var(--eia-508-link-color);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--eia-508-link-color);
+            text-decoration: underline;
+        }
+    }
+}
+
+body {
+    font-size: var(--base-font-size);
+    font-weight: var(--400);
+    font-family: "Jost", sans-serif;
+    line-height: 1.1;
+}
+
+.nowrap {
+    white-space: preserve nowrap;
+}
+
+
+
+
+::marker {
+    font-size: var(--xsm);
+}
+
+
+/* moved to base
+p,
+ul,
+ol,
+pre,
+table,
+blockquote {
+    margin-top: 0.5em;
+    margin-bottom: 1.38888889em;
+    //font-size: var(--med);
+}
+
+ul ul,
+ol ol,
+ul ol,
+ol ul {
+    margin-top: 0em;
+    margin-bottom: 0em;
+}
+*/
+
+
+
+body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background-color: var(--eia-white);
+}
+
+.print-only {
+    display: none;
+}
+
+
+
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+/* ***** ***** ***** *****   anchors   ***** ***** ***** ***** */
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+
+a[name] {
+    vertical-align: top;
+}
+
+
+
+// these are iconic links only
+.downloadable-files {
+
+    a[href*=".com"],
+    a[href^="http:"],
+    a[href^="https:"] {
+        &:after {
+            margin: 0 8px 0 -6px;
+        }
+    }
+}
+
+a[href^="tel:"] {
+    color: var(--eia-508-dark-grey);
+    text-decoration: none;
+
+    &:hover {
+        color: var(--eia-508-dark-grey);
+        text-decoration: none;
+    }
+}
+
+
+
+//
+@media (max-width: 599px) {
+    a[href^="tel:"] {
+        color: var(--eia-508-link-color);
+        text-decoration: none;
+    }
+}
+
+
+
+
+
+
+.svg-container {
+    overflow: hidden;
+
+    .image-download {
+        margin-bottom: 0;
+    }
+}
+
+// 26px finalized
+h2 {
+    em {
+        &.sub-head {
+            font-size: var(--xsm); // 12 pixels
+        }
+    }
+}
+
+//0.75rem; } // finalized
+
+
+// finalized
+p {
+
+    margin: 0 0 1em;
+
+    &.foot {
+        font-weight: var(--700); // 700
+        margin-top: 1em;
+    }
+}
+
+[type=checkbox] {
+    accent-color: #0096d7;
+}
+
+p,
+li {
+    line-height: 1.4;
+}
+
+
+
+figure {
+    margin: 1em 40px;
+}
+
+pre {
+    font-family: monospace, monospace;
+    font-size: var(--base-font-size); // 1em;
+}
+
+a {
+    background-color: transparent;
+    -webkit-text-decoration-skip: objects;
+}
+
+abbr[title] {
+    border-bottom: none;
+    text-decoration: underline;
+    text-decoration: underline dotted;
+}
+
+
+details,
+menu {
+    display: block;
+}
+
+summary {
+    display: list-item;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.next,
+.previous {
+    font-size: var(--xsm); // 12 pixels
+    font-weight: var(--700); // 700
+}
+
+.previous {
+    &:before {
+        content: "\2039\00a0\Previous";
+    }
+}
+
+.next {
+    &:after {
+        content: "Next\00a0\203A";
+    }
+}
+
+
+
+.sticky-top {
+    position: sticky;
+    top: 80px;
+}
+
+
+.bottom {
+    align-items: flex-start;
+}
+
+
+
+
+
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+/* ***** ***** ***** **** global reset ***** ***** ***** ***** */
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+
+.vertical-align-bottom {
+    vertical-align: bottom;
+}
+
+.vertical-align-bottom td,
+.vertical-align-bottom th {
+    vertical-align: bottom;
+}
+
+.grey_side p:last-child {
+    border-bottom: none;
+}
+
+.ico.download:before {
+    display: inline-block !important;
+}
+
+.l-col.title-banner.bg-countries-big>div {
+    border: none !important;
+}
+
+.print-modal {
+    .fancybox__content {
+        width: 960px;
+        //height: 300px;
+    }
+}
+
+.fancybox-overlay {
+
+    .ui-widget,
+    .ui-state-default,
+    .ui-widget-content .ui-state-default,
+    .ui-state-active,
+    .ui-widget-content .ui-state-active {
+        border-width: 0px;
+        background-color: transparent;
+        background-image: none;
+        color: var(--eia-508-dark-grey);
+        outline: none;
+    }
+}
+
+
+
+.filtered-term {
+    display: block;
+    border-bottom: 1px solid shade(white, 16.8%);
+    padding: 1em 0 6px 0;
+    clear: both;
+    line-height: 1.5;
+    margin-bottom: 13px;
+    font-size: 1.875rem; // 30 pixels
+    color: var(--eia-508-dark-grey);
+}
+
+
+
+/*
+i {
+	font-style: normal;
+}
+*/
+//strong {
+//    font-weight: var(--700); // 700
+//}
+
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+/* ***** ***** ***** ***** base styles ***** ***** ***** ***** */
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+.print-version,
+.hide {
+    display: none;
+}
+
+/**
+* 1. Add the correct box sizing in Firefox.
+* 2. Show the overflow in Edge and IE.
+*/
+hr {
+    //	box-sizing: content-box; /* 1 */
+    //	height: 0; /* 1 */
+    overflow: visible;
+    /* 2 */
+    background: shade(white, 17%);
+    color: shade(white, 17%);
+    clear: both;
+    float: none;
+    width: 100%;
+    height: 1px;
+    margin: 1.45em 0;
+    border: none;
+
+    &.secondary {
+        background: var(--eia-blue);
+        color: var(--eia-blue);
+    }
+}
+
+
+
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+/* ***** ***** ***** *** force line-break ** ***** ***** ***** */
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+
+// this forces break
+// <span class="line-break">Data Tools, Apps,</span> <span class="line-break">and Maps</span>
+// Line will break after the Apps,
+
+span {
+    &.line-break {
+        display: inline-block;
+    }
+
+    &.highlight {
+        background: var(--eia-yellow);
+    }
+}
+
+.message-updated {
+    &:after {
+        content: ' - Updated';
+        display: inline;
+        font-weight: var(--700); // 700
+    }
+}
+
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+/* ***** ***** ***** **** responsiveness *** ***** ***** ***** */
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+
+
+
+.responsive-container {
+    //	margin:0;
+    //	display: inline-block;
+    //color: var(--eia-508-dark-grey); // was #858585;
+    //font-size: var(--xsm); // 12 pixels
+
+    .date {
+        display: inline-block;
+        color: var(--eia-508-dark-grey); // was #858585;
+    }
+
+    .label {
+        display: inline-block;
+        font-weight: var(--700); // 700
+        color: var(--eia-508-dark-grey); // was #858585;
+    }
+}
+
+/* this should go to base */
+/* this should go to base */
+/* this should go to base */
+.formats {
+    font-style: italic;
+
+    a {
+        display: inline-block;
+
+        .ico {
+            &:before {
+                display: inline-block;
+            }
+
+            span {
+                margin: 0 0 0 2px;
+            }
+        }
+    }
+}
+
+.release-schedule,
+.source {
+    font-style: italic;
+}
+
+div:not(:is(.l-body-wrapper, .source)) {
+    font-style: normal;
+}
+
+.normal {
+    font-style: normal;
+    color: var(--eia-508-dark-grey);
+}
+
+.release-date {
+    font-style: italic;
+    color: var(--eia-508-dark-grey); // was #999;
+}
+
+.pipe {
+    padding: 0 8px;
+    color: var(--eia-dash-color);
+}
+
+.pipe-alt {
+    padding: 0;
+    color: var(--eia-dash-color);
+}
+
+
+/* Scripting
+========================================================================== */
+
+/**
+* Add the correct display in IE 9-.
+*/
+
+canvas {
+    display: inline-block;
+}
+
+/**
+* Add the correct display in IE.
+*/
+
+template {
+    display: none;
+=======
+:root {
+    --eia-blue-1: #9ed7f0;
+    --eia-blue-2: #73c5e9;
+    --eia-blue-3: #4db6e3;
+    --eia-blue-4: #26a6dd;
+    --eia-blue: #0096d7;
+    --eia-blue-6: #0080b7;
+    --eia-blue-7: #006997;
+    --eia-blue-8: #005376;
+    --eia-blue-9: #003952;
+    --eia-red-1: #dcb1b6;
+    --eia-red-2: #cc8f96;
+    --eia-red-3: #bf7079;
+    --eia-red-4: #b1525d;
+    --eia-red: #a33340;
+    --eia-red-6: #8b2b36;
+    --eia-red-7: #72242d;
+    --eia-red-8: #5a1c23;
+    --eia-red-9: #3e1318;
+    --eia-green-1: #c1d7b1;
+    --eia-green-2: #a6c68e;
+    --eia-green-3: #8eb670;
+    --eia-green-4: #75a751;
+    --eia-green: #5d9732;
+    --eia-green-6: #4f802b;
+    --eia-green-7: #416a23;
+    --eia-green-8: #33531c;
+    --eia-green-9: #233913;
+    --eia-yellow-1: #ffea9f;
+    --eia-yellow-2: #ffe074;
+    --eia-yellow-3: #ffd84e;
+    --eia-yellow-4: #ffcf28;
+    --eia-yellow: #ffc702;
+    --eia-yellow-6: #d9a902;
+    --eia-yellow-7: #b38b01;
+    --eia-yellow-8: #8c6d01;
+    --eia-yellow-9: #614c01;
+    --eia-orange-1: #ffc8aa;
+    --eia-orange-2: #ffb084;
+    --eia-orange-3: #ff9a62;
+    --eia-orange-4: #ff8541;
+    --eia-orange: #ff6f1f;
+    --eia-orange-6: #d95e1a;
+    --eia-orange-7: #b34e16;
+    --eia-orange-8: #8c3d11;
+    --eia-orange-9: #612a0c;
+    --eia-brown-1: #e6caae;
+    --eia-brown-2: #dbb28a;
+    --eia-brown-3: #d19d6a;
+    --eia-brown-4: #c7884a;
+    --eia-brown: #bd732a;
+    --eia-brown-6: #a16224;
+    --eia-brown-7: #84511d;
+    --eia-brown-8: #683f17;
+    --eia-brown-9: #482c10;
+    --eia-purple-1: #bdb5cc;
+    --eia-purple-2: #9f94b6;
+    --eia-purple-3: #8577a2;
+    --eia-purple-4: #6b598e;
+    --eia-purple: #513c7a;
+    --eia-purple-6: #453368;
+    --eia-purple-7: #392a55;
+    --eia-purple-8: #2d2143;
+    --eia-purple-9: #1f172e;
+    --eia-white: #ffffff;
+    --eia-grey-1: #e6e6e6;
+    --eia-grey-2: #cccccc;
+    --eia-grey-3: #b3b3b3;
+    --eia-grey-4: #999999;
+    --eia-grey: #808080;
+    --eia-grey-6: #666666;
+    --eia-grey-7: #4d4d4d;
+    --eia-grey-8: #333333;
+    --eia-grey-9: #191919;
+    --eia-black: #000000;
+
+
+
+    --eia-508-red-color: #892b36; //use shade(@eia-red, 16%). This yields #892b36
+
+
+    --eia-508-yellow-color: #876901; //shade 47% for the text/link color (yields #876901)
+    --eia-508-yellow-bg-color: #fff4cc; //tint 80% for the background (yields #fff4cc)
+
+    --eia-508-green-color: #467126; //use shade(@eia-green, 25%). This yields #467126
+    --eia-508-call-out-bg-color: #ededed;
+    --eia-508-dark-grey: var(--eia-grey-8);
+    --transparent: transparent;
+    --eia-508-link-color: #007eb5;
+    --eia-508-hover-underline-color: #007eb5;
+    --eia-508-focus-bg-color: #007eb5;
+
+    --eia-link-color: #007eb5;
+    --eia-dark-link-color: #003c57;
+    --eia-white: #fff;
+    //--eia-yellow: #ffd84e;
+    //--eia-green: #5d9732; // base color
+    --report-green: #5e9c30;
+
+    //--eia-red: #a33340; // base color
+    //--eia-yellow: #ffc702; // base color
+    //--eia-brown: #bd732a; // tan
+    //--eia-orange: #ff6f1f; // base color
+    //--eia-purple: #513c7a; // base color
+    // +++++
+    //--eia-white: rgb(255, 255, 255); // base color white
+    //--eia-black: rgb(0, 0, 0); // base color black
+    --eia-muted-blue: #66a0b9;
+    --eia-muted-green: #92a753;
+    --eia-muted-brown: #a27d33;
+    --eia-yellow-mono: #d0d0d0; // top swoosh
+    --eia-blue-mono: #6e6e6e; // top swoosh
+    --eia-dash-color: #d6d6d6;
+    --eia-divider-color: #d6d6d6;
+    --eia-table-highlight-color: #f7f7f7;
+
+    --eia-darker-blue: #003c57;
+    --eia-dark-blue: #003953;
+    --eia-light-blue: #76d5ff;
+
+    --eia-dark-green: #2a4b11;
+    --eia-light-green: #bed5ad;
+
+    --eia-dark-red: #410e14;
+    --eia-light-red: #daadb3;
+
+    --eia-dark-yellow: #806401;
+    --eia-light-yellow: #ffe99a;
+
+    --eia-light-orange: #ffddc5;
+    --eia-dark-orange: #de611c;
+
+    --eia-dark-purple: #362852;
+    --eia-light-purple: #b9b1ca;
+
+    --gradient-background: rgba(246, 246, 246, 1);
+    --eia-divider: #e3e5e6;
+    --button_green: #7da85b;
+    --eia-greyish-blue: #a9c1da;
+
+    --port-blue: #3380a2;
+    --eia-blue-module-background: #dff2fb;
+    --alert-background: #e8cccf;
+    --eia-date-light: #928b81;
+
+    // drop
+    --select-bg-color-inactive: var(--eia-white);
+    --select-bg-color-hover: var(--eia-white);
+    --select-bg-color-focus: var(--eia-white);
+
+    --select-border-inactive: 2px solid var(--eia-grey-8);
+    --select-border-hover: 2px solid var(--eia-blue);
+    --select-border-expanded: 2px solid var(--eia-link-color);
+
+    --select-color-inactive: #999;
+    --select-color-hover: var(--eia-black);
+
+    // drop: active state
+    --select-drop-active-color: var(--eia-white);
+    --select-drop-active-color-hover: var(--eia-white);
+    --select-drop-active-bg-color: var(--eia-link-color);
+    --select-drop-active-bg-color-hover: var(--eia-blue);
+
+    // tabs: active state
+    --select-tabs-active-color: var(--eia-black);
+    --select-tabs-active-color-hover: var(--eia-black);
+    --select-tabs-active-bg-color: var(--eia-white);
+    --select-tabs-active-bg-color-hover: var(--eia-white);
+
+    // drop: links
+    --select-drop-color: var(--eia-grey-8);
+    --select-drop-color-hover: var(--eia-blue);
+    --select-drop-bg-color-hover: rgba(var(--eia-blue), .1); //#f7f7f7;
+    --select-drop-bg-color: var(--eia-white);
+
+    // drop: arrow
+    --arrow-color-inactive: #666;
+    --arrow-color-hover: var(--eia-blue);
+    --arrow-color: var(--eia-link-color);
+
+    --select-border-radius: 4px;
+    --select-height: 36px;
+
+    --font-family: Jost, sans-serif;
+
+    --eia-tab-content-top: 4px solid var(--eia-light-grey-45);
+    --eia-tab-content-top-margin-top: -4px;
+
+    --eia-tab-color-active: #000;
+    --eia-tab-color-active-hover: var(--eia-blue);
+    --eia-tab-color-inactive: var(--eia-blue);
+    --eia-tab-color-inactive-hover: var(--eia-blue);
+
+    --eia-tab-border-color-inactive: var(--eia-blue);
+    --eia-tab-border-color-active: var(--eia-white);
+
+    --eia-tab-border-bottom-color-inactive: var(--eia-blue);
+    --eia-tab-border-bottom-color-active: var(--eia-white);
+
+    --eia-tab-border-width: 1px;
+    --eia-tab-border-bottom-width: 1px;
+
+    --eia-tab-background-color-inactive: var(--eia-white);
+    --eia-tab-background-color-active: var(--eia-white);
+    --eia-tab-border-width: 1px;
+    --eia-tab-border-bottom-width: 1px;
+    --eia-tab-border-bottom-margin: -1px;
+    --eia-tab-border-color: var(--eia-blue);
+
+
+
+
+
+    --default-page-width: 990px;
+    --header-height: 94;
+    --header-shrunk-height: 50;
+    --header-mobile-height: 40;
+    --search-panel-height: 40;
+    --header-full-wdth-height: 50;
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
+html {
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    //box-sizing: border-box;
+
+    a {
+        color: var(--eia-508-link-color);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--eia-508-link-color);
+            text-decoration: underline;
+        }
+    }
+}
+
+body {
+    font-size: var(--base-font-size);
+    font-weight: var(--400);
+    font-family: "Jost", sans-serif;
+    line-height: 1.1;
+}
+
+.nowrap {
+    white-space: preserve nowrap;
+}
+
+
+
+
+::marker {
+    font-size: var(--xsm);
+}
+
+
+/* moved to base
+p,
+ul,
+ol,
+pre,
+table,
+blockquote {
+    margin-top: 0.5em;
+    margin-bottom: 1.38888889em;
+    //font-size: var(--med);
+}
+
+ul ul,
+ol ol,
+ul ol,
+ol ul {
+    margin-top: 0em;
+    margin-bottom: 0em;
+}
+*/
+
+
+
+body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background-color: var(--eia-white);
+}
+
+.print-only {
+    display: none;
+}
+
+
+
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+/* ***** ***** ***** *****   anchors   ***** ***** ***** ***** */
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+
+a[name] {
+    vertical-align: top;
+}
+
+
+
+// these are iconic links only
+.downloadable-files {
+
+    a[href*=".com"],
+    a[href^="http:"],
+    a[href^="https:"] {
+        &:after {
+            margin: 0 8px 0 -6px;
+        }
+    }
+}
+
+a[href^="tel:"] {
+    color: var(--eia-508-dark-grey);
+    text-decoration: none;
+
+    &:hover {
+        color: var(--eia-508-dark-grey);
+        text-decoration: none;
+    }
+}
+
+
+
+//
+@media (max-width: 599px) {
+    a[href^="tel:"] {
+        color: var(--eia-508-link-color);
+        text-decoration: none;
+    }
+}
+
+
+
+
+
+
+.svg-container {
+    overflow: hidden;
+
+    .image-download {
+        margin-bottom: 0;
+    }
+}
+
+// 26px finalized
+h2 {
+    em {
+        &.sub-head {
+            font-size: var(--xsm); // 12 pixels
+        }
+    }
+}
+
+//0.75rem; } // finalized
+
+
+// finalized
+p {
+
+    margin: 0 0 1em;
+
+    &.foot {
+        font-weight: var(--700); // 700
+        margin-top: 1em;
+    }
+}
+
+[type=checkbox] {
+    accent-color: #0096d7;
+}
+
+p,
+li {
+    line-height: 1.4;
+}
+
+
+
+figure {
+    margin: 1em 40px;
+}
+
+pre {
+    font-family: monospace, monospace;
+    font-size: var(--base-font-size); // 1em;
+}
+
+a {
+    background-color: transparent;
+    -webkit-text-decoration-skip: objects;
+}
+
+abbr[title] {
+    border-bottom: none;
+    text-decoration: underline;
+    text-decoration: underline dotted;
+}
+
+
+details,
+menu {
+    display: block;
+}
+
+summary {
+    display: list-item;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.next,
+.previous {
+    font-size: var(--xsm); // 12 pixels
+    font-weight: var(--700); // 700
+}
+
+.previous {
+    &:before {
+        content: "\2039\00a0\Previous";
+    }
+}
+
+.next {
+    &:after {
+        content: "Next\00a0\203A";
+    }
+}
+
+
+
+.sticky-top {
+    position: sticky;
+    top: 80px;
+}
+
+
+.bottom {
+    align-items: flex-start;
+}
+
+
+
+
+
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+/* ***** ***** ***** **** global reset ***** ***** ***** ***** */
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+
+.vertical-align-bottom {
+    vertical-align: bottom;
+}
+
+.vertical-align-bottom td,
+.vertical-align-bottom th {
+    vertical-align: bottom;
+}
+
+.grey_side p:last-child {
+    border-bottom: none;
+}
+
+.ico.download:before {
+    display: inline-block !important;
+}
+
+.l-col.title-banner.bg-countries-big>div {
+    border: none !important;
+}
+
+.print-modal {
+    .fancybox__content {
+        width: 960px;
+        //height: 300px;
+    }
+}
+
+.fancybox-overlay {
+
+    .ui-widget,
+    .ui-state-default,
+    .ui-widget-content .ui-state-default,
+    .ui-state-active,
+    .ui-widget-content .ui-state-active {
+        border-width: 0px;
+        background-color: transparent;
+        background-image: none;
+        color: var(--eia-508-dark-grey);
+        outline: none;
+    }
+}
+
+
+
+.filtered-term {
+    display: block;
+    border-bottom: 1px solid shade(white, 16.8%);
+    padding: 1em 0 6px 0;
+    clear: both;
+    line-height: 1.5;
+    margin-bottom: 13px;
+    font-size: 1.875rem; // 30 pixels
+    color: var(--eia-508-dark-grey);
+}
+
+
+
+/*
+i {
+	font-style: normal;
+}
+*/
+//strong {
+//    font-weight: var(--700); // 700
+//}
+
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+/* ***** ***** ***** ***** base styles ***** ***** ***** ***** */
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+.print-version,
+.hide {
+    display: none;
+}
+
+/**
+* 1. Add the correct box sizing in Firefox.
+* 2. Show the overflow in Edge and IE.
+*/
+hr {
+    //	box-sizing: content-box; /* 1 */
+    //	height: 0; /* 1 */
+    overflow: visible;
+    /* 2 */
+    background: shade(white, 17%);
+    color: shade(white, 17%);
+    clear: both;
+    float: none;
+    width: 100%;
+    height: 1px;
+    margin: 1.45em 0;
+    border: none;
+
+    &.secondary {
+        background: var(--eia-blue);
+        color: var(--eia-blue);
+    }
+}
+
+
+
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+/* ***** ***** ***** *** force line-break ** ***** ***** ***** */
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+
+// this forces break
+// <span class="line-break">Data Tools, Apps,</span> <span class="line-break">and Maps</span>
+// Line will break after the Apps,
+
+span {
+    &.line-break {
+        display: inline-block;
+    }
+
+    &.highlight {
+        background: var(--eia-yellow);
+    }
+}
+
+.message-updated {
+    &:after {
+        content: ' - Updated';
+        display: inline;
+        font-weight: var(--700); // 700
+    }
+}
+
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+/* ***** ***** ***** **** responsiveness *** ***** ***** ***** */
+/* ***** ***** ***** ***** ***** ***** ***** ***** ***** ***** */
+
+
+
+.responsive-container {
+    //	margin:0;
+    //	display: inline-block;
+    //color: var(--eia-508-dark-grey); // was #858585;
+    //font-size: var(--xsm); // 12 pixels
+
+    .date {
+        display: inline-block;
+        color: var(--eia-508-dark-grey); // was #858585;
+    }
+
+    .label {
+        display: inline-block;
+        font-weight: var(--700); // 700
+        color: var(--eia-508-dark-grey); // was #858585;
+    }
+}
+
+/* this should go to base */
+/* this should go to base */
+/* this should go to base */
+.formats {
+    font-style: italic;
+
+    a {
+        display: inline-block;
+
+        .ico {
+            &:before {
+                display: inline-block;
+            }
+
+            span {
+                margin: 0 0 0 2px;
+            }
+        }
+    }
+}
+
+.release-schedule,
+.source {
+    font-style: italic;
+}
+
+div:not(:is(.l-body-wrapper, .source)) {
+    font-style: normal;
+}
+
+.normal {
+    font-style: normal;
+    color: var(--eia-508-dark-grey);
+}
+
+.release-date {
+    font-style: italic;
+    color: var(--eia-508-dark-grey); // was #999;
+}
+
+.pipe {
+    padding: 0 8px;
+    color: var(--eia-dash-color);
+}
+
+.pipe-alt {
+    padding: 0;
+    color: var(--eia-dash-color);
+}
+
+
+/* Scripting
+========================================================================== */
+
+/**
+* Add the correct display in IE 9-.
+*/
+
+canvas {
+    display: inline-block;
+}
+
+/**
+* Add the correct display in IE.
+*/
+
+template {
+    display: none;
+>>>>>>> ded9afb40c0e5479dd3a9681cad116aacbed8297
+}

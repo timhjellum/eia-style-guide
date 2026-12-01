@@ -1,0 +1,10 @@
+"U.S. manufacturing total electricity consumption, purchases, and generation minus sales in selected years",,,
+million KWh,,,
+"Data source: U.S. Energy Information Administration, <em>Manufacturing Energy Consumption Survey</em>, selected years.",,,
+"An interactive column chart showing U.S. manufacturing total electricity consumption, purchases, and generation minus sales in selected years",,,
+,total consumption of electricity,purchases + transfers,generation - sales
+2002,963870,854888,108982
+2006,977422,854186,123236
+2010,845727,745248,100480
+2014,894015,790140,103876
+2018,894476,785413,109062

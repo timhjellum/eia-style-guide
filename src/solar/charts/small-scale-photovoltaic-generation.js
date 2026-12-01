@@ -1,0 +1,321 @@
+const creditsSizeAndPosition = require('../../includes/creditsSizeAndPosition');
+const csvParser = require('../../includes/csvParser');
+
+
+module.exports = function (Highcharts, map, appPath) {
+
+    const elementId = 'small-scale-photovoltaic-generation';
+	let units = '';
+    let mapData = Highcharts.geojson(map, 'map');
+
+    // Our own options definition as two different series, will populate the data in the complete callback
+    var seriesOptions = [
+        {
+            id: "rank1",
+            type: "map",
+            mapData : mapData,
+            allAreas: false,
+            keys: ["postal-code"],
+            joinBy: ['hc-a2', 'code'],
+            data: [],
+            mapData: mapData,
+			borderWidth: 0.5,
+            states: {
+                hover: {
+                    brightness: 0,
+					borderWidth: 1,
+					borderColor: Highcharts.eiaColors.darkGrey
+                }
+            },
+			
+            dataLabels: {
+                enabled: true,
+                formatter: function () {
+                    if (this.point.properties) {
+                        return this.point.properties['hc-a2'];
+                    }
+                    return this.point.options.ucName;
+                }
+            },
+            tooltip: {
+                valueSuffix: ''
+            }
+        },
+        {
+            type: 'mapline',
+            data: Highcharts.geojson(map, 'mapline'),
+            color: 'silver',
+            nullColor : 'silver',
+            lineWidth : 1,
+            showInLegend: false,
+			enableMouseTracking: false,
+            states : {
+                inactive : {
+                    enabled : false
+                }
+            }
+        }
+    ];
+
+    if ($('#' + elementId).length > 0) {
+        Highcharts.mapChart(elementId, {
+            chart: {
+                map: map,
+                spacingBottom: 25,
+                events: {
+                    load: creditsSizeAndPosition,
+                    redraw: creditsSizeAndPosition
+                }
+            },
+            mapView : {
+                insetOptions : {
+                    borderWidth : 1,
+                    borderColor : 'silver'
+                }
+            },
+			credits: {
+                enabled: false,
+                href: null,
+                style: {
+                    cursor: 'normal'
+                }
+            },
+			caption: {
+				verticalAlign: 'bottom',
+				useHTML: true,
+				margin: 0,
+				style: {
+					color: '#888',
+					fontSize: '11px'
+				},
+				x: 32,
+				y: 33
+			},
+            tooltip: {
+                enabled: true,
+                useHTML: true,
+                formatter: function () {
+                    var html = (this.point.name && this.point.nameCode) ? '<b>' + this.point.name + '</b><br/>' + this.point.nameCode : '';
+                    if (html !== '')
+                        return html
+                }
+            },
+            data: {
+                csvURL: appPath + '/solar/charts/' + elementId + '.csv',
+                startRow: 5,
+				firstRowAsNames: false,
+                complete: function (options) {
+                    var point;
+                    var i;
+
+                    for (i = 0; i < options.series[0].data.length; i++) {
+
+                        point = options.series[0].data[i];
+                        var pointValueString = Highcharts.numberFormat(point.value, 4) + ' ' + units;
+
+                        if (pointValueString) {
+                            seriesOptions[0].data.push({
+								code: point.name,
+								nameCode: "<span>" + pointValueString + "</span>",
+								value: point.value
+							});
+                        }
+
+                    }
+
+                    // replace series options parsed by Highcharts with our own options definition
+                    options.series = seriesOptions;
+
+                },
+                beforeParse: function (csv) {
+
+                    var parsedCSV = csvParser(csv);
+                    units = parsedCSV[1][0];
+                    this.chart.title.update({ text: parsedCSV[0][0] });
+					this.chart.legend.update({title: { text: parsedCSV[1][0] }});
+                    this.chart.caption.update({ text: parsedCSV[2][0] + '<br/>' + parsedCSV[3][0] });
+
+
+                    this.chart.update(
+                        {
+                            legend: {
+								title: {
+									text: parsedCSV[1][0]
+								},
+							},
+							accessibility: {
+								description: parsedCSV[4][0]
+							},
+                            exporting: {
+								allowHTML: true,
+                                menuItemDefinitions:
+                                {
+                                    label: {
+                                        text: '<a style="text-decoration:none; color: inherit;" href="' + this.chart.liveDataURL + '">Download data</a>'
+                                    }
+                                },
+                                buttons: {
+                                    contextButton: {
+                                        menuItems: ['printChart', 'separator', 'downloadPNG', 'downloadPDF', 'label']
+                                    }
+                                }
+                            }
+                        }
+                    );
+                    return csv;
+                }
+            },
+			colorAxis: {
+                dataClasses: [{
+                    color: '#FFF4CC',
+					to: 0.1
+                }, {
+                    color: '#FFDD67',
+					from: 0.1,
+					to: 1.0
+                }, {
+					color: Highcharts.eiaColors.yellow,
+                    from: 1.0,
+					to: 2.0
+                }, {
+					color: '#EFA26D',
+                    from: 2.0,
+					to: 10
+                }, {
+					color: '#E4640B',
+                    from: 10
+                }]
+            },
+            legend: {
+                align: 'center',
+                backgroundColor: 'white',
+                borderColor: 'white',
+                layout: 'horizontal',
+                symbolPadding: 10,
+				symbolRadius: 0,
+				valueDecimals: 2,
+				labelFormatter: function () {
+
+                    if (this.to === 0.1) {
+
+						return '< 0.1';
+                    }
+					else if (this.from >= 10) {
+						return ' > ' + Highcharts.numberFormat(this.from, 1);
+					}
+					else {
+						return Highcharts.numberFormat(this.from, 1) + ' - ' + Highcharts.numberFormat((this.to - 0.1), 1);
+					}
+                }
+            },
+			plotOptions: {
+				map: {
+					dataLabels: {
+						style: {
+							fontSize: '6.8px'
+						}
+					}
+				}
+			},
+			responsive: {
+				rules: [{
+					condition: {
+						maxWidth: 321
+					},
+					
+					chartOptions: {
+						chart: {
+							height: 380
+						},
+						title: {
+							margin: 5
+						},
+                        plotOptions: {
+                            map: {
+                                dataLabels: {
+                                    style: {
+                                        fontSize: '7px',
+                                        lineHeight: 7
+                                    }
+                                }
+                            }
+                        }
+					}
+				},
+				{
+					condition: {
+						minWidth: 322,
+						maxWidth: 400
+					},
+					
+					chartOptions: {
+						chart: {
+							height: 370
+						},
+						title: {
+							margin: 5
+						},
+                        plotOptions: {
+                            map: {
+                                dataLabels: {
+                                    style: {
+                                        fontSize: '8px',
+                                        lineHeight: 8
+                                    }
+                                }
+                            }
+                        }
+					}
+				},
+				{
+					condition: {
+						minWidth: 401,
+						maxWidth: 450
+					},
+					
+					chartOptions: {
+						chart: {
+							height: 400
+						},
+						title: {
+							margin: 5
+						},
+                        plotOptions: {
+                            map: {
+                                dataLabels: {
+                                    style: {
+                                        fontSize: '8px',
+                                        lineHeight: 8
+                                    }
+                                }
+                            }
+                        }
+					}
+				},
+				{
+					condition: {
+						minWidth: 451
+					},
+					
+					chartOptions: {
+						chart: {
+							height: '65%'
+						},
+						title: {
+							margin: 15
+						},
+						plotOptions: {
+							map: {
+								dataLabels: {
+									style: {
+										fontSize: '16px'
+									}
+								}
+							}
+						}
+					}
+				}]
+			}
+        });
+    }
+};

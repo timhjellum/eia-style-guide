@@ -1,0 +1,10 @@
+"Total energy consumption by end-use sector, 2023",,,
+quadrillion British thermal units,,,
+"Data source: U.S. Energy Information Administration, <em>Monthly Energy Review</em>, Tables 2.2 to 2.5, April 2024, preliminary data",,,
+"Note: Electrical system losses are energy losses associated with the generation, transmission, and distribution of the purchased electricity. ",,,
+"An interactive stacked column chart showing U.S. total energy consumption by amounts of primary energy, purchased electricity, and electrical system energy losses for each end-use sector in 2023.",,,
+,electrical system losses,purchased electricity,primary energy
+transportation,0.033,0.023,27.936
+industrial,5.026,3.497,22.563
+residential,7.133,4.963,6.334
+commercial,6.742,4.691,4.652

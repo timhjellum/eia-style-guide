@@ -1,0 +1,11 @@
+"Energy consumption per household, U.S. average and by census region in selected years",,,,
+million British thermal units,,,,
+"Data source: U.S. Energy Information Administration, <em>Residential Energy Consumption Survey</em> for indicated years",,,,
+"Note: Excludes losses in electricity generation and delivery, and consumption of wood fuels.",,,,
+"An interactive column chart showing U.S. residential energy consumption per household with the U.S. average and by Census region in selected years.",,,,
+,1980,1990,2001,2015
+U.S. average,114,98,92,77.1
+Northeast,138,120,107,94.4
+Midwest,141,122,117,94.3
+South,95,81,83,68.9
+West,84,78,70,59.9

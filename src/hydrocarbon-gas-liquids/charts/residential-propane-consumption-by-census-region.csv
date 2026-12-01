@@ -1,0 +1,9 @@
+"U.S. residential propane consumption by census regions, 2020",
+Total = 4.28 billion gallons,
+"Data source: U.S. Energy Information Administration, <em>2020 Residential Energy Consumption Survey</em>, Table CE4.1",
+,
+"An interactive pie chart showing the shares of total U.S. residential propane consumption by census region in 2020",
+South,936
+Midwest,1864
+Northeast,894
+West,586

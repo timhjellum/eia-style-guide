@@ -1,0 +1,17 @@
+Average winter residential heating oil prices and major price components,,,
+dollars per gallon,,,
+"Data source: U.S. Energy Information Administration, <em>Petroleum Marketing Monthly</em>, October 2022, and <em>Heating Oil and Propane Update</em>",,,
+"Note: Price components are based on the averages of composite refiner acquisition costs of crude oil, refiner wholesale heating oil prices, and residential heating oil prices in October through March.",,,
+An interactive stacked column chart showing average winter (October through March) residential heating oil prices and the major price components of the price in 2011 through 2021,,,
+winters,crude oil,refining,distribution and marketing
+2012-2013,2.36,0.71,0.97
+2013-2014,2.31,0.69,1.03
+2014-2015,1.45,0.59,1.12
+2015-2016,0.85,0.30,1.09
+2016-2017,1.15,0.34,1.04
+2017-2018,1.41,0.43,1.12
+2018-2019,1.39,0.59,1.26
+2019-2020,1.25,0.49,1.18
+2020-2021,1.18,0.23,1.06
+2021-2022,2.01,0.56,1.19
+average,1.54,0.49,1.11

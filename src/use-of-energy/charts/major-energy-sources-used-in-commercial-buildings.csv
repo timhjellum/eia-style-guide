@@ -1,0 +1,7 @@
+"Shares of major energy sources used in commercial buildings, 2012",
+"Data source: U.S. Energy Information Administration, <em>2012 Commercial Building Energy Consumption Survey: Energy Usage Summary</em>, Table 1, March 2016",
+"An interactive bar chart showing shares of major energy sources used in commercial buildings in 2012",
+electricity,0.61
+natural gas,0.32
+district heat,0.05
+fuel oil,0.02

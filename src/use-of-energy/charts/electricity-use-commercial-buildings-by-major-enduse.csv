@@ -1,0 +1,15 @@
+"Electricity use in U.S. commercial buildings by major end uses, 2012",
+"total = 1,243 billion kilowatthours (kWh) ",
+"Note: <em>All other</em> includes motors, pumps, air compressors, process equipment, backup electricity generation, and miscellaneous appliances and plug-loads.",
+"Data source: U.S. Energy Information Administration, <em>2012 Commercial Buildings Energy Consumption Survey</em>, Consumption and Expenditures, Table E5, May 2016",
+"An interactive column chart showing shares of electricity use in U.S. commercial buildings by major end uses in 2012",,
+lighting,212
+refrigeration,196
+ventilation,196
+cooling,185
+computers,119
+office equipment,50
+cooking,27
+space heating,25
+water heating,6
+all other,225

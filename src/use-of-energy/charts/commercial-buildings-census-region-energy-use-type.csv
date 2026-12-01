@@ -1,0 +1,10 @@
+"U.S. commercial buildings energy consumption by census region and major fuels, 2018",,,,
+trillion British thermal units,,,,
+"Data source: U.S. Energy Information Administration, 2018 Commercial Buildings Energy Consumption Survey, December 2022",,,,
+Note: The estimate of fuel oil consumption in the West does not meet minimum data quality thresholds.,,,,
+"A bar chart showing the consumption of electricity, natural gas, fuel oil, and district heat in units of trillion British thermal units in U.S. commercial buildings in the Northeast, West, Midwest, and South U.S. Census regions in 2018.",,,,
+,electricity,natural gas,fuel oil,district heat
+Northeast,646,425,69,87
+West,793,444,,39
+Midwest,1015,816,11,88
+South,1627,616,13,91

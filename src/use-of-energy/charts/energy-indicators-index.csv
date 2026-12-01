@@ -1,0 +1,11 @@
+Total energy consumption per dollar of real GDP index indicator for selected states and the District of Columbia in selected years,,,,,,,,
+index base year 2000,,,,,,,,
+"Data source: U.S. Energy Information Administration, State Energy Data System, as of June 2022",,,,,,,,
+Note: Index indicator is derived by dividing total annual energy consumption per dollar of real GDP in selected years by energy consumption per dollar of real GDP in 2000.,,,,,,,,
+"An interactive line chart showing a total consumption index indicator for Alaska, California, District of Columbia, Florida, Louisiana, Mississippi, Texas, and Wyoming in 2000, 2005, 2010, 2015, and 2020.",,,,,,,,
+State,Alaska,California,District of Columbia,Florida,Louisiana,Mississippi,Texas,Wyoming
+2000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+2005,0.9278,0.9097,0.8707,0.8549,0.7392,0.8586,0.8294,0.8749
+2010,0.6219,0.8086,0.7457,0.8785,0.7938,0.8274,0.7268,0.8666
+2015,0.5959,0.6860,0.6595,0.7997,0.7976,0.7638,0.6514,0.8050
+2020,0.6776,0.5591,0.5086,0.6688,0.8979,0.7362,0.6374,0.8922

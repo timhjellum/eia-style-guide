@@ -1,0 +1,22 @@
+Nuclear power plants use more of available generating capacity on an annual basis than other types of power plants,
+Note: Capacity is net summer capacity. Generation is from utility-scale generators. Hydro is conventional hydroelectric. Totals may not equal sum of components because of independent rounding.,
+"Data source: U.S. Energy Information Administration, <em>Electric Power Monthly</em>, February 2021, preliminary data",
+"Two side-by-side interactive pie charts showing U.S. electricity generation capacity and electricity generation by major fuel/energy sources in 2020",
+"Capacity, 2020",
+Total = 1.1 million megawatts,
+,
+natural gas,43
+coal,20
+other,21
+hydro,7
+nuclear,9
+,
+,
+"Generation, 2020",
+Total = 4.0 billion megawatthours,
+,
+natural gas,40
+coal,19
+other,13
+hydro,7
+nuclear,20

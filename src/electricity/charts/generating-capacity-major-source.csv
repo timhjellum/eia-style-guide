@@ -1,0 +1,12 @@
+"U.S. utility-scale electricity generating capacity by major energy source, 2025",,,,,,
+million kilowatts,,,,,,
+"Data source: U.S. Energy Information Administration, <em>Electric Power Monthly</em>, February 2026, preliminary data",,,,,,
+"Note: Utility scale includes power plants with at least 1,000 kilowatts of electricity generation capacity. Capacity is net summer capacity. Hydroelectric includes conventional and pumped-storage hydro. Petroleum includes petroleum liquids and petroleum coke. Other includes all other sources.",,,,,,
+An interactive column chart showing U.S. electricity generating capacity by major energy source in 2025.,,,,,,
+natural gas, nonhydro renewables, coal, hydroelectric, nuclear, petroleum and other,
+natural gas,512,,,,,
+nonhydro renewables,,323,,,,
+coal,,,170,,,
+hydroelectric,,,,103,,
+nuclear,,,,,98,
+petroleum and other,,,,,,74

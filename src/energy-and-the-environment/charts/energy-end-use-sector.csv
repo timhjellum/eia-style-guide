@@ -1,0 +1,10 @@
+"U.S. energy consumption by end-use sectors, 2023",,,
+quadrillion British thermal units,,,
+"Data source: U.S. Energy Information Administration, <em>Monthly Energy Review</em>, Table 2.1, April 2024, preliminary data",,,
+Note: Nonelectric is primary energy; electricity sales include energy content of electricity purchased from the electric power sector; electric system losses includes electrical system energy losses associated with the retail electricity purchases from the electric power sector.,,,
+"An interactive stacked column chart showing U.S. energy consumption from nonelectric (primary energy) sources and the energy content of electricity purchased from the electric power sector energy end-use sectors (transportation, industrial, residential, and commerical) in 2023.",,,
+,nonelectric,electricity purchases,electric system losses
+transportation,27.94,0.02,0.03
+industrial,22.56,3.50,5.03
+residential,6.33,4.96,7.13
+commercial,4.65,4.69,6.74

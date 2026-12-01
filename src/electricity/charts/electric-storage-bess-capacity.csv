@@ -1,0 +1,20 @@
+"U.S.  battery storage capacity in 2010 through 2022",,
+megawatts,,
+megawatthours,,
+"Data source: U.S. Energy Information Administration (EIA), <em>Annual Electric Generator Report</em> and <em>Preliminary Monthly Electric Generator Inventory</em> , February 2022",,
+"Note: MW is megawatts; MWh is megawatthours. Data are end-of-year operational nameplate capacities at installations with at least 1 MW nameplate power capacity.",,
+"A line chart showing the power capacity (in megawatts) and energy capacity (in megawatthours) of battery energy storage systems in the United States in 2010 through 2022.",,
+year,power capacity (MW),energy capacity (MWh)
+2010,4,4
+2011,17,17
+2012,65,56
+2013,10,2
+2014,26,16
+2015,153,83
+2016,198,255
+2017,122,270
+2018,222,507
+2019,170,459
+2020,491,573
+2021,3252,8437
+2022,8842,11105

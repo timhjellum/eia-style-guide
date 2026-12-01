@@ -1,0 +1,31 @@
+"U.S. biodiesel, renewable diesel, and other biofuels production, 2001-2025",,,
+billion gallons,,,
+"Data source: U.S. Energy Information Administration, <em>Monthly Energy Review</em>, July 2026",,,
+"Note: Other biofuels include renewable heating oil, renewable jet fuel (sustainable aviation fuel), renewable naphtha and gasoline, and other biofuels and biointermediates. Through 2020, also includes small amounts of biobutanol.",,,
+"A stacked column chart showing annual amounts of U.S. biodiesel, renewable diesel, and other biofuels production in 2001 through 2025.",,,
+,biodiesel,renewable diesel,other biofuels
+2001,0.009,,
+2002,0.011,,
+2003,0.014,,
+2004,0.028,,
+2005,0.091,,
+2006,0.25,,
+2007,0.49,,
+2008,0.678,,
+2009,0.516,,
+2010,0.343,,
+2011,0.968,0.062,
+2012,0.991,0.052,
+2013,1.36,0.113,
+2014,1.279,0.159,0.012
+2015,1.263,0.177,0.017
+2016,1.568,0.242,0.021
+2017,1.596,0.258,0.024
+2018,1.857,0.306,0.026
+2019,1.725,0.492,0.033
+2020,1.815,0.534,0.032
+2021,1.709,0.861,0.08
+2022,1.622,1.499,0.203
+2023,1.697,2.600,0.296
+2024,1.671,3.194,0.348
+2025,1.150,2.918,0.619

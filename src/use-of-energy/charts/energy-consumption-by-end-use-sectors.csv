@@ -1,0 +1,10 @@
+"Percentage share of total primary energy consumption by U.S. energy use sectors, 2023",
+Total = 93.59 quadrillion British thermal units,
+"Data source: U.S. Energy Information Administration, <em>Monthly Energy Review</em>, Tables 2.1a and 2.1b, April 2024, preliminary data",
+Note: Sum of individual percentages may not equal 100 because of independent rounding.,
+An interactive pie chart showing percentage shares of total U.S. primary energy consumption by energy use sectors in 2023.,
+electric power,34
+transportation,30
+industrial,24
+residential,7
+commercial,5

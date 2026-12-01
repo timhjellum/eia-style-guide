@@ -1,0 +1,221 @@
+ul {
+    li {
+        &.faqs {
+            .ico {
+                &.help {
+                    &:before {
+                        .controls-icon(12px, 12px);
+                        .icon-help(@fill-color: @eia-blue);
+                        background-position: 3px 1px;
+                    }
+
+
+                    position: relative;
+                    width: 16px;
+                    height: 16px;
+                    overflow: hidden;
+                    border-radius: 50%;
+                    border: 1px solid @eia-blue;
+                    top: 3px;
+                    margin-right: 4px;
+                }
+            }
+        }
+    }
+
+    &.icon-list {
+        li {
+            &.ico {
+
+                // FAQs page
+                &.email-complex-icon,
+                &.rss-complex-icon,
+                &.reports-icon {
+                    --icon-width: 20px;
+                    display: flex;
+                    width: 100%;
+                    a {
+                        width: ~"calc(100% - var(--icon-width))";
+						margin-left: .75em;
+                    }
+                }
+
+                &.rss-complex-icon {
+                    &:before {
+						.icon-rss-complex;
+                        .controls-icon(20px, 20px);
+                    }
+                }
+
+                &.email-complex-icon {
+                    &:before {
+                        .icon-email-complex;
+                        .controls-icon(20px, 20px);
+                    }
+                }
+
+                &.reports-icon {
+                    &:before {
+                        .icon-reports(@fill-color-lt: @eia-green);
+                        .controls-icon(20px, 20px);
+                    }
+                }
+
+                //&.automated-retrieval-policy {
+                &.pedro {
+                    &:before {
+                        .icon-bot-policy();
+                        .controls-icon(15px, 16px);
+                        float: left;
+                        background-size: 100%;
+                        height: 40px;
+                        width: 40px;
+                        margin: -5px 12px 0 0;
+                        position: relative;
+                    }
+                }
+
+                &.email {
+                    &:before {
+                        //.icon-email-simple();
+                        .controls-icon(15px, 16px);
+                        float: left;
+                        background-size: 100%;
+                        height: 40px;
+                        width: 40px;
+                        margin: -5px 12px 0 0;
+                        position: relative;
+                    }
+                }
+
+                &.rss {
+                    &:before {
+                        .controls-icon(15px, 16px);
+                        float: left;
+                        background-size: 100%;
+                        height: 40px;
+                        width: 40px;
+                        margin: -5px 12px 0 0;
+                        position: relative;
+                    }
+                }
+
+                &.reports {
+                    &:before {
+                        .controls-icon(15px, 16px);
+                        float: left;
+                        background-size: 100%;
+                        height: 40px;
+                        width: 40px;
+                        margin: -5px 12px 0 0;
+                        position: relative;
+                    }
+                }
+
+                &.calendar {
+                    &:before {
+                        .controls-icon(15px, 16px);
+                        float: left;
+                        background-size: 100%;
+                        height: 40px;
+                        width: 40px;
+                        margin: -5px 12px 0 0;
+                        position: relative;
+                    }
+                }
+
+                /*
+				&.pedro {
+					&:before {
+						//.icon-pedro;
+						.controls-icon(15px, 16px);
+						float: left;
+						background-size: 100%;
+						height: 40px;
+						width: 40px;
+						margin: -5px 12px 0 0;
+    					position: relative;
+					}
+				}
+				*/
+                &.faq {
+                    &:before {
+                        .controls-icon();
+                        float: left;
+                        background-size: 100%;
+                        height: 40px;
+                        width: 40px;
+                        margin: 0 12px 0 0;
+                        position: relative;
+                    }
+                }
+
+                &.radio {
+                    &:before {
+                        .controls-icon(15px, 16px);
+                        float: left;
+                        background-size: 100%;
+                        height: 40px;
+                        width: 40px;
+                        margin: -5px 12px 0 0;
+                        position: relative;
+                    }
+                }
+
+                &.webinar {
+                    &:before {
+                        .icon-webinar();
+                        .controls-icon(15px, 16px);
+                        float: left;
+                        background-size: 100%;
+                        height: 36px;
+                        width: 36px;
+                        margin: 0 12px 0 0;
+                        position: relative;
+                    }
+                }
+            }
+        }
+    }
+}
+
+li {
+    &.ico {
+        list-style: none;
+        margin: 0;
+        min-height: 15px; // same as icon
+        padding-bottom: 6px;
+    }
+}
+
+li,
+div,
+td {
+    &.ico {
+        margin: 0;
+
+        a[href] {
+            //display: table; this doesn't work of there's a (map) afterwards
+            //display: inline-block; // dont set: https://wwwdev.eia.gov/adaptive/tools/a-z/index.php?id=N
+            padding-left: 20px;
+        }
+
+        &.pdf,
+        &.xls,
+        &.json,
+        &.csv,
+        &.ppt,
+        &.html,
+        &.doc,
+        &.image,
+        &.interactive,
+        &.efile,
+        &.pedro {
+            position: relative;
+
+            &:before {
+                position: absolute;
+            }
+        }
+    }
+}

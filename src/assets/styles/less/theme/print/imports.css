@@ -1,0 +1,55 @@
+@media print and (color) {
+    * {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+}
+
+@media print {
+    @page {
+        margin: 1cm;
+    }
+
+
+    @import '../../base/mixins/tables';
+    @import '../../base/mixins/fonts';
+    @import '../../base/mixins/mixins';
+    @import '../../base/variables/colors';
+    @import '../../base/variables/font-family';
+    @import '../../base/variables/font-sizes';
+    @import '../../base/variables/font-styles';
+    @import '../../base/variables/responsive';
+    @import '../../base/tables';
+
+    @import "../../base/icons/icons-vars";
+    @import "../../base/icons/icons-mixins";
+    @import "../../base/icons/icons";
+    @import "../../base/icons/icons-list";
+    @import "../../base/icons/icons-file-type";
+    @import "../../base/icons/icons-social";
+    @import "../../base/icons/icons-header";
+    @import "../../base/icons/icons-logos";
+    @import "../../base/icons/icons-weekly";
+    @import "../../base/icons/icons-opendata";
+    @import '../../theme/tables/table-icons';
+    @import './accessibility';
+    @import "./accordion";
+    @import "./article";
+    @import './base';
+    @import "./contact";
+    @import "./dont-print";
+    @import "./header-preview";
+    @import "./header";
+    @import "./homepage";
+    @import "./layouts";
+    @import "./lists";
+    @import "./modules";
+    @import "./primary";
+    @import "./print-preview";
+    @import "./report-header";
+    @import "./reports";
+    @import "./secondary";
+    @import "./shared";
+    @import "./tables";
+}

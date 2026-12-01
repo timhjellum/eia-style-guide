@@ -1,0 +1,22 @@
+"Electricity and natural gas consumption in U.S. commercial buildings by principal building activity, 2018",,
+trillion British thermal units,,
+"Data source: U.S. Energy Information Administration, 2018 Commercial Buildings Energy Consumption Survey, December, 2022",,
+,,
+"A bar chart showing the amounts of electricity and natural gas (in trillion British thermal units) consumed in U.S. commercial buildings by the principal activity of the buildings in 2018.",,
+building activity,natural gas,electricity
+vacant ,10,16
+public order and safety ,47,73
+religious worship ,94,91
+outpatient health care,36,105
+service ,145,153
+food sales ,48,183
+food service ,151,207
+inpatient health care,170,222
+other ,48,239
+retail (other than mall) ,87,242
+public assembly ,216,298
+warehouse and storage ,199,325
+lodging ,224,342
+enclosed and strip malls ,247,373
+education,328,437
+office ,250,775

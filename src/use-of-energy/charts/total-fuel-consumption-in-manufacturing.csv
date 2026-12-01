@@ -1,0 +1,11 @@
+U.S. manufacturing energy consumption by major energy source in selected years,,,,,,,
+trillion British thermal units,,,,,,,
+"Data source: U.S. Energy Information Administration, <em>Manufacturing Energy Consumption Survey</em> for years indicated",,,,,,,
+Note: Includes fuel and nonfuel use. HGLs are hydrocarbon gas liquids. Biomass includes wood and wood processing residues including pulping/black liquor and agriculture residues. Fuel oils include distillate and residual fuels. All other energy includes all other combustible energy sources and non-combustible renewable energy sources.,,,,,,,
+"An interactive stacked column chart showing U.S. manufacturing energy consumption by major energy source in selected years",,,,,,,
+,natural gas, HGLs,net electricity,biomass,"coal, coke, and breeze",fuel oils,all other energy
+2002,6468,3070,2840,1362,2344,1621,4689
+2006,5911,2376,2851,1441,1705,1876,4737
+2010,5725,2057,2437,1393,1702,1248,3796
+2014,6412,2446,2600,1469,1578,722,3607
+2018,7320,2898,2591,1481,1119,616,3411

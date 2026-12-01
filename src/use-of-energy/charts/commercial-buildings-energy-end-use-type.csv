@@ -1,0 +1,20 @@
+U.S. commercial building energy consumption by building type and energy end use in 2018,,,,,,,,,,
+trillion British thermal units,,,,,,,,,,
+"Data source: U.S. Energy Information Administration, 2018 Commercial Buildings Energy Consumption Survey, December 21, 2022",,,,,,,,,,
+"Note: Building type is defined as the principal activity, which is the primary business, commerce, or function carried on in each building. Energy end use is energy consumption in the building.",,,,,,,,,,
+"A bar chart showing the amounts, in trillion British thermal units, of energy used by types energy end uses in each type of commercial building in the United States in 2018.",,,,,,,,,,
+building type,space heating,ventilation,lighting,cooling,cooking,refrigeration,water heating,computing,office equipment,other
+vacant,11,1,3,4,,,,,,7
+public order and safety ,45,9,18,14,4,3,16,4,1,18
+religious worship ,88,16,19,21,19,5,4,2,1,18
+food sales ,33,13,13,7,26,88,,,1,
+service ,166,16,49,22,1,4,,4,2,46
+other ,83,17,30,28,4,4,2,72,1,87
+food service ,44,23,15,25,144,56,26,1,2,29
+warehouse and storage ,208,24,80,52,1,36,7,8,2,111
+health care ,178,98,49,36,41,12,37,23,4,102
+public assembly ,277,28,37,96,22,19,6,7,3,88
+lodging ,108,87,50,41,76,27,111,8,3,87
+education,362,65,75,92,31,22,48,33,6,120
+mercantile ,238,116,141,71,100,71,61,21,7,126
+office ,325,214,131,81,16,22,16,85,14,191

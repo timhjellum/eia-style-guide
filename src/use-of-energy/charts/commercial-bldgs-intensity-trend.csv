@@ -1,0 +1,16 @@
+Energy intensity of major fuels in U.S. commercial buildings in selected years,,,
+thousand British thermal units per square foot of floorspace,,,
+"Data source: U.S. Energy Information Administration, Commercial Buildings Energy Consumption Survey",,,
+"Note: Major fuels include electricity, natural gas, fuel oil, and district heat.",,,
+"A line chart showing the energy use intensity in U.S. commercial buildings, in thousands of British thermal units per square foot of floorspace, for major fuels (electricity, natural gas, fuel oil, and distrcit heat), and for electricity and natural gas, in the years in which the EIA Commercial Buildings Energy Consumption Survey (CBECS) was conducted.",,,
+Survey year,all major fuels ,electricity,natural gas
+1979,114,44.2,71.4
+1983,97.5,44.1,61.6
+1986,85.5,42.3,46.2
+1989,91.6,45,50.4
+1992,80.9,39.2,48.3
+1995,90.5,45.7,51.7
+1999,85.1,47.1,44.4
+2003,91,50.7,43.3
+2012,80,50,38.3
+2018,70.4,43,34

@@ -1,0 +1,9 @@
+"U.S. utility-scale electricity generation capacity by major energy source, 1990, 2005, and 2025",,,,,
+million kilowatts,,,,,
+"Data source: U.S. Energy Information Administration, <em>Annual Energy Review 2011</em> and <em>Electric Power Monthly</em>, February 2026, preliminary data for 2025",,,,,
+"Note: Utility scale includes power plants with at least 1,000 kilowatts of electricity generation capacity. Capacity is net summer capacity. Hydroelectric includes conventional and pumped-storage hydro. Petroleum includes petroleum liquids and petroleum coke. Other includes all other sources.",,,,,
+"An interactive stacked column chart showing U.S. annual electricity generation capacity by major energy source in 1990, 2005, and 2025",,,,,
+,coal,natural gas,renewables,nuclear,petroleum and other
+1990,307,141,106,100,80
+2005,313,383,120,100,62
+2025,170,512,426,98,74
