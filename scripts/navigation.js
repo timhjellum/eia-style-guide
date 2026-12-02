@@ -36,6 +36,7 @@ class Navigation {
 				`--sub-nav-height-0${index}`,
 				`${height}`
 			);
+			navItem.style.setProperty("--sub-nav-height", `${height}`);
 			navItem.style.visibility = originalVisibility;
 			navItem.style.position = originalPosition;
 			navItem.style.display = originalDisplay;
@@ -57,12 +58,11 @@ class Navigation {
 		});
 		*/
 
-		document.getElementById("base").addEventListener("click", () => {
-			document.getElementById("base-sub-nav").classList.toggle("active");
-		});
-
-		document.getElementById("layouts").addEventListener("click", () => {
-			document.getElementById("layouts-sub-nav").classList.toggle("active");
+		document.querySelectorAll("#sidebar-nav > div > button").forEach((button) => {
+			button.addEventListener("click", () => {
+				const subNav = document.getElementById(`${button.id}-sub-nav`);
+				if (subNav) subNav.classList.toggle("active");
+			});
 		});
 	}
 

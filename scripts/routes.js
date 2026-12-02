@@ -1,26 +1,5 @@
-// 1. Centralized blueprint for all 50 pages grouped by your 5 topics
-const routeConfig = {
-	"/buttons/primary": {
-		title: "Primary Button",
-		topic: "base",
-		filePath: "./layouts/primary.js"
-	},
-	"/buttons/secondary": {
-		title: "Secondary Button",
-		topic: "base",
-		filePath: "./layouts//secondary.js"
-	},
-	"/forms/inputs": {
-		title: "Text Inputs",
-		topic: "layouts",
-		filePath: "./base/inputs.js"
-	},
-	"/forms/checkboxes": {
-		title: "Checkboxes",
-		topic: "layouts",
-		filePath: "./base/checkbox.js"
-	}
-};
+// 1. Pages come from the shared registry in pages.js
+import { routeConfig, firstPagePath } from "./pages.js";
 
 // 2. Build the Navigation Sidebar automatically
 function generateSidebar() {
@@ -46,12 +25,12 @@ function generateSidebar() {
 					</button><ul id="${topicName}-sub-nav" class="sub-nav">`;
 		pages.forEach((page) => {
 			sidebarHTML += `
-        <li><a href="${page.path}" class="nav-link" data-link data-path="${page.path}">
+        <li><a href="#${page.path}" class="nav-link" data-path="${page.path}">
           ${page.title}
         </a></li>
       `;
 		});
-		sidebarHTML += `</div>`;
+		sidebarHTML += `</ul></div>`;
 	}
 
 	sidebar.innerHTML = sidebarHTML;
@@ -87,10 +66,15 @@ async function renderPage(path) {
 	}
 
 	try {
-		const module = await import(pageInfo.filePath);
-		const page = module.default;
+		const loaded = await pageInfo.load();
+		const raw = loaded.default ?? loaded;
+		const page =
+			typeof raw === "string"
+				? { title: pageInfo.title, html: raw, css: "" }
+				: raw;
 
-		titleEl.textContent = page.title;
+		titleEl.textContent = page.title || pageInfo.title;
+		document.title = `${page.title || pageInfo.title} | EIA Pattern Library`;
 		codeEl.textContent = page.html.trim();
 
 		let shadow = sandbox.shadowRoot;
@@ -112,21 +96,19 @@ async function renderPage(path) {
 document.addEventListener("DOMContentLoaded", () => {
 	generateSidebar(); // <-- Generates the HTML menus automatically
 
-	// Render the initial route or fallback to your default
-	const defaultPath = Object.keys(routeConfig)[0] || "/landing/index";
-	renderPage(window.location.pathname || defaultPath);
+	renderCurrent();
 });
 
-// Keep your click and popstate event listeners exactly the same as before!
-document.addEventListener("click", (e) => {
-	if (e.target.matches("[data-link]")) {
-		e.preventDefault();
-		const targetPath = e.target.getAttribute("href");
-		window.history.pushState({}, "", targetPath);
-		renderPage(targetPath);
+// Pattern addresses live in the hash (template.html#/base/typography), so the sidebar links are
+// plain anchors and the back/forward buttons work without any server rewrites.
+function renderCurrent() {
+	const path = decodeURIComponent(window.location.hash.slice(1));
+	if (!routeConfig[path] && firstPagePath) {
+		// Not a pattern address: show the first pattern instead
+		window.location.replace(`#${firstPagePath}`);
+		return;
 	}
-});
+	renderPage(path);
+}
 
-window.addEventListener("popstate", () => {
-	renderPage(window.location.pathname);
-});
+window.addEventListener("hashchange", renderCurrent);

@@ -1,1 +1,0 @@
-<style><![CDATA[svg {background-color: #ffffff;} text {font-family: arial;}]]></style>

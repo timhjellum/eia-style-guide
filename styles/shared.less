@@ -379,7 +379,7 @@ nav {
 	&.active {
 		opacity: 1;
 		visibility: visible;
-		//height: calc(var(--sub-nav-height-00) * 1px);
+		height: calc(var(--sub-nav-height, 0) * 1px);
 		//height: 200px;
 		transition:
 			height 0.3s,
@@ -954,5 +954,20 @@ header {
 		&:hover {
 			padding: 1px 6px 2px 4px;
 		}
+	}
+}
+
+// Link back to the landing page, in the style guide header
+header .home-link {
+	position: absolute;
+	top: 0;
+	right: var(--spacing);
+	line-height: var(--header-height);
+	color: var(--color3);
+	font-weight: bold;
+	text-decoration: none;
+
+	&:hover {
+		color: var(--color2);
 	}
 }

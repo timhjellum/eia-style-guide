@@ -1,4 +1,5 @@
-import Lenis from "https://esm.sh/lenis@1.3.24";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 
 const lenis = new Lenis({
 	autoRaf: true

@@ -1,0 +1,243 @@
+// Template builder page (builder.html). Shares the landing look from home.less.
+@navy: #394263;
+@navy-dark: #303753;
+@cyan: #1bbae1;
+@muted: #6b7080;
+@eia-blue: #3b9eff;
+@eia-green: #29d97e;
+@radius: 0.75rem;
+
+// ---------- Top bar ----------
+.topbar {
+	background: @navy-dark;
+	color: #fff;
+	border-bottom: 3px solid;
+	border-image: linear-gradient(90deg, @eia-green, @eia-blue) 1;
+}
+
+.topbar__inner {
+	width: ~"min(72rem, 100% - 3rem)";
+	margin: 0 auto;
+	min-height: 4rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	padding: 0.75rem 0;
+}
+
+.topbar__brand {
+	color: #fff;
+	font-weight: 800;
+	font-size: 1.15rem;
+	text-decoration: none;
+
+	em {
+		font-style: normal;
+		color: @eia-green;
+	}
+}
+
+.topbar__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+
+	a {
+		color: rgba(255, 255, 255, 0.8);
+		text-decoration: none;
+		font-weight: 600;
+		padding: 0.25rem 0;
+		border-bottom: 2px solid transparent;
+
+		&:hover,
+		&[aria-current="page"] {
+			color: #fff;
+			border-bottom-color: @cyan;
+		}
+	}
+}
+
+// ---------- Layout ----------
+.builder__intro {
+	padding: 3.5rem 0 0.5rem;
+}
+
+.builder__grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+	align-items: start;
+
+	@media (min-width: 60em) {
+		grid-template-columns: 20rem 1fr;
+	}
+}
+
+// ---------- Form ----------
+.builder__form {
+	padding: 1.75rem;
+	background: #fff;
+	border-radius: @radius;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+	@media (min-width: 60em) {
+		position: sticky;
+		top: 1.5rem;
+	}
+}
+
+.field + .field {
+	margin-top: 1.5rem;
+}
+
+.field__label {
+	display: block;
+	margin-bottom: 0.4rem;
+	font-weight: 700;
+	color: @navy;
+}
+
+.field__input {
+	width: 100%;
+	padding: 0.7rem 0.85rem;
+	font: inherit;
+	color: inherit;
+	background: #fff;
+	border: 1px solid rgba(57, 66, 99, 0.25);
+	border-radius: 0.5rem;
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+
+	&:focus {
+		outline: none;
+		border-color: @cyan;
+		box-shadow: 0 0 0 3px fade(@cyan, 30%);
+	}
+}
+
+.field__note {
+	padding: 0.85rem 1rem;
+	background: fade(@cyan, 8%);
+	border-left: 3px solid @cyan;
+	border-radius: 0.5rem;
+	font-size: 0.9rem;
+
+	p {
+		margin: 0;
+	}
+	p + p {
+		margin-top: 0.4rem;
+	}
+	strong {
+		color: @navy;
+	}
+}
+
+.field__link {
+	color: @navy;
+	font-weight: 700;
+	text-decoration-color: @cyan;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 2px;
+
+	&:hover {
+		color: @cyan;
+	}
+}
+
+.field__hint {
+	margin: 0.4rem 0 0;
+	font-size: 0.85rem;
+	color: @muted;
+
+	strong {
+		color: @navy;
+	}
+}
+
+// ---------- Output ----------
+.builder__output {
+	min-width: 0;
+	background: @navy-dark;
+	border-radius: @radius;
+	overflow: hidden;
+}
+
+.builder__toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	padding: 1rem 1.25rem;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.builder__output-title {
+	margin: 0;
+	font-size: 1rem;
+	color: #fff;
+}
+
+.builder__actions {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.btn--small {
+	padding: 0.5rem 1.1rem;
+	font-size: 0.9rem;
+	border: 0;
+	cursor: pointer;
+	font-family: inherit;
+}
+
+.btn--ghost-dark {
+	color: #fff;
+	background: transparent;
+	box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+
+	&:hover {
+		background: rgba(255, 255, 255, 0.12);
+	}
+}
+
+.builder__code {
+	margin: 0;
+	padding: 1.25rem 1.5rem 1.5rem;
+	color: #e8ebf3;
+	overflow-x: auto;
+	tab-size: 4;
+
+	code {
+		background: none;
+		padding: 0;
+		font-size: 0.88rem;
+		line-height: 1.6;
+		white-space: pre;
+	}
+
+	mark {
+		background: fade(@eia-green, 22%);
+		color: #b9f5d4;
+		border-radius: 0.25em;
+		padding: 0 0.15em;
+
+		&.is-empty {
+			background: rgba(255, 255, 255, 0.1);
+			color: rgba(255, 255, 255, 0.55);
+			font-style: italic;
+		}
+	}
+}
+
+.builder__status {
+	min-height: 1.5rem;
+	margin: 0;
+	padding: 0 1.5rem 1rem;
+	font-size: 0.85rem;
+	color: @eia-green;
+}

@@ -1,9 +1,0 @@
-"U.S. utility-scale renewable electricity generation capacity by type, 1990, 2005, and 2025",,,,,,
-million kilowatts,,,,,,
-"Data source: U.S. Energy Information Administration, <em>Annual Energy Review 2011</em> and <em>Electric Power Monthly</em>, February 2026, preliminary data for 2025",,,,,,
-"Note: Utility scale includes power plants with at least 1,000 kilowatts of electricity generation capacity. Capacity is net summer capacity. Hydroelectric includes conventional and pumped-storage hydro. Petroleum includes petroleum liquids and petroleum coke. Other includes all other sources.",,,,,,
-"An interactive stacked column chart showing U.S. renewable electricity generation capacity by type in 1990, 2005, and 2025.",,,,,,
-,hydro-pumped storage,hydro-conventional,biomass,geothermal,wind,solar
-1990,19,74,8,3,2,0
-2005,21,78,2,2,9,0
-2025,23,80,11,3,158,151

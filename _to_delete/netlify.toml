@@ -1,0 +1,11 @@
+# "/" is index.html (the landing page). Any other address that isn't a real file,
+# like /base/color-palette, loads the pattern library frame.
+[[redirects]]
+  from = "/builder"
+  to = "/builder.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/template.html"
+  status = 200
