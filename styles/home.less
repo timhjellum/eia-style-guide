@@ -15,6 +15,17 @@ body {
 	min-height: 100%;
 }
 
+// No visible scrollbar on the landing and builder pages (the pattern library frame shows one)
+html {
+	scrollbar-width: none;
+}
+body {
+	-ms-overflow-style: none;
+}
+body::-webkit-scrollbar {
+	display: none;
+}
+
 body.landing {
 	font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	color: @ink;

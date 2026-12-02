@@ -194,9 +194,8 @@ a {
 
 .docked {
 	.main-container {
-		width: ~"calc(100vw - var(--width01))";
 		margin-left: var(--width01);
-		transition-property: width;
+		transition-property: margin-left;
 		transition-duration: 1s;
 		transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
 	}
@@ -218,12 +217,12 @@ a {
 	}
 }
 
+// Content column: in normal page flow, so the page scrolls with a regular scrollbar
 .main-container {
-	width: 100vw;
-	position: absolute;
-	top: 0;
-	right: 0;
-	transition-property: width;
+	position: relative;
+	min-height: 100vh;
+	margin-left: 0;
+	transition-property: margin-left;
 	transition-duration: 1s;
 	transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -269,8 +268,13 @@ nav {
 nav {
 	background-color: var(--color3);
 	color: var(--color0);
-	height: var(--height08);
-	position: absolute;
+	// Fixed to the window: stays put while the content scrolls, and scrolls on its own if it's long
+	position: fixed;
+	top: 0;
+	left: 0;
+	height: 100vh;
+	overflow-y: auto;
+	overscroll-behavior: contain;
 	width: var(--width01);
 	z-index: 2;
 	transform: translateX(-260px);
