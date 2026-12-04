@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Icons | EIA Pattern Library</title>
+
+	<!-- EIA's global stylesheet draws the icons. The page detects them and swaps out the placeholders. -->
+	<link rel="stylesheet" href="https://www.eia.gov/global/styles/global.min.css" />
+
+	<!-- Page styles, the gallery script and highlight.js are added by webpack (icons-gallery.js) -->
+</head>
+
+<body>
+	<div class="summary">
+		<ul class="wrap stats">
+			<li><strong id="total-count">0</strong>icons</li>
+			<li><strong id="set-count">0</strong>sets</li>
+			<li><strong>1</strong>click to copy</li>
+		</ul>
+	</div>
+
+	<div class="toolbar">
+		<div class="wrap">
+			<div class="search" role="search">
+				<label class="sr-only" for="icon-search">Search icons by name</label>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+				<input id="icon-search" type="search" placeholder="Search icons…" autocomplete="off" />
+				<kbd>/</kbd>
+			</div>
+			<div class="chips" id="filters" role="group" aria-label="Filter by icon set">
+				<button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+			</div>
+			<p class="toolbar__status" id="shown-count" aria-live="polite"></p>
+		</div>
+	</div>
+
+	<main class="wrap">
+		<div class="required-css" id="required-css">
+			<h2>How the icon markup works</h2>
+			<ol class="required-css__points">
+				<li>
+					<strong>The icon</strong> comes from <code>class="ico NAME"</code>. EIA's stylesheet draws it, and screen
+					readers skip it.
+				</li>
+				<li>
+					<strong>The screen-reader text</strong> (<code>&lt;span class="sr-only"&gt;</code>) is
+					<strong>required</strong>. It's read aloud but never shown, so say what the link does, such as
+					"Download the 2026 coal report (PDF)".
+				</li>
+				<li>
+					<strong>The visible label</strong> (<code>&lt;span aria-hidden="true"&gt;</code>) is optional and hidden by
+					default. Change <code>--label: none</code> to <code>--label: inline</code> to show it after the icon.
+					<code>aria-hidden</code> keeps screen readers from reading it twice.
+				</li>
+			</ol>
+			<p class="required-css__note">These rules in the site stylesheet make it work:</p>
+			<pre><code class="language-css">/* Screen-reader-only text (REQUIRED inside every .ico link) */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* Visible label after an icon: hidden unless style="--label: inline" */
+.ico &gt; span[aria-hidden="true"] {
+	display: var(--label, none);
+}</code></pre>
+		</div>
+		<p class="notice" id="stylesheet-notice" hidden>
+			Previews are placeholders: EIA's icon stylesheet didn't load. Check the <code>global.min.css</code> link in the
+			<code>&lt;head&gt;</code>; each card switches to the real icon once it loads.
+		</p>
+
+		<div id="icon-sections"></div>
+
+		<p class="empty" id="no-results" hidden>No icons match that search.</p>
+	</main>
+
+	<p class="sr-only" id="live-region" aria-live="polite"></p>
+
+</body>
+</html>

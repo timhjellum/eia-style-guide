@@ -60,7 +60,13 @@ const config = {
 				type: 'asset/source',
               },
 			{
+				// "file.css?raw" imports the CSS as a string, to inject into a shadow root
+				resourceQuery: /raw/,
+				type: 'asset/source',
+			},
+			{
 				test: /\.css$/i,
+				resourceQuery: { not: [/raw/] },
 				sideEffects: true, // keep CSS imports from packages marked sideEffects:false (e.g. lenis)
 				use: [stylesHandler, 'css-loader', 'less-loader'],
       },

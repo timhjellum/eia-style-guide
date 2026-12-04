@@ -1,6 +1,26 @@
 // 1. Pages come from the shared registry in pages.js
 import { routeConfig, firstPagePath } from "./pages.js";
 
+// Page scripts: a pattern page's own <script> never runs (it's injected as HTML into a
+// shadow root). A page that needs JavaScript adds data-page-script="NAME" to an element;
+// the module below is loaded and called with the page's shadow root.
+const pageScripts = {
+	"icons-gallery": () => import("./page-scripts/icons-gallery.js"),
+};
+
+function runPageScripts(shadow) {
+	shadow.querySelectorAll("[data-page-script]").forEach((el) => {
+		const load = pageScripts[el.dataset.pageScript];
+		if (!load) {
+			console.warn("No page script named", el.dataset.pageScript);
+			return;
+		}
+		load()
+			.then((module) => module.default(shadow))
+			.catch((error) => console.error("Page script failed:", el.dataset.pageScript, error));
+	});
+}
+
 // 2. Build the Navigation Sidebar automatically
 function generateSidebar() {
 	const sidebar = document.getElementById("sidebar-nav");
@@ -86,6 +106,7 @@ async function renderPage(path) {
       <style>${page.css}</style>
       <div>${page.html}</div>
     `;
+		runPageScripts(shadow);
 	} catch (error) {
 		console.error("Failed to load pattern page:", error);
 		titleEl.textContent = "Error Loading Page";
