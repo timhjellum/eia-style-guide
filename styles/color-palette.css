@@ -1,0 +1,317 @@
+/* ==========================================================================
+   Base > Color Palette page
+   Injected into the preview's shadow root by scripts/page-scripts/color-palette.js.
+   The swatches show EIA's colors (--eia-*, from styles/eia-palette.less); the page
+   around them uses the library's own colors, like the doc pages (pg-doc.css).
+   ========================================================================== */
+:host {
+	--pg-ink: #1f2433;
+	--pg-heading: #303753;
+	--pg-muted: #5f6577;
+	--pg-accent: #1bbae1;
+	--pg-line: #e3e6ee;
+	--pg-code-bg: #f0f2f7;
+	--pg-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--pg-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+	/* Shows through transparent swatches */
+	--pg-checker: repeating-conic-gradient(#e6e8ee 0% 25%, #fff 0% 50%) 0 0 / 12px 12px;
+}
+
+.pg-palette,
+.pg-palette *,
+.pg-palette *::before,
+.pg-palette *::after {
+	box-sizing: border-box;
+}
+
+.pg-palette {
+	color: var(--pg-ink);
+	font-family: var(--pg-sans);
+	font-size: 1rem;
+	line-height: 1.6;
+	padding-bottom: 2rem;
+}
+
+.pg-palette code {
+	background: var(--pg-code-bg);
+	border-radius: 4px;
+	font-family: var(--pg-mono);
+	font-size: 0.875em;
+	padding: 0.1em 0.35em;
+}
+
+.pg-palette :focus-visible {
+	outline: 3px solid var(--pg-accent);
+	outline-offset: 2px;
+}
+
+/* ---------- Intro and copy format ---------- */
+.pg-palette__bar {
+	align-items: flex-end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 2rem;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+}
+
+.pg-palette__intro {
+	margin: 0;
+	max-width: 70ch;
+}
+
+.pg-palette__format {
+	border: 1px solid var(--pg-line);
+	border-radius: 999px;
+	display: inline-flex;
+	padding: 3px;
+}
+
+.pg-palette__format button {
+	background: none;
+	border: 0;
+	border-radius: 999px;
+	color: var(--pg-muted);
+	cursor: pointer;
+	font: 600 0.8125rem/1 var(--pg-sans);
+	padding: 0.55em 1em;
+}
+
+.pg-palette__format button[aria-pressed="true"] {
+	background: var(--pg-heading);
+	color: #fff;
+}
+
+/* ---------- Groups ---------- */
+.pg-palette__group {
+	margin-top: 2.5rem;
+}
+
+.pg-palette__group h2 {
+	border-bottom: 1px solid var(--pg-line);
+	color: var(--pg-heading);
+	font-size: 1.5rem;
+	line-height: 1.25;
+	margin: 0 0 0.25rem;
+	padding-bottom: 0.3em;
+}
+
+.pg-palette__note {
+	color: var(--pg-muted);
+	margin: 0.5rem 0 1rem;
+	max-width: 70ch;
+}
+
+/* ---------- Ramps: one row of nine per color ---------- */
+.pg-ramp {
+	align-items: center;
+	display: grid;
+	gap: 0.75rem;
+	grid-template-columns: 5.5rem 1fr;
+	margin-bottom: 0.75rem;
+}
+
+.pg-ramp__name {
+	color: var(--pg-heading);
+	font-weight: 700;
+}
+
+.pg-ramp__steps {
+	container-type: inline-size;
+	display: grid;
+	gap: 4px;
+	grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.pg-step {
+	background: var(--pg-checker);
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+	font-family: var(--pg-sans);
+	min-height: 4.5rem;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+	transition: transform 0.12s;
+}
+
+.pg-step:hover {
+	transform: translateY(-2px);
+}
+
+.pg-step__fill {
+	align-content: space-between;
+	background: var(--swatch);
+	color: var(--swatch-text);
+	display: grid;
+	height: 100%;
+	inset: 0;
+	padding: 0.45rem 0.5rem;
+	position: absolute;
+	text-align: left;
+}
+
+.pg-step__label {
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.pg-step__hex {
+	font-family: var(--pg-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+/* The base color (step 5) gets a ring, like the source palette's outline */
+.pg-step.is-base {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--pg-heading);
+}
+
+/* ---------- Named colors: cards ---------- */
+.pg-cards {
+	display: grid;
+	gap: 0.75rem;
+	grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.pg-card {
+	background: #fff;
+	border: 1px solid var(--pg-line);
+	border-radius: 8px;
+	color: inherit;
+	cursor: pointer;
+	display: grid;
+	font: inherit;
+	grid-template-columns: 3rem 1fr;
+	gap: 0.75rem;
+	padding: 0.6rem;
+	text-align: left;
+	transition: border-color 0.12s, box-shadow 0.12s;
+	width: 100%;
+}
+
+.pg-card:hover {
+	border-color: #c9cedb;
+	box-shadow: 0 2px 8px rgba(31, 36, 51, 0.08);
+}
+
+.pg-card__chip {
+	background: var(--pg-checker);
+	border-radius: 6px;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+	height: 3rem;
+	overflow: hidden;
+}
+
+.pg-card__chip::before {
+	background: var(--swatch);
+	content: "";
+	display: block;
+	height: 100%;
+}
+
+.pg-card__text {
+	display: grid;
+	gap: 0.1rem;
+	min-width: 0;
+}
+
+.pg-card__name {
+	font-family: var(--pg-mono);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.pg-card__meta {
+	color: var(--pg-muted);
+	font-size: 0.8125rem;
+}
+
+.pg-card__alias {
+	color: var(--pg-muted);
+	font-family: var(--pg-mono);
+	font-size: 0.75rem;
+}
+
+/* Contrast against white */
+.pg-badge {
+	border-radius: 999px;
+	display: inline-block;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	margin-left: 0.35em;
+	padding: 0.05em 0.5em;
+	vertical-align: 0.1em;
+}
+
+.pg-badge--aa {
+	background: #e3f1e0;
+	color: #2a5a1c;
+}
+
+.pg-badge--large {
+	background: #fff1d6;
+	color: #7a5300;
+}
+
+.pg-badge--fail {
+	background: #f1f2f5;
+	color: var(--pg-muted);
+}
+
+/* ---------- Copied toast ---------- */
+.pg-palette__toast {
+	background: var(--pg-heading);
+	border-radius: 999px;
+	bottom: 1.5rem;
+	color: #fff;
+	font-size: 0.875rem;
+	font-weight: 600;
+	left: 50%;
+	margin: 0;
+	opacity: 0;
+	padding: 0.5em 1.1em;
+	pointer-events: none;
+	position: fixed;
+	transform: translate(-50%, 8px);
+	transition: opacity 0.2s, transform 0.2s;
+	z-index: 10;
+}
+
+.pg-palette__toast.is-on {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+
+/* Hex codes need about 4.5rem per step; below that they're in each swatch's tooltip */
+@container (max-width: 42rem) {
+	.pg-step__hex {
+		display: none;
+	}
+}
+
+@media (max-width: 720px) {
+	.pg-ramp {
+		grid-template-columns: 1fr;
+		gap: 0.35rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pg-step,
+	.pg-card,
+	.pg-palette__toast {
+		transition: none;
+	}
+
+	.pg-step:hover {
+		transform: none;
+	}
+}

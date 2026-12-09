@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Pattern library documentation text (pg- = pattern guide)
+   Injected by scripts/routes.js into the shadow root of every pattern page that
+   isn't interactive (no data-page-script). Styles the library's own prose: the
+   guidance, notes and explanations around the patterns.
+
+   Live EIA examples go inside .pg-specimen, where EIA's global.min.css applies
+   and these rules don't. Every rule is scoped to .pg-doc and excludes specimens,
+   giving it a specificity of (0,2,1), which beats EIA's element rules (h2, p, li)
+   when global.min.css is linked in the same root. If global.min.css is ever
+   scoped to .pg-specimen, these selectors can be simplified.
+   ========================================================================== */
+
+:host {
+	/* The library's own colors. EIA's palette (styles/eia-palette.less) is kept for the
+	   EIA examples and the Color Palette page, so the guide's text doesn't borrow it. */
+	--pg-ink: #1f2433;
+	--pg-heading: #303753;
+	--pg-muted: #5f6577;
+	--pg-accent: #1bbae1; /* focus rings and decoration only: too light for text */
+	--pg-link: #0a7ea4; /* 4.6:1 on white */
+	--pg-link-hover: #303753;
+	--pg-line: #e3e6ee;
+	--pg-code-bg: #f0f2f7;
+	--pg-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--pg-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+	--pg-measure: 70ch;
+}
+
+.pg-doc {
+	color: var(--pg-ink);
+	font-family: var(--pg-sans);
+	font-size: 1rem;
+	line-height: 1.6;
+}
+
+/* ---------- Headings ---------- */
+.pg-doc :is(h1, h2, h3, h4, h5, h6):not(.pg-specimen *) {
+	color: var(--pg-heading);
+	font-family: var(--pg-sans);
+	font-weight: 700;
+	letter-spacing: normal;
+	line-height: 1.25;
+	margin: 2em 0 0.5em;
+	max-width: var(--pg-measure);
+	padding: 0;
+	text-transform: none;
+	text-wrap: balance;
+}
+
+.pg-doc h1:not(.pg-specimen *) {
+	font-size: 2rem;
+}
+
+.pg-doc h2:not(.pg-specimen *) {
+	border-bottom: 1px solid var(--pg-line);
+	font-size: 1.5rem;
+	margin-top: 2.5em;
+	max-width: none;
+	padding-bottom: 0.3em;
+}
+
+.pg-doc h3:not(.pg-specimen *) {
+	font-size: 1.25rem;
+}
+
+.pg-doc h4:not(.pg-specimen *) {
+	font-size: 1.0625rem;
+}
+
+/* h5 and h6 stay at body size; weight, case and color set them apart */
+.pg-doc h5:not(.pg-specimen *) {
+	font-size: 1rem;
+}
+
+.pg-doc h6:not(.pg-specimen *) {
+	color: var(--pg-muted);
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* No top margin at the start of a page, and less between stacked headings */
+.pg-doc > :first-child,
+.pg-doc :is(h1, h2, h3, h4, h5, h6):not(.pg-specimen *):first-child {
+	margin-top: 0;
+}
+
+.pg-doc :is(h1, h2, h3, h4, h5, h6):not(.pg-specimen *) + :is(h1, h2, h3, h4, h5, h6) {
+	margin-top: 0.75em;
+}
+
+/* ---------- Paragraphs and lists ---------- */
+.pg-doc p:not(.pg-specimen *) {
+	font-size: 1rem;
+	line-height: 1.6;
+	margin: 0 0 1em;
+	max-width: var(--pg-measure);
+	padding: 0;
+}
+
+.pg-doc :is(ul, ol):not(.pg-specimen *) {
+	list-style-position: outside;
+	margin: 0 0 1.25em;
+	max-width: var(--pg-measure);
+	padding: 0 0 0 1.5em;
+}
+
+.pg-doc ul:not(.pg-specimen *) {
+	list-style-type: disc;
+}
+
+.pg-doc ol:not(.pg-specimen *) {
+	list-style-type: decimal;
+}
+
+.pg-doc li:not(.pg-specimen *) {
+	font-size: 1rem;
+	line-height: 1.6;
+	margin: 0;
+	padding: 0 0 0 0.25em;
+}
+
+.pg-doc li:not(.pg-specimen *) + li {
+	margin-top: 0.5em;
+}
+
+.pg-doc li:not(.pg-specimen *)::marker {
+	color: var(--pg-muted);
+}
+
+.pg-doc li:not(.pg-specimen *) > :is(ul, ol) {
+	margin: 0.5em 0 0;
+}
+
+/* ---------- Inline text ---------- */
+.pg-doc strong:not(.pg-specimen *) {
+	font-weight: 700;
+}
+
+.pg-doc a:not(.pg-specimen *) {
+	color: var(--pg-link);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}
+
+.pg-doc a:not(.pg-specimen *):hover {
+	color: var(--pg-link-hover);
+	text-decoration-thickness: 2px;
+}
+
+.pg-doc a:not(.pg-specimen *):focus-visible {
+	border-radius: 2px;
+	outline: 3px solid var(--pg-accent);
+	outline-offset: 2px;
+}
+
+.pg-doc code:not(.pg-specimen *) {
+	background: var(--pg-code-bg);
+	border-radius: 4px;
+	color: var(--pg-ink);
+	font-family: var(--pg-mono);
+	font-size: 0.875em;
+	padding: 0.1em 0.35em;
+}
+
+.pg-doc pre:not(.pg-specimen *) {
+	background: var(--pg-code-bg);
+	border-radius: 6px;
+	margin: 0 0 1em;
+	max-width: var(--pg-measure);
+	overflow-x: auto;
+	padding: 0.75em 1em;
+}
+
+.pg-doc pre:not(.pg-specimen *) code {
+	background: none;
+	padding: 0;
+}
+
+/* ---------- Specimens: live EIA examples ---------- */
+.pg-doc .pg-specimen {
+	background: #fff;
+	border: 1px solid var(--pg-line);
+	border-radius: 8px;
+	margin: 1.5em 0;
+	padding: 1.25em;
+}
+
+.pg-doc .pg-specimen::before {
+	color: var(--pg-muted);
+	content: "EIA preview";
+	display: block;
+	font: 600 0.75rem/1 var(--pg-sans);
+	letter-spacing: 0.08em;
+	margin-bottom: 1em;
+	text-transform: uppercase;
+}
+
+/* ---------- Utilities ---------- */
+.pg-sr-only {
+	clip: rect(0 0 0 0);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* ---------- Example font ----------
+   Every live EIA example uses Jost, overriding EIA's own font rules (hence !important).
+   Icon elements are skipped in case EIA draws any of them with an icon font.
+   Jost is loaded in template.html. */
+.pg-doc .pg-specimen,
+.pg-doc .pg-specimen :not(.ico, [class*="ico-"], [class*="-icon"]) {
+	font-family: "Jost", "Open Sans", system-ui, sans-serif !important;
+}

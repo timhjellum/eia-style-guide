@@ -4,6 +4,13 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Patterns | EIA Pattern Library</title>
+		<!-- Jost, the font for every live EIA example (.pg-specimen, .example__preview) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+		/>
 	</head>
 
 	<body class="docked">
@@ -26,8 +33,11 @@
 							<h2>Live Preview</h2>
 							<!-- The Shadow DOM will anchor inside this div -->
 							<div id="preview-sandbox"></div>
-							<h2>HTML Code</h2>
-							<pre><code id="code-output"></code></pre>
+							<!-- Hidden on interactive pages (data-page-script), which have their own Copy HTML buttons -->
+							<div id="code-section">
+								<h2>HTML Code</h2>
+								<pre><code id="code-output"></code></pre>
+							</div>
 						</div>
 					</section>
 				</main>

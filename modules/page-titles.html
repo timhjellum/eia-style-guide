@@ -1,196 +1,380 @@
-<script>
-	const pageTitles = [
-		{
-			titleName: 'All-Sources',
-			titleClass: 'bg-all-sources',
-		},
-		{
-			titleName: 'Analysis',
-			titleClass: 'bg-analysis',
-		},
-		{
-			titleName: 'Coal',
-			titleClass: 'bg-coal',
-		},
-		{
-			titleName: 'Commercial',
-			titleClass: 'bg-commercial',
-		},
-		{
-			titleName: 'Conference',
-			titleClass: 'bg-conference',
-		},
-		{
-			titleName: 'Countries',
-			titleClass: 'bg-countries',
-		},
-		{
-			titleName: 'Electricity',
-			titleClass: 'bg-electricity',
-		},
-		{
-			titleName: 'Environment',
-			titleClass: 'bg-environment',
-		},
-		{
-			titleName: 'Enduse',
-			titleClass: 'bg-enduse',
-		},
-		{
-			titleName: 'Finance',
-			titleClass: 'bg-finance',
-		},
-		{
-			titleName: 'Industrial',
-			titleClass: 'bg-industrial',
-		},
-		{
-			titleName: 'Maps',
-			titleClass: 'bg-maps',
-		},
-		{
-			titleName: 'Models',
-			titleClass: 'bg-models',
-		},
-		{
-			titleName: 'Natural-Gas',
-			titleClass: 'bg-natural-gas',
-		},
-		{
-			titleName: 'Nuclear',
-			titleClass: 'bg-nuclear',
-		},
-		{
-			titleName: 'Petroleum',
-			titleClass: 'bg-petroleum',
-		},
-		{
-			titleName: 'Press',
-			titleClass: 'bg-press',
-		},
-		{
-			titleName: 'Regions',
-			titleClass: 'bg-regions',
-		},
-		{
-			titleName: 'Renewable',
-			titleClass: 'bg-renewable',
-		},
-		{
-			titleName: 'Reports',
-			titleClass: 'bg-reports',
-		},
-		{
-			titleName: 'Residential',
-			titleClass: 'bg-residential',
-		},
-		{
-			titleName: 'RECS',
-			titleClass: 'bg-recs',
-		},
-		{
-			titleName: 'States',
-			titleClass: 'bg-states',
-		},
-		{
-			titleName: 'Transportation',
-			titleClass: 'bg-transportation',
-		},
-		{
-			titleName: 'Tie',
-			titleClass: 'bg-tie',
-		},
-	]
-
-	const scrollSpy = document.getElementById('scrollSpy')
-
-	pageTitles.forEach((element) => {
-		let titleName = element.titleName
-		let titleClass = element.titleClass
-
-		const li = document.createElement('li')
-		const anchor = document.createElement('a')
-		anchor.setAttribute('href', ' #' + titleClass)
-		anchor.innerHTML = (titleName)
-
-		li.appendChild(anchor)
-		scrollSpy.appendChild(li)
-
-		const h2 = document.createElement('h2')
-		const h2InnerHTML = titleName
-		h2.innerHTML = h2InnerHTML
-		const p1 = document.createElement('p')
-		const p1InnerHTML = 'Add <code>' + titleClass + '</code> to an anchor tag with the class of <code>.title-banner</code>.'
-		p1.innerHTML = p1InnerHTML
-		const exampleDiv = document.createElement('div')
-		exampleDiv.className = ('')
-		const Example = document.createTextNode('Example')
-		exampleDiv.appendChild(Example)
-		const cardDiv = document.createElement('div')
-		cardDiv.className = ('eia-card')
-		const moduleOuter = document.createElement('div')
-		moduleOuter.className = ('module-outer')
-		const moduleInner = document.createElement('div')
-		moduleInner.className = ('module-inner')
-		const titleBanner = document.createElement('div')
-		const titleBannerClassNames = 'title-banner ' + titleClass
-		titleBanner.className = (titleBannerClassNames)
-		const h1 = document.createElement('h1')
-		const alpha = document.createTextNode('The five boxing wizards jump quickly');
-		h1.appendChild(alpha)
-		const htmlDiv = document.createElement('div')
-		htmlDiv.className = ('')
-		const htmlInner = document.createTextNode('HTML')
-		htmlDiv.appendChild(htmlInner)
-		const pre = document.createElement('pre')
-		const code = document.createElement('code')
-		code.className = ('language-html')
-		let codeID = titleClass
-		code.id = (codeID)
-		/*
-		const codeInner = "&lt;div class=title-banner ' + titleClass + '&gt;\
-				&lt;h1&gt;The five boxing wizards jump quickly&lt;/h1&gt;\
-			&lt;/div&gt;"
-			*/
-
-		const p2 = document.createElement('p')
-		const button = document.createElement('button')
-		button.className = ('copy-element eia-button eia-button-primary')
-		button.setAttribute('data-clipboard-action', 'copy')
-		//data-clipboard-action="copy"
-		button.setAttribute('data-clipboard-target', '#' + titleClass)
-		const span = document.createElement('span')
-		span.setAttribute('uk-icon', 'copy')
-		button.appendChild(span)
-		const buttonInner = document.createTextNode('copy')
-		button.appendChild(buttonInner)
-
-		cardDiv.appendChild(moduleOuter)
-		moduleOuter.appendChild(moduleInner)
-		moduleInner.appendChild(titleBanner)
-		titleBanner.appendChild(h1)
-
-		htmlDiv.appendChild(pre)
-		pre.appendChild(code)
-		code.innerHTML = "&lt;div class=title-banner " + titleClass + "<br>" +
-			"	&lt;h1&gt;The five boxing wizards jump quickly&lt;/h1&gt;<br>" +
-			"&lt;/div&gt;";
-		p2.appendChild(button)
-		htmlDiv.appendChild(p2)
-
-		const div1 = document.createElement('div')
-		div1.appendChild(h2)
-		div1.appendChild(p1)
-		div1.appendChild(exampleDiv)
-		div1.appendChild(cardDiv)
-		div1.appendChild(htmlDiv)
-
-		const section = document.createElement('section')
-		//div1.innerHTML = (titleName + " and " + titleClass)
-		section.appendChild(div1)
-		const introduction = document.querySelector('#mainColumn')
-		introduction.appendChild(section)
-
-	});
-
-</script>
+<div class="pattern-page pattern-page--page-titles" data-page-script="pattern-examples">
+	<div class="pattern-intro">
+		<p>Page title banners put the page's <code>h1</code> on a topic background image. Add <code>.title-banner</code> plus one <code>bg-*</code> class to the banner container.</p>
+	</div>
+	<section class="example" id="bg-all-sources">
+		<h2 class="example__title">All Sources</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-all-sources</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-all-sources">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-analysis">
+		<h2 class="example__title">Analysis</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-analysis</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-analysis">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-coal">
+		<h2 class="example__title">Coal</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-coal</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-coal">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-commercial">
+		<h2 class="example__title">Commercial</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-commercial</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-commercial">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-conference">
+		<h2 class="example__title">Conference</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-conference</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-conference">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-countries">
+		<h2 class="example__title">Countries</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-countries</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-countries">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-electricity">
+		<h2 class="example__title">Electricity</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-electricity</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-electricity">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-environment">
+		<h2 class="example__title">Environment</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-environment</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-environment">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-enduse">
+		<h2 class="example__title">Enduse</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-enduse</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-enduse">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-finance">
+		<h2 class="example__title">Finance</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-finance</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-finance">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-industrial">
+		<h2 class="example__title">Industrial</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-industrial</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-industrial">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-maps">
+		<h2 class="example__title">Maps</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-maps</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-maps">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-models">
+		<h2 class="example__title">Models</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-models</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-models">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-natural-gas">
+		<h2 class="example__title">Natural Gas</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-natural-gas</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-natural-gas">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-nuclear">
+		<h2 class="example__title">Nuclear</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-nuclear</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-nuclear">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-petroleum">
+		<h2 class="example__title">Petroleum</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-petroleum</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-petroleum">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-press">
+		<h2 class="example__title">Press</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-press</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-press">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-regions">
+		<h2 class="example__title">Regions</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-regions</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-regions">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-renewable">
+		<h2 class="example__title">Renewable</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-renewable</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-renewable">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-reports">
+		<h2 class="example__title">Reports</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-reports</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-reports">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-residential">
+		<h2 class="example__title">Residential</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-residential</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-residential">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-recs">
+		<h2 class="example__title">RECS</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-recs</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-recs">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-states">
+		<h2 class="example__title">States</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-states</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-states">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-transportation">
+		<h2 class="example__title">Transportation</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-transportation</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-transportation">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="bg-tie">
+		<h2 class="example__title">Tie</h2>
+		<div class="example__desc">
+			<p>Add <code>bg-tie</code> to the element with the class <code>.title-banner</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="module-outer">
+				<div class="module-inner">
+					<div class="title-banner bg-tie">
+						<h1>The five boxing wizards jump quickly</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>

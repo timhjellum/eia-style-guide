@@ -1,0 +1,89 @@
+/* ==========================================================================
+   layout.css — WHAT each layout looks like (always loaded)
+   Every column says how many of 12 tracks it spans (--span) at each size.
+   flex.css and grid.css only decide HOW those spans are drawn, so both
+   engines produce the same columns and the toggle is a fair comparison.
+   ========================================================================== */
+
+.l-row {
+	--gap: 1rem; /* 2rem from 640px up; 12 tracks of 2rem gaps don't fit a phone */
+	--of: 12; /* tracks in the row; the five-column layout uses 5 */
+	margin-bottom: 1rem;
+}
+
+/* Phones: every column is full width */
+.l-row > .l-col {
+	--span: var(--of);
+	min-width: 0;
+}
+
+/* ---------- small: 480px+ ---------- */
+@media (min-width: 480px) {
+	.l-four-col-even > .l-col,
+	.l-six-col-even > .l-col {
+		--span: 6;
+	}
+}
+
+/* ---------- medium: 640px+ ---------- */
+@media (min-width: 640px) {
+	.l-row {
+		--gap: 2rem;
+	}
+
+	.l-two-col-even > .l-col,
+	.l-four-col-even > .l-col {
+		--span: 6;
+	}
+
+	.l-three-col-even > .l-col,
+	.l-six-col-even > .l-col {
+		--span: 4;
+	}
+
+	.l-three-col > .l-col {
+		--span: 6;
+	}
+	.l-three-col > .l-col:first-child,
+	.l-three-col > .l-col:last-child {
+		--span: 3;
+	}
+}
+
+/* ---------- large: 768px+ ---------- */
+@media (min-width: 768px) {
+	/* two columns: first / second */
+	.l-two-col-left-narrow > .l-col:nth-child(1)  { --span: 3; }
+	.l-two-col-left-narrow > .l-col:nth-child(2)  { --span: 9; }
+
+	.l-two-col-left > .l-col:nth-child(1)         { --span: 4; }
+	.l-two-col-left > .l-col:nth-child(2)         { --span: 8; }
+
+	.l-two-col-left-wide > .l-col:nth-child(1)    { --span: 7; }
+	.l-two-col-left-wide > .l-col:nth-child(2)    { --span: 5; }
+
+	.l-two-col-right-narrow > .l-col:nth-child(1) { --span: 9; }
+	.l-two-col-right-narrow > .l-col:nth-child(2) { --span: 3; }
+
+	.l-two-col-right > .l-col:nth-child(1)        { --span: 8; }
+	.l-two-col-right > .l-col:nth-child(2)        { --span: 4; }
+
+	.l-two-col-right-wide > .l-col:nth-child(1)   { --span: 5; }
+	.l-two-col-right-wide > .l-col:nth-child(2)   { --span: 7; }
+
+	/* many columns */
+	.l-four-col-even > .l-col {
+		--span: 3;
+	}
+
+	.l-six-col-even > .l-col {
+		--span: 2;
+	}
+
+	.l-five-col-even {
+		--of: 5;
+	}
+	.l-five-col-even > .l-col {
+		--span: 1;
+	}
+}

@@ -1,0 +1,14 @@
+/* ==========================================================================
+   grid.css — draws the layout.css spans with CSS grid
+   The row is --of equal tracks; each column spans --span of them.
+   ========================================================================== */
+
+.l-row {
+	display: grid;
+	grid-template-columns: repeat(var(--of), minmax(0, 1fr));
+	gap: var(--gap);
+}
+
+.l-row > .l-col {
+	grid-column: span var(--span);
+}

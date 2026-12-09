@@ -1,15 +1,15 @@
-<nav class="uk-navbar-container">
-	<div class="uk-container">
-		<div uk-navbar>
+<nav>
+	<div>
+		<div>
 
-			<div class="uk-navbar-left">
+			<div>
 
-				<ul class="uk-navbar-nav">
+				<ul>
 					<li><a href="/index.html">Home</a></li>
 					<li>
 						<a href="/base/home.html">Base</a>
-						<div class="uk-navbar-dropdown">
-							<ul class="uk-nav uk-navbar-dropdown-nav">
+						<div>
+							<ul>
 								<li><a href="/base/home.html">base</a></li>
 								<li><a href="/base/color-palette.html">color-palette</a></li>
 								<li><a href="/base/logos.html">logos</a></li>
@@ -20,31 +20,31 @@
 						</div>
 					</li>
 					<li><a href="/layouts/page-layouts.html">Layouts</a>
-						<div class="uk-navbar-dropdown">
-							<ul class="uk-nav uk-navbar-dropdown-nav">
+						<div>
+							<ul>
 							</ul>
 						</div>
 					</li>
 
 					<li><a href="/layouts/">Modules</a>
-						<div class="uk-navbar-dropdown">
-							<ul class="uk-nav uk-navbar-dropdown-nav">
+						<div>
+							<ul>
 
 							</ul>
 						</div>
 					</li>
 
 					<li><a href="/layouts/">Themes</a>
-						<div class="uk-navbar-dropdown">
-							<ul class="uk-nav uk-navbar-dropdown-nav">
+						<div>
+							<ul>
 
 							</ul>
 						</div>
 					</li>
 
 					<li><a href="/states/">States</a>
-						<div class="uk-navbar-dropdown">
-							<ul class="uk-nav uk-navbar-dropdown-nav">
+						<div>
+							<ul>
 								<li><a href="/states/build-anchor.html">build-anchor</a>
 								<li><a href="/states/calculated-numbered-lists.html">calculated-numbered-lists</a>
 								<li><a href="/states/empty-list-items.html">empty-list-items</a>
@@ -68,12 +68,12 @@
 				</ul>
 			</div>
 
-			<div class="uk-navbar-right">
-				<ul class="uk-navbar-nav">
+			<div>
+				<ul>
 					<li>
 						<a href="#">Templates</a>
-						<div class="uk-navbar-dropdown">
-							<ul class="uk-nav uk-navbar-dropdown-nav">
+						<div>
+							<ul>
 								<li><a href="/templates/index.html">Home</a></li>
 								<li><a href="/templates/faqs.html">FAQs</a></li>
 								<li><a href="/templates/report-header.html">Report Header</a></li>

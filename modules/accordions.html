@@ -1,12 +1,19 @@
-      <h2 class="eia-h2">All Closed</h2>
-		<p>Add <code>all-closed</code> to the accordion <code class="html">&lt;div class=&#34;accordion all-closed&#34;&gt;</code></p>
-
+<div class="pattern-page pattern-page--accordions" data-page-script="pattern-examples">
+	<div class="pattern-intro">
+		<p>Accordions stack sections of content under clickable headings. Set the starting state with <code>all-closed</code>, <code>all-open</code> or <code>first-open</code> on the <code>.accordion</code> container.</p>
+	</div>
+	<section class="example" id="all-closed">
+		<h2 class="example__title">All Closed</h2>
+		<div class="example__desc">
+			<p>Add <code>all-closed</code> to the accordion <code class="html">&lt;div class="accordion all-closed"&gt;</code></p>
+		</div>
+		<div class="example__preview">
 			<div class="module-outer">
 				<div class="module-inner">
 					<div class="l-row l-two-col-left-wide">
 						<div class="l-col primary">
 							<span class="expand-collapse-container">
-								<span class="eia ico expand">
+								<span class="ico expand">
 									<span>Expand all</span>
 								</span>
 							</span>
@@ -15,21 +22,21 @@
 									<span class="ui-accordion-header-icon ui-icon ico expand" style="display: block"></span>
 									Introduction
 								</h3>
-								<div class="eia accordion-content">
+								<div class="accordion-content">
 									<ul style="display: none"></ul>
 								</div>
 								<h3>
 									<span class="ui-accordion-header-icon ui-icon ico expand" style="display: block"></span>
 									Current
 								</h3>
-								<div class="eia accordion-content">
+								<div class="accordion-content">
 									<ul style="display: none"></ul>
 								</div>
 								<h3>
 									<span class="ui-accordion-header-icon ui-icon ico expand" style="display: block"></span>
 									Discontinued
 								</h3>
-								<div class="eia accordion-content">
+								<div class="accordion-content">
 									<ul style="display: none"></ul>
 								</div>
 							</div>
@@ -39,39 +46,36 @@
 					</div>
 				</div>
 			</div>
-
-		<h3 class="eia-h3">HTML</h3>
-
-		<h2 class="eia-h2">All Open</h2>
-		<p>Add <code>all-open</code> to the accordion <code class="html">&lt;div class=&#34;accordion all-open&#34;&gt;</code></p>
-
-		<h3 class="eia-h3">Live Examples</h3>
-		<dl>
-			<dd><a [routerLink]="['/modules/']" [fragment]="'placeholder'">placeholder</dd>
-		</dl>
-
+		</div>
+	</section>
+	<section class="example" id="all-open">
+		<h2 class="example__title">All Open</h2>
+		<div class="example__desc">
+			<p>Add <code>all-open</code> to the accordion <code class="html">&lt;div class="accordion all-open"&gt;</code></p>
+		</div>
+		<div class="example__preview">
 			<div class="module-outer">
 				<div class="module-inner">
 					<div class="l-row l-two-col-left-wide">
 						<div class="l-col primary">
 							<div class="accordion all-open">
 								<h3>Introduction</h3>
-								<div class="eia accordion-content">
+								<div class="accordion-content">
 									<ul style="display: block">
-										<li>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec lorem massa, semper nec eros a, lacinia porttitor nunc. Phasellus ex dolor, ultricies eu ornare ut, placerat non sapien. Suspendisse sagittis risus eu sem suscipit sodales. Vivamus ligula turpis, aliquam et maximus vel, tempor sed lectus. Mauris quis posuere massa. Ut quis diam sed mi placerat efficitur eu sed felis. Aliquam ipsum metus, bibendum vel ipsum sed, lobortis fringilla sem. Vestibulum ut odio id nulla commodo dignissim. Proin a pharetra tellus.li
-									</ul>
+										<li>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec lorem massa, semper nec eros a, lacinia porttitor nunc. Phasellus ex dolor, ultricies eu ornare ut, placerat non sapien. Suspendisse sagittis risus eu sem suscipit sodales. Vivamus ligula turpis, aliquam et maximus vel, tempor sed lectus. Mauris quis posuere massa. Ut quis diam sed mi placerat efficitur eu sed felis. Aliquam ipsum metus, bibendum vel ipsum sed, lobortis fringilla sem. Vestibulum ut odio id nulla commodo dignissim. Proin a pharetra tellus.
+									</li></ul>
 								</div>
 								<h3>Current</h3>
-								<div class="eia accordion-content">
+								<div class="accordion-content">
 									<ul style="display: block">
-										<li>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec lorem massa, semper nec eros a, lacinia porttitor nunc. Phasellus ex dolor, ultricies eu ornare ut, placerat non sapien. Suspendisse sagittis risus eu sem suscipit sodales. Vivamus ligula turpis, aliquam et maximus vel, tempor sed lectus. Mauris quis posuere massa. Ut quis diam sed mi placerat efficitur eu sed felis. Aliquam ipsum metus, bibendum vel ipsum sed, lobortis fringilla sem. Vestibulum ut odio id nulla commodo dignissim. Proin a pharetra tellus.li
-									</ul>
+										<li>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec lorem massa, semper nec eros a, lacinia porttitor nunc. Phasellus ex dolor, ultricies eu ornare ut, placerat non sapien. Suspendisse sagittis risus eu sem suscipit sodales. Vivamus ligula turpis, aliquam et maximus vel, tempor sed lectus. Mauris quis posuere massa. Ut quis diam sed mi placerat efficitur eu sed felis. Aliquam ipsum metus, bibendum vel ipsum sed, lobortis fringilla sem. Vestibulum ut odio id nulla commodo dignissim. Proin a pharetra tellus.
+									</li></ul>
 								</div>
 								<h3>Discontinued</h3>
-								<div class="eia accordion-content">
+								<div class="accordion-content">
 									<ul style="display: block">
-										<li>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec lorem massa, semper nec eros a, lacinia porttitor nunc. Phasellus ex dolor, ultricies eu ornare ut, placerat non sapien. Suspendisse sagittis risus eu sem suscipit sodales. Vivamus ligula turpis, aliquam et maximus vel, tempor sed lectus. Mauris quis posuere massa. Ut quis diam sed mi placerat efficitur eu sed felis. Aliquam ipsum metus, bibendum vel ipsum sed, lobortis fringilla sem. Vestibulum ut odio id nulla commodo dignissim. Proin a pharetra tellus.li
-									</ul>
+										<li>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec lorem massa, semper nec eros a, lacinia porttitor nunc. Phasellus ex dolor, ultricies eu ornare ut, placerat non sapien. Suspendisse sagittis risus eu sem suscipit sodales. Vivamus ligula turpis, aliquam et maximus vel, tempor sed lectus. Mauris quis posuere massa. Ut quis diam sed mi placerat efficitur eu sed felis. Aliquam ipsum metus, bibendum vel ipsum sed, lobortis fringilla sem. Vestibulum ut odio id nulla commodo dignissim. Proin a pharetra tellus.
+									</li></ul>
 								</div>
 							</div>
 						</div>
@@ -80,32 +84,29 @@
 					</div>
 				</div>
 			</div>
-
-		<h3 class="eia-h3">HTML</h3>
-
-		<h2 class="eia-h2">first-open</h2>
-		<p>Add <code>first-open</code> to the accordion <code class="html">&lt;div class=&#34;accordion first-open&#34;&gt;</code></p>
-
-		<h3 class="eia-h3">Live Examples</h3>
-		<dl>
-			<dd><a [routerLink]="['/modules/']" [fragment]="'placeholder'">placeholder</dd>
-		</dl>
-
+		</div>
+	</section>
+	<section class="example" id="first-open">
+		<h2 class="example__title">First Open</h2>
+		<div class="example__desc">
+			<p>Add <code>first-open</code> to the accordion <code class="html">&lt;div class="accordion first-open"&gt;</code></p>
+		</div>
+		<div class="example__preview">
 			<div class="module-outer">
 				<div class="module-inner">
 					<div class="l-row l-two-col-left-wide">
 						<div class="l-col primary">
 							<span class="expand-collapse-container">
-								<span class="eia ico expand">
+								<span class="ico expand">
 									<span>Expand all</span>
 								</span>
 							</span>
 							<div class="accordion first-open">
-								<h3 class="ui-accordion-header" tabIndex="-1">
+								<h3 class="ui-accordion-header" tabindex="-1">
 									<span class="ui-accordion-header-icon ui-icon ico collapse" style="display: block"></span>
 									Introduction
 								</h3>
-								<div class="eia accordion-content">
+								<div class="accordion-content">
 									<ul style="display: block">
 										<li>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec lorem massa, semper nec eros a, lacinia porttitor nunc. Phasellus ex dolor, ultricies eu ornare ut, placerat non sapien. Suspendisse sagittis risus eu sem suscipit sodales. Vivamus ligula turpis, aliquam et maximus vel, tempor sed lectus. Mauris quis posuere massa. Ut quis diam sed mi placerat efficitur eu sed felis. Aliquam ipsum metus, bibendum vel ipsum sed, lobortis fringilla sem. Vestibulum ut odio id nulla commodo dignissim. Proin a pharetra tellus.</li>
 									</ul>
@@ -114,14 +115,14 @@
 									<span class="ui-accordion-header-icon ui-icon ico expand" style="display: block"></span>
 									Current
 								</h3>
-								<div class="eia accordion-content">
+								<div class="accordion-content">
 									<ul style="display: none"></ul>
 								</div>
 								<h3>
 									<span class="ui-accordion-header-icon ui-icon ico expand" style="display: block"></span>
 									Discontinued
 								</h3>
-								<div class="eia accordion-content">
+								<div class="accordion-content">
 									<ul style="display: none"></ul>
 								</div>
 							</div>
@@ -131,5 +132,6 @@
 					</div>
 				</div>
 			</div>
-
-		<h3 class="eia-h3">HTML</h3>
+		</div>
+	</section>
+</div>

@@ -1,0 +1,15 @@
+/* ==========================================================================
+   flex.css — draws the layout.css spans with flexbox
+   Each column's width is its share of the row: --span of --of tracks,
+   including the gaps it covers, so it lines up exactly with grid.css.
+   ========================================================================== */
+
+.l-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gap);
+}
+
+.l-row > .l-col {
+	flex: 0 0 calc((100% - (var(--of) - 1) * var(--gap)) / var(--of) * var(--span) + (var(--span) - 1) * var(--gap));
+}

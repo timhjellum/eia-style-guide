@@ -1,11 +1,19 @@
 // 1. Pages come from the shared registry in pages.js
 import { routeConfig, firstPagePath } from "./pages.js";
+// The library's own documentation text styles, injected into each documentation page's shadow root
+import pgDocCss from "../styles/pg-doc.css?raw";
+
+// Linked only on pages that show live EIA examples (.pg-specimen)
+const EIA_STYLESHEET = "https://www.eia.gov/global/styles/global.min.css";
 
 // Page scripts: a pattern page's own <script> never runs (it's injected as HTML into a
 // shadow root). A page that needs JavaScript adds data-page-script="NAME" to an element;
 // the module below is loaded and called with the page's shadow root.
 const pageScripts = {
 	"icons-gallery": () => import("./page-scripts/icons-gallery.js"),
+	"layouts-demo": () => import("./page-scripts/layouts-demo.js"),
+	"color-palette": () => import("./page-scripts/color-palette.js"),
+	"pattern-examples": () => import("./page-scripts/pattern-examples.js"),
 };
 
 function runPageScripts(shadow) {
@@ -97,14 +105,24 @@ async function renderPage(path) {
 		document.title = `${page.title || pageInfo.title} | EIA Pattern Library`;
 		codeEl.textContent = page.html.trim();
 
+		// Interactive pages (data-page-script) have their own Copy HTML buttons, so no code box
+		const codeSection = document.getElementById("code-section");
+		if (codeSection) codeSection.hidden = /\bdata-page-script=/.test(page.html);
+
 		let shadow = sandbox.shadowRoot;
 		if (!shadow) {
 			shadow = sandbox.attachShadow({ mode: "open" });
 		}
 
+		// Documentation pages get the library's own text styles (.pg-doc). Interactive pages
+		// (data-page-script) bring their own chrome, so they're left as they are.
+		const isInteractive = /\bdata-page-script=/.test(page.html);
+		const hasSpecimens = /\bpg-specimen\b/.test(page.html);
 		shadow.innerHTML = `
+      ${hasSpecimens ? `<link rel="stylesheet" href="${EIA_STYLESHEET}">` : ""}
+      ${isInteractive ? "" : `<style>${pgDocCss}</style>`}
       <style>${page.css}</style>
-      <div>${page.html}</div>
+      <div${isInteractive ? "" : ' class="pg-doc"'}>${page.html}</div>
     `;
 		runPageScripts(shadow);
 	} catch (error) {

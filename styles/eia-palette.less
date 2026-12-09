@@ -1,0 +1,145 @@
+// ==========================================================================
+// EIA color palette
+// Source: https://pensive-night-rhino.codepen.app/ (EIA Tab Tokens, "EIA palette")
+// Defined on :root, so the values also reach the pattern pages inside shadow roots
+// (custom properties inherit through the shadow boundary).
+// ==========================================================================
+
+:root {
+	// Nine-step ramps, light (1) to dark (9). Step 5 is the base color, named without a number.
+
+	--eia-blue-1: #9ed7f0;
+	--eia-blue-2: #73c5e9;
+	--eia-blue-3: #4db6e3;
+	--eia-blue-4: #26a6dd;
+	--eia-blue: #0096d7;
+	--eia-blue-6: #0080b7;
+	--eia-blue-7: #006997;
+	--eia-blue-8: #005376;
+	--eia-blue-9: #003952;
+
+	--eia-red-1: #dcb1b6;
+	--eia-red-2: #cc8f96;
+	--eia-red-3: #bf7079;
+	--eia-red-4: #b1525d;
+	--eia-red: #a33340;
+	--eia-red-6: #8b2b36;
+	--eia-red-7: #72242d;
+	--eia-red-8: #5a1c23;
+	--eia-red-9: #3e1318;
+
+	--eia-green-1: #c1d7b1;
+	--eia-green-2: #a6c68e;
+	--eia-green-3: #8eb670;
+	--eia-green-4: #75a751;
+	--eia-green: #5d9732;
+	--eia-green-6: #4f802b;
+	--eia-green-7: #416a23;
+	--eia-green-8: #33531c;
+	--eia-green-9: #233913;
+
+	--eia-yellow-1: #ffea9f;
+	--eia-yellow-2: #ffe074;
+	--eia-yellow-3: #ffd84e;
+	--eia-yellow-4: #ffcf28;
+	--eia-yellow: #ffc702;
+	--eia-yellow-6: #d9a902;
+	--eia-yellow-7: #b38b01;
+	--eia-yellow-8: #8c6d01;
+	--eia-yellow-9: #614c01;
+
+	--eia-orange-1: #ffc8aa;
+	--eia-orange-2: #ffb084;
+	--eia-orange-3: #ff9a62;
+	--eia-orange-4: #ff8541;
+	--eia-orange: #ff6f1f;
+	--eia-orange-6: #d95e1a;
+	--eia-orange-7: #b34e16;
+	--eia-orange-8: #8c3d11;
+	--eia-orange-9: #612a0c;
+
+	--eia-brown-1: #e6caae;
+	--eia-brown-2: #dbb28a;
+	--eia-brown-3: #d19d6a;
+	--eia-brown-4: #c7884a;
+	--eia-brown: #bd732a;
+	--eia-brown-6: #a16224;
+	--eia-brown-7: #84511d;
+	--eia-brown-8: #683f17;
+	--eia-brown-9: #482c10;
+
+	--eia-purple-1: #bdb5cc;
+	--eia-purple-2: #9f94b6;
+	--eia-purple-3: #8577a2;
+	--eia-purple-4: #6b598e;
+	--eia-purple: #513c7a;
+	--eia-purple-6: #453368;
+	--eia-purple-7: #392a55;
+	--eia-purple-8: #2d2143;
+	--eia-purple-9: #1f172e;
+
+	--eia-grey-1: #e6e6e6;
+	--eia-grey-2: #cccccc;
+	--eia-grey-3: #b3b3b3;
+	--eia-grey-4: #999999;
+	--eia-grey: #808080;
+	--eia-grey-6: #666666;
+	--eia-grey-7: #4d4d4d;
+	--eia-grey-8: #333333;
+	--eia-grey-9: #191919;
+
+	// Accessibility (508): text and fills tuned to pass contrast on white
+	--eia-508-red-color: #892b36;
+	--eia-508-yellow-color: #876901;
+	--eia-508-yellow-bg-color: #fff4cc;
+	--eia-508-green-color: #467126;
+	--eia-508-call-out-bg-color: #ededed;
+	--eia-508-dark-grey: var(--eia-grey-8);
+	--eia-508-link-color: #007eb5;
+	--eia-508-hover-underline-color: #007eb5;
+	--eia-508-focus-bg-color: #007eb5;
+
+	// Links
+	--eia-link-color: #007eb5;
+	--eia-dark-link-color: #003c57;
+
+	// Light and dark: named tints and shades outside the ramps
+	--eia-light-blue: #76d5ff;
+	--eia-dark-blue: #003953;
+	--eia-darker-blue: #003c57;
+	--eia-light-green: #bed5ad;
+	--eia-dark-green: #2a4b11;
+	--eia-light-red: #daadb3;
+	--eia-dark-red: #410e14;
+	--eia-light-yellow: #ffe99a;
+	--eia-dark-yellow: #806401;
+	--eia-light-orange: #ffddc5;
+	--eia-dark-orange: #de611c;
+	--eia-light-purple: #b9b1ca;
+	--eia-dark-purple: #362852;
+
+	// Surfaces and lines
+	--eia-white: #ffffff;
+	--eia-black: #000000;
+	--eia-table-highlight-color: #f7f7f7;
+	--eia-divider: #e3e5e6;
+	--eia-divider-color: #d6d6d6;
+	--eia-dash-color: #d6d6d6;
+	--eia-light-grey-45: #d6d6d6;
+
+	// Muted and mono: softer chart colors and their greyscale stand-ins
+	--eia-muted-blue: #66a0b9;
+	--eia-muted-green: #92a753;
+	--eia-muted-brown: #a27d33;
+	--eia-blue-mono: #6e6e6e;
+	--eia-yellow-mono: #d0d0d0;
+
+	// Unprefixed names, as EIA uses them
+	--gradient-background: #f6f6f6;
+	--transparent: transparent;
+
+	// One-offs: single-use colors kept for reference
+	--report-green: #5e9c30;
+	--button_green: #7da85b;
+	--eia-greyish-blue: #a9c1da;
+}

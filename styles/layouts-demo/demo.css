@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Layouts demo (Layouts > Index): page look only, not part of the layouts.
+   Injected into the preview's shadow root by scripts/page-scripts/layouts-demo.js.
+   ========================================================================== */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+.layouts-demo {
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: #1f2433;
+	background: #f4f5f7;
+	border: 1px solid #e2e4ea;
+	border-radius: 12px;
+}
+
+/* ---------- Top bar: toggle + breakpoint ---------- */
+.topbar {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	padding: 0.75rem 1.5rem;
+	background: #fff;
+	border-radius: 12px 12px 0 0;
+	border-bottom: 1px solid #e2e4ea;
+}
+
+.switcher {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-weight: 600;
+}
+
+.switcher__label {
+	color: #8a8f9c;
+	cursor: pointer;
+	transition: color 0.2s;
+}
+
+.switcher__label.is-active {
+	color: #1f2433;
+}
+
+.toggle {
+	position: relative;
+	width: 3.5rem;
+	height: 2rem;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: #394263;
+	cursor: pointer;
+}
+
+.toggle::after {
+	content: "";
+	position: absolute;
+	top: 0.25rem;
+	left: 0.25rem;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 0.2s;
+}
+
+.toggle[aria-checked="true"]::after {
+	transform: translateX(1.5rem);
+}
+
+.toggle:focus-visible {
+	outline: 3px solid #1bbae1;
+	outline-offset: 3px;
+}
+
+/* Current breakpoint (matches the layout.css breakpoints) */
+.breakpoint {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: #fff;
+	background: #b9212c;
+	padding: 0.3rem 0.75rem;
+	border-radius: 999px;
+}
+.breakpoint::after { content: "xsmall · under 480px"; }
+@media (min-width: 480px) {
+	.breakpoint { background: #8a6d00; }
+	.breakpoint::after { content: "small · 480px+"; }
+}
+@media (min-width: 640px) {
+	.breakpoint { background: #25362b; }
+	.breakpoint::after { content: "medium · 640px+"; }
+}
+@media (min-width: 768px) {
+	.breakpoint { background: #63171f; }
+	.breakpoint::after { content: "large · 768px+"; }
+}
+
+/* ---------- Demo content (not part of the layouts) ---------- */
+.layouts-demo__body {
+	padding: 0.5rem 1.5rem 2rem;
+}
+
+/* Layout name + Copy HTML button */
+.demo-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	margin: 2rem 0 0.5rem;
+}
+
+.demo-label {
+	margin: 0;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: #5b6070;
+}
+
+.copy {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 36px;
+	padding: 0 0.85rem;
+	border: 1px solid #e2e4ea;
+	border-radius: 8px;
+	background: #fff;
+	font: inherit;
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: #303753;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.copy:hover {
+	border-color: #1bbae1;
+	color: #0b6f88;
+}
+
+.copy:focus-visible {
+	outline: 3px solid #1bbae1;
+	outline-offset: 2px;
+}
+
+.copy__icon {
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+}
+
+.copy.is-copied {
+	background: #e7f9ef;
+	border-color: #29d97e;
+	color: #12744a;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.l-col {
+	padding: 1rem;
+	background: #fff;
+	border: 1px solid #f0663f;
+	border-radius: 0.4rem;
+}
+
+.l-col p {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.45;
+	/* keep the demo short: three lines per column */
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.l-col .demo-col-name {
+	margin-bottom: 0.35rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #8a8f9c;
+}
