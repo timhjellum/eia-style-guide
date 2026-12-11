@@ -1,0 +1,288 @@
+
+.form-container {
+    margin: 18px 0 0;
+    text-align: center;
+    width: 100%;
+    &:has(fieldset) {
+
+    }
+}
+select {
+    font-size: var(--xsm)
+}
+
+.form-container ul {
+    font-size: var(--med)
+}
+
+
+.form-container fieldset {
+    border: 1px solid #0096d7;
+    //display: table;
+    //float: left;
+    margin: 0 0 .5em;
+    padding: 0 4px 3px;
+    text-align: left;
+    width: 100%;
+}
+
+.form-container fieldset legend {
+    box-sizing: border-box;
+    color: #007eb5;
+    display: table;
+    font-size: var(--xsm);
+    font-weight: var(--700);
+    line-height: 1em;
+    margin: 0 0 0 4px;
+    max-width: 100%;
+    padding: 0 4px;
+    white-space: normal
+}
+
+.form-container fieldset select {
+    border: none
+}
+
+.form-container fieldset.green {
+    border: 1px solid #5d9732
+}
+
+.form-container fieldset.green legend {
+    color: #5d9732
+}
+.dropdown-container {
+    display: table;
+    font-size: .75rem;
+    margin: 0;
+    padding: 0;
+    width: 100%
+}
+
+.dropdown-container:focus {
+    outline: none
+}
+
+.dropdown-container .ico {
+    line-height: 0
+}
+
+.dropdown-container .ico.d-arrow {
+    float: right
+}
+
+.dropdown-container .ico.d-arrow:before {
+    background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1.2 1.1 7 6.9l5.8-5.8H1.2Z' fill='%230096d7'/%3E%3C/svg%3E");
+    background-position: 50%;
+    background-repeat: no-repeat;
+    display: inline-block
+}
+
+.dropdown-container .ico.d-arrow>span {
+    left: -10000px;
+    position: absolute;
+    top: auto
+}
+
+.dropdown-container .dropdown-menu {
+    background: #fff;
+    border: 1px solid #007eb5;
+    border-top: none;
+    box-shadow: 0 9px 9px -2px rgba(0,0,0,.4);
+    display: none;
+    margin: 0 0 0 -5px;
+    padding: 6px 0;
+    position: absolute;
+    width: 100%;
+    z-index: 2
+}
+
+.dropdown-container .dropdown-menu:before {
+    border-top: 1px solid #d6d6d6;
+    content: "";
+    display: block;
+    height: 0;
+    margin: 0 10px 12px;
+    width: calc(100% - 20px)
+}
+
+.dropdown-container .dropdown-menu ul {
+    list-style: none;
+    margin: 5px 10px;
+    padding: 0;
+    width: calc(100% - 20px)
+}
+
+.dropdown-container .dropdown-menu ul li {
+    clear: both;
+    color: var(--eia-508-dark-grey);
+    cursor: pointer;
+    display: table;
+    margin-bottom: 5px;
+    width: 100%
+}
+
+.dropdown-container .dropdown-menu ul li a {
+    color: #007eb5;
+    font-size: .875rem;
+    line-height: 1.4;
+    text-decoration: none
+}
+
+.dropdown-container .dropdown-menu ul li:hover {
+    color: #007eb5;
+    text-decoration: underline
+}
+
+.dropdown-container .dropdown-menu ul li.head h2 {
+    border-bottom: 1px solid #999;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    margin: 0 0 7px;
+    padding: 0
+}
+
+.dropdown-container .dropdown-menu ul li.list-seperator {
+    border-top: 1px solid silver
+}
+
+.dropdown-container .dropdown-menu ul li.ico.csv,.dropdown-container .dropdown-menu ul li.ico.doc,.dropdown-container .dropdown-menu ul li.ico.html,.dropdown-container .dropdown-menu ul li.ico.json,.dropdown-container .dropdown-menu ul li.ico.pdf,.dropdown-container .dropdown-menu ul li.ico.ppt,.dropdown-container .dropdown-menu ul li.ico.xls,.dropdown-container .dropdown-menu ul li.ico.zip {
+    list-style: none;
+    margin-left: 0;
+    position: relative
+}
+
+.dropdown-container .dropdown-menu ul li.ico.csv a,.dropdown-container .dropdown-menu ul li.ico.doc a,.dropdown-container .dropdown-menu ul li.ico.html a,.dropdown-container .dropdown-menu ul li.ico.json a,.dropdown-container .dropdown-menu ul li.ico.pdf a,.dropdown-container .dropdown-menu ul li.ico.ppt a,.dropdown-container .dropdown-menu ul li.ico.xls a,.dropdown-container .dropdown-menu ul li.ico.zip a {
+    padding-left: 20px
+}
+
+.dropdown-container .dropdown-menu ul li.ico.csv:before,.dropdown-container .dropdown-menu ul li.ico.doc:before,.dropdown-container .dropdown-menu ul li.ico.html:before,.dropdown-container .dropdown-menu ul li.ico.json:before,.dropdown-container .dropdown-menu ul li.ico.pdf:before,.dropdown-container .dropdown-menu ul li.ico.ppt:before,.dropdown-container .dropdown-menu ul li.ico.xls:before,.dropdown-container .dropdown-menu ul li.ico.zip:before {
+    position: absolute
+}
+
+.dropdown-container:hover .ico.d-arrow:before {
+    background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1.2 1.1 7 6.9l5.8-5.8H1.2Z' fill='%230096d7'/%3E%3C/svg%3E");
+    background-position: 50%;
+    background-repeat: no-repeat
+}
+
+.dropdown-container:hover .dropdown-menu {
+    display: block
+}
+
+.dropdown-container .dropdown-button {
+    color: #007eb5;
+    cursor: pointer;
+    display: inline-block;
+    padding: 6px 0 2px 8px;
+    width: 100%
+}
+
+.dropdown-container .dropdown-button>.text {
+    font-size: .813rem;
+    margin-right: 6px
+}
+
+/* =========================================================
+   Animated legacy dropdown: CSS only, no markup or JS changes.
+   Load AFTER global.min.css. Targets the existing markup:
+   .dropdown-container > .dropdown-button + .dropdown-menu > ul > li > a
+   (dropdown-legacy.css is the same thing, compiled.)
+   ========================================================= */
+
+@dd-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+@dd-speed: 260ms;
+@dd-blue: #007eb5;
+
+.dropdown-container {
+  /* The menu used to be display:none (which can't animate).
+     Now it is always rendered and revealed top-down with clip-path. */
+  .dropdown-menu {
+    display: block;
+    clip-path: inset(0 0 100% 0);          /* fully clipped from the bottom up */
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;                  /* the hidden menu can't be clicked */
+    transition:
+      clip-path @dd-speed @dd-ease,
+      opacity 160ms ease,
+      transform @dd-speed @dd-ease;
+
+    ul li {
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: opacity 180ms ease, transform 180ms @dd-ease;
+    }
+
+    ul li a {
+      display: inline-block;
+      transition: transform 150ms ease;
+    }
+    ul li a:hover,
+    ul li a:focus-visible {
+      transform: translateX(4px);
+    }
+    ul li a:focus-visible {
+      outline: 2px solid @dd-blue;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
+  /* arrow: a text glyph (▾) instead of the SVG background; flips when open */
+  .ico.d-arrow {
+    display: inline-block;
+    line-height: 1;
+    transform-origin: 50% 50%;
+    transition: transform @dd-speed @dd-ease;
+  }
+  .ico.d-arrow::before,
+  &:hover .ico.d-arrow::before {
+    content: "\25BE";
+    background: none;                   /* drop the old SVG icon */
+    width: auto;
+    height: auto;
+    color: @dd-blue;                    /* same as the button text */
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  /* ---------- open: mouse hover, or keyboard focus on a link ---------- */
+  &:hover,
+  &:focus-within {
+    .dropdown-menu {
+      display: block;
+      clip-path: inset(0 -24px -24px -24px); /* negative = let the shadow show */
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+
+      ul li {
+        opacity: 1;
+        transform: none;
+      }
+      ul li:nth-child(2) { transition-delay: 20ms; }
+      ul li:nth-child(3) { transition-delay: 40ms; }
+      ul li:nth-child(4) { transition-delay: 60ms; }
+      ul li:nth-child(5) { transition-delay: 80ms; }
+      ul li:nth-child(6) { transition-delay: 100ms; }
+      ul li:nth-child(n+7) { transition-delay: 120ms; }
+    }
+    .ico.d-arrow { transform: rotate(180deg); }
+  }
+}
+
+/* Reduced motion: open and close instantly */
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-container .dropdown-menu,
+  .dropdown-container .dropdown-menu ul li,
+  .dropdown-container .dropdown-menu ul li a,
+  .dropdown-container .ico.d-arrow {
+    transition: none !important;
+  }
+  .dropdown-container .dropdown-menu,
+  .dropdown-container .dropdown-menu ul li,
+  .dropdown-container .dropdown-menu ul li a {
+    transform: none !important;
+  }
+}

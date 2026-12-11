@@ -1,6 +1,6 @@
 // Entry for the template builder page (builder.html)
-import "/styles/base.less";
-import "/styles/home.less";
-import "/styles/builder.less";
+import "/assets/styles/base.less";
+import "/assets/styles/home.less";
+import "/assets/styles/builder.less";
 
-import "/scripts/template-builder.js";
+import "/assets/scripts/template-builder.js";

@@ -1,0 +1,508 @@
+// ==========================================================================
+// Library chrome: the sidebar, its show/hide toggle, and the header (template.html).
+// Behavior: assets/scripts/docking.js (show/hide) and navigation.js (groups, filter).
+// Only the library page loads this (via style.css); the previews never see it.
+// ==========================================================================
+
+:root {
+	--sidebar-w: 272px;
+	--header-height: 60px;
+	--chrome-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--chrome-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--chrome-speed: 320ms;
+
+	--sb-bg: #161a2c;
+	--sb-bg-2: #1e2339;
+	--sb-line: rgba(255, 255, 255, 0.08);
+	--sb-text: rgba(232, 236, 248, 0.72);
+	--sb-text-strong: #f4f6fc;
+	--sb-muted: rgba(232, 236, 248, 0.45);
+	--sb-hover: rgba(255, 255, 255, 0.06);
+	--sb-accent: #1bbae1;
+	--sb-accent-soft: rgba(27, 186, 225, 0.16);
+	--sb-green: #29d97e;
+
+	--hd-ink: #1f2433;
+	--hd-muted: #6b7184;
+	--hd-line: #e6e8ef;
+}
+
+body {
+	font-family: var(--chrome-font);
+	color: var(--hd-ink);
+	background: #fff;
+	-webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+// Initial paint: no slide-in
+.no-motion *,
+.no-motion *::before,
+.no-motion *::after {
+	transition: none !important;
+}
+
+// ---------- Sidebar ----------
+.sidebar {
+	position: fixed;
+	inset: 0 auto 0 0;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	width: var(--sidebar-w);
+	background:
+		radial-gradient(120% 60% at 0% 0%, rgba(27, 186, 225, 0.1), transparent 60%),
+		linear-gradient(180deg, var(--sb-bg-2), var(--sb-bg));
+	border-right: 1px solid var(--sb-line);
+	color: var(--sb-text);
+	font-family: var(--chrome-font);
+	transform: translateX(-100%);
+	visibility: hidden;
+	transition:
+		transform var(--chrome-speed) var(--chrome-ease),
+		visibility 0s linear var(--chrome-speed);
+}
+
+.docked .sidebar {
+	transform: none;
+	visibility: visible;
+	transition:
+		transform var(--chrome-speed) var(--chrome-ease),
+		visibility 0s;
+}
+
+.sidebar :focus-visible {
+	outline: 2px solid var(--sb-accent);
+	outline-offset: 2px;
+}
+
+// Brand
+.sidebar__brand {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	flex: none;
+	height: var(--header-height);
+	padding: 0 1.25rem;
+	border-bottom: 1px solid var(--sb-line);
+	color: var(--sb-text-strong);
+	text-decoration: none;
+
+	&:hover .sidebar__logo {
+		transform: rotate(-6deg) scale(1.05);
+	}
+}
+
+.sidebar__logo {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 9px;
+	background: linear-gradient(135deg, var(--sb-accent), var(--sb-green));
+	color: #0d1b2a;
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	box-shadow: 0 6px 16px -6px rgba(27, 186, 225, 0.7);
+	transition: transform 0.2s var(--chrome-ease);
+}
+
+.sidebar__brand-text {
+	font-size: 0.98rem;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+}
+
+// Filter
+.sidebar__filter {
+	position: relative;
+	flex: none;
+	padding: 1rem 1rem 0.5rem;
+
+	svg {
+		position: absolute;
+		left: 1.75rem;
+		top: calc(50% + 0.25rem);
+		width: 15px;
+		height: 15px;
+		transform: translateY(-50%);
+		fill: none;
+		stroke: var(--sb-muted);
+		stroke-width: 2;
+		pointer-events: none;
+	}
+
+	input {
+		width: 100%;
+		height: 38px;
+		padding: 0 0.75rem 0 2.2rem;
+		border: 1px solid var(--sb-line);
+		border-radius: 10px;
+		background: rgba(255, 255, 255, 0.05);
+		color: var(--sb-text-strong);
+		font: inherit;
+		font-size: 0.85rem;
+		transition: border-color 0.15s, background 0.15s;
+
+		&::placeholder {
+			color: var(--sb-muted);
+		}
+		&:focus {
+			outline: none;
+			border-color: var(--sb-accent);
+			background: rgba(255, 255, 255, 0.08);
+		}
+	}
+}
+
+// Page list
+.sidebar__nav {
+	flex: 1;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0.5rem 0.75rem 1.5rem;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.sidebar__empty {
+	margin: 0;
+	padding: 0 1.75rem 1.5rem;
+	font-size: 0.85rem;
+	color: var(--sb-muted);
+}
+
+.nav-group {
+	& + & {
+		margin-top: 0.15rem;
+	}
+	&[hidden] {
+		display: none;
+	}
+}
+
+.nav-group__heading {
+	margin: 0;
+	font: inherit;
+}
+
+.nav-group__toggle {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	width: 100%;
+	padding: 0.6rem 0.65rem;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--sb-text-strong);
+	font: inherit;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-align: left;
+	cursor: pointer;
+	transition: background 0.15s;
+
+	&:hover {
+		background: var(--sb-hover);
+	}
+}
+
+.nav-group__label {
+	flex: 1;
+}
+
+.nav-group__count {
+	min-width: 1.6rem;
+	padding: 0.1rem 0.4rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.07);
+	color: var(--sb-muted);
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-align: center;
+}
+
+.nav-group__chevron {
+	width: 16px;
+	height: 16px;
+	fill: none;
+	stroke: var(--sb-muted);
+	stroke-width: 2.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transform: rotate(-90deg);
+	transition: transform 0.25s var(--chrome-ease);
+}
+
+.is-open .nav-group__chevron {
+	transform: none;
+}
+
+// Smooth open/close without measuring heights: animate the grid row from 0fr to 1fr
+.nav-group__panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition:
+		grid-template-rows 0.28s var(--chrome-ease),
+		opacity 0.2s;
+
+	.is-open > & {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+}
+
+.nav-group__list {
+	min-height: 0;
+	overflow: hidden;
+	margin: 0;
+	padding: 0 0 0 0.65rem;
+	list-style: none;
+
+	li {
+		margin: 0;
+		padding: 0;
+		&[hidden] {
+			display: none;
+		}
+	}
+}
+
+.nav-link {
+	position: relative;
+	display: block;
+	margin: 1px 0;
+	padding: 0.42rem 0.75rem 0.42rem 0.9rem;
+	border-radius: 7px;
+	color: var(--sb-text);
+	font-size: 0.875rem;
+	font-weight: 450;
+	line-height: 1.35;
+	text-decoration: none;
+	transition:
+		background 0.15s,
+		color 0.15s;
+
+	// Rail on the left of each group's list
+	&::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		background: var(--sb-line);
+	}
+
+	&:hover {
+		background: var(--sb-hover);
+		color: var(--sb-text-strong);
+	}
+
+	&.active {
+		background: var(--sb-accent-soft);
+		color: #fff;
+		font-weight: 600;
+
+		&::before {
+			left: 0;
+			width: 3px;
+			top: 6px;
+			bottom: 6px;
+			border-radius: 3px;
+			background: var(--sb-accent);
+		}
+	}
+}
+
+// ---------- Content column ----------
+.main-container {
+	position: relative;
+	min-height: 100vh;
+	margin-left: 0;
+	transition: margin-left var(--chrome-speed) var(--chrome-ease);
+}
+
+@media (min-width: 901px) {
+	.docked .main-container {
+		margin-left: var(--sidebar-w);
+	}
+}
+
+// ---------- Header ----------
+header {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	width: 100%;
+	height: var(--header-height);
+	margin-bottom: var(--spacing);
+	padding: 0 var(--spacing) 0 1rem;
+	background: rgba(255, 255, 255, 0.86);
+	backdrop-filter: saturate(1.4) blur(10px);
+	border-bottom: 1px solid var(--hd-line);
+	font-family: var(--chrome-font);
+}
+
+.dock-toggle {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	border: 1px solid var(--hd-line);
+	border-radius: 10px;
+	background: #fff;
+	color: var(--hd-ink);
+	cursor: pointer;
+	box-shadow: 0 1px 2px rgba(29, 34, 56, 0.06);
+	transition:
+		border-color 0.15s,
+		color 0.15s,
+		box-shadow 0.15s;
+
+	svg {
+		width: 20px;
+		height: 20px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	// The chevron points the way the sidebar will move
+	.dock-toggle__chevron {
+		transform-box: fill-box;
+		transform-origin: center;
+		transform: rotate(180deg);
+		transition: transform var(--chrome-speed) var(--chrome-ease);
+	}
+
+	&[aria-expanded="true"] .dock-toggle__chevron {
+		transform: none;
+	}
+
+	&:hover {
+		border-color: #c9cede;
+		color: #0b6f88;
+		box-shadow: 0 4px 12px -6px rgba(29, 34, 56, 0.35);
+	}
+
+	&:focus-visible {
+		outline: 3px solid rgba(27, 186, 225, 0.45);
+		outline-offset: 2px;
+	}
+}
+
+.breadcrumb {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-width: 0;
+	margin: 0;
+	font-size: 0.875rem;
+	color: var(--hd-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.breadcrumb__topic {
+	text-transform: capitalize;
+}
+
+.breadcrumb__sep {
+	color: #c3c7d3;
+}
+
+.breadcrumb__page {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--hd-ink);
+	font-weight: 600;
+}
+
+header .home-link {
+	margin-left: auto;
+	flex: none;
+	padding: 0.4rem 0.8rem;
+	border-radius: 999px;
+	color: var(--hd-muted);
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition:
+		background 0.15s,
+		color 0.15s;
+
+	&:hover {
+		background: #f2f4f8;
+		color: var(--hd-ink);
+	}
+}
+
+// ---------- Narrow screens: the sidebar slides over the content ----------
+.sidebar-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 25;
+	background: rgba(12, 15, 28, 0.45);
+	backdrop-filter: blur(2px);
+	animation: backdrop-in 0.25s ease;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+@keyframes backdrop-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (max-width: 900px) {
+	:root {
+		--sidebar-w: min(300px, 86vw);
+	}
+	.sidebar {
+		box-shadow: 24px 0 48px -24px rgba(0, 0, 0, 0.6);
+	}
+	.sidebar-overlay-open {
+		overflow: hidden; // the page behind doesn't scroll
+	}
+	header .home-link {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sidebar,
+	.main-container,
+	.nav-group__panel,
+	.nav-group__chevron,
+	.dock-toggle__chevron,
+	.sidebar-backdrop {
+		transition: none !important;
+		animation: none !important;
+	}
+}

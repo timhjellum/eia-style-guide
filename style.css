@@ -1,3 +1,4 @@
 
-@import "/styles/base.less";
-@import "/styles/shared.less";
+@import "/assets/styles/base.less";
+@import "/assets/styles/shared.less";
+@import "/assets/styles/chrome.less";

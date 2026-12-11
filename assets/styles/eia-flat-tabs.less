@@ -1,0 +1,161 @@
+// ---------------------------------------------------------------
+// EIA flat tabs — a variation of .eia-tabs (style.less).
+//
+// Same HTML as the standard tabs, plus one class:
+//   <div class="l-col eia-tabs eia-flat-tabs"> … </div>
+//
+// Everything the standard tabs already do (hidden-but-focusable radios,
+// selected tab, panels, keyboard focus ring) comes from style.less.
+// This file only:
+//   1. re-points the shared --eia-tab-* variables for the flat look,
+//   2. lays the tabs out as equal-width columns,
+//   3. adds the sliding indicator, the rule under the tabs and the panel fade.
+//
+// Load after style.less. Uses :has() to count the tabs (Baseline 2023);
+// without it the indicator is hidden and everything else still works.
+// ---------------------------------------------------------------
+
+@eia-flat-tab-max: 7; // keep in step with @eia-tab-max in style.less
+
+// Registered so the indicator can't silently disappear: if either value is
+// missing or invalid, the browser uses initial-value instead of 0px / transparent.
+// initial-value has to be a literal (no var()), so keep the color in step with
+// --eia-flat-tab-indicator-color below.
+@property --eia-flat-tab-indicator-height {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 4px;
+}
+
+@property --eia-flat-tab-indicator-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #333; // --eia-grey-8
+}
+
+.eia-flat-tabs {
+  // Shared tab variables, re-pointed for the flat style
+  --eia-tab-border-width: 0px;
+  --eia-tab-border-bottom-width: 0px;
+  --eia-tab-border-bottom-margin: 0px;
+  --eia-tab-padding: 1em;
+  --eia-tab-font-weight: var(--400);
+  --eia-tab-letter-spacing: 0px;
+  --eia-tab-color-active-hover: var(--eia-tab-color-active);
+  --eia-tab-color-inactive-hover: var(--eia-tab-color-active);
+  --eia-tab-transition: all .2s ease-in-out;
+
+  // Flat-only variables
+  --eia-flat-tab-rule: 4px solid silver;                       // full-width line under the tabs
+  --eia-flat-tab-indicator-height: 4px;
+  --eia-flat-tab-indicator-color: var(--eia-tab-border-color-active);
+  --eia-flat-tab-indicator-radius: 1px;
+  --eia-flat-tab-indicator-transition: all .33s cubic-bezier(0.38, 0.8, 0.32, 1.07);
+  --eia-flat-tab-content-padding: 1.5em 0.5em;
+  --eia-flat-tab-content-line-height: 1.4;
+  --eia-flat-tab-content-animation: eia-flat-tab-content .3s ease-in-out 1;
+
+  // Tabs as equal-width columns, as wide as the longest label
+  > ul {
+    position: relative; // anchors the indicator
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    width: auto;
+    margin: 0;
+    padding-bottom: var(--eia-flat-tab-indicator-height);
+
+    li label {
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    // Sliding indicator
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: calc(100% / var(--eia-tab-count));
+      height: var(--eia-flat-tab-indicator-height);
+      border-radius: var(--eia-flat-tab-indicator-radius);
+      background: var(--eia-flat-tab-indicator-color);
+      transform: translateX(calc(var(--eia-tab-index, 0) * 100%));
+      transition: var(--eia-flat-tab-indicator-transition);
+    }
+  }
+
+  // Rule under the tabs; the indicator sits on top of it
+  .tab-content {
+    margin-top: calc(var(--eia-flat-tab-indicator-height) * -1);
+    border-top: var(--eia-flat-tab-rule);
+    padding: var(--eia-flat-tab-content-padding);
+    line-height: var(--eia-flat-tab-content-line-height);
+    animation: var(--eia-flat-tab-content-animation);
+  }
+}
+
+// Count the tabs and track the selected one, for the indicator's width and position
+each(range(@eia-flat-tab-max), {
+  @offset: (@value - 1); // (each() already defines @index, so a different name)
+
+  .eia-flat-tabs:has(> [type=radio]:nth-of-type(@{value}):last-of-type) {
+    --eia-tab-count: @{value};
+  }
+
+  .eia-flat-tabs > [type=radio]:nth-of-type(@{value}):checked ~ ul {
+    --eia-tab-index: @{offset};
+  }
+
+  .eia-flat-tabs > [type=radio]:nth-of-type(@{value}):checked ~ ul > li:nth-of-type(@{value}) label {
+    cursor: default;
+  }
+});
+
+@keyframes eia-flat-tab-content {
+  from {
+    opacity: 0;
+    transform: translateY(5%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+/*
+@media (max-width: 1000px) {
+  .eia-flat-tabs > ul li label {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 600px) {
+  .eia-flat-tabs {
+    --eia-tab-padding: 5px;
+    --eia-tab-background-color-active: rgba(0, 0, 0, 0.08);
+
+    > ul {
+      padding-bottom: 0;
+
+      li label {
+        border-radius: 5px;
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+
+    .tab-content {
+      margin-top: 20px;
+    }
+  }
+}
+*/
+@media (prefers-reduced-motion: reduce) {
+  .eia-flat-tabs {
+    --eia-flat-tab-indicator-transition: none;
+    --eia-flat-tab-content-animation: none;
+  }
+}

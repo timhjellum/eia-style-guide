@@ -7,11 +7,18 @@
      .example__switcher – optional buttons that swap a class on the preview's first element
    This script adds "Copy HTML" and "Show HTML" to every preview. Copied HTML is the
    preview's markup, dedented, with style-guide-only classes (eia, eia-*) removed.
+   Page options (on the .pattern-page element):
+     data-keep-eia-classes   – keep eia-* classes in copied HTML (they're real EIA classes on that page)
+     .pattern-page--gallery  – the card gallery look of Base > Icons: a stats strip, examples in a
+                               responsive grid of cards, and each card's HTML shown from the start
    ========================================================================== */
 import hljs from "highlight.js/lib/core";
 import xml from "highlight.js/lib/languages/xml";
 import hljsTheme from "highlight.js/styles/atom-one-dark.css?raw";
 import pageCss from "../../styles/pattern-examples.css?raw";
+// EIA component styles (tabs, flat tabs, select...) for the previews; see eia-components.less.
+// Their :root custom properties are moved to :host, since :root matches nothing in a shadow root.
+import eiaComponentsCss from "../../styles/eia-components.less?inline";
 
 hljs.registerLanguage("html", xml);
 
@@ -40,7 +47,7 @@ function dedent(text) {
 	var min = Infinity;
 	lines.forEach(function (line) {
 		if (!line.trim()) return;
-		var lead = line.match(/^\t*/)[0].length;
+		var lead = line.match(/^[ \t]*/)[0].length; // tabs or spaces
 		if (lead < min) min = lead;
 	});
 	if (!isFinite(min)) min = 0;
@@ -51,9 +58,9 @@ function dedent(text) {
 		.join("\n");
 }
 
-function htmlFor(preview) {
+function htmlFor(preview, keepClasses) {
 	var clone = preview.cloneNode(true);
-	stripStyleGuideClasses(clone);
+	if (!keepClasses) stripStyleGuideClasses(clone);
 	return dedent(clone.innerHTML);
 }
 
@@ -93,7 +100,7 @@ export default function mountPatternExamples(root) {
 
 	// ---------- Styles inside the preview ----------
 	var style = document.createElement("style");
-	style.textContent = hljsTheme + "\n" + pageCss;
+	style.textContent = hljsTheme + "\n" + pageCss + "\n" + eiaComponentsCss.replace(/:root\b/g, ":host");
 	root.prepend(style);
 
 	var eiaLink = document.createElement("link");
@@ -117,6 +124,26 @@ export default function mountPatternExamples(root) {
 	});
 
 	var sections = [].slice.call(page.querySelectorAll(".example"));
+	var keepClasses = page.hasAttribute("data-keep-eia-classes");
+	var gallery = page.classList.contains("pattern-page--gallery");
+
+	// ---------- Gallery look: stats strip, and the examples in a grid of cards ----------
+	if (gallery && sections.length) {
+		var stats = document.createElement("ul");
+		stats.className = "pattern-stats";
+		stats.innerHTML =
+			"<li><strong></strong>" + (sections.length === 1 ? "example" : "examples") + "</li>" +
+			"<li><strong>1</strong>click to copy</li>";
+		stats.querySelector("strong").textContent = String(sections.length);
+		page.prepend(stats);
+
+		var grid = document.createElement("div");
+		grid.className = "example-grid";
+		sections[0].before(grid);
+		sections.forEach(function (section) {
+			grid.appendChild(section);
+		});
+	}
 
 	// ---------- Jump list (hash links would fight the library's hash routing, so these are buttons) ----------
 	if (sections.length >= 6) {
@@ -156,8 +183,8 @@ export default function mountPatternExamples(root) {
 		var copyButton = makeButton("pe-copy", COPY_ICON, "Copy HTML");
 		copyButton.setAttribute("aria-label", "Copy HTML for " + name);
 
-		var showButton = makeButton("pe-show", CODE_ICON, "Show HTML");
-		showButton.setAttribute("aria-expanded", "false");
+		var showButton = makeButton("pe-show", CODE_ICON, gallery ? "Hide HTML" : "Show HTML");
+		showButton.setAttribute("aria-expanded", String(gallery));
 		showButton.setAttribute("aria-controls", codeId);
 
 		tools.appendChild(copyButton);
@@ -166,7 +193,7 @@ export default function mountPatternExamples(root) {
 		var codeWrap = document.createElement("div");
 		codeWrap.className = "example__code";
 		codeWrap.id = codeId;
-		codeWrap.hidden = true;
+		codeWrap.hidden = !gallery;
 		codeWrap.innerHTML = '<pre><code class="hljs language-html"></code></pre>';
 		var codeEl = codeWrap.querySelector("code");
 
@@ -174,12 +201,13 @@ export default function mountPatternExamples(root) {
 		tools.after(codeWrap);
 
 		function renderCode() {
-			codeEl.innerHTML = hljs.highlight(htmlFor(preview), { language: "html" }).value;
+			codeEl.innerHTML = hljs.highlight(htmlFor(preview, keepClasses), { language: "html" }).value;
 		}
+		if (gallery) renderCode();
 
 		var resetTimer;
 		copyButton.addEventListener("click", function () {
-			copyText(htmlFor(preview)).then(
+			copyText(htmlFor(preview, keepClasses)).then(
 				function () {
 					copyButton.classList.add("is-copied");
 					copyButton.querySelector(".pe-btn__label").textContent = "Copied";

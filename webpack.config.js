@@ -9,6 +9,13 @@ const PAGE_DIRS = ['base', 'layouts', 'modules', 'states', 'templates', 'themes'
 
 const isProduction = process.env.NODE_ENV == 'production';
 
+// Root paths in CSS url() (such as /fonts/... in eia-variables.less) are paths on EIA's server.
+// Leave them as they are instead of looking for the files in this project.
+const cssLoader = {
+	loader: 'css-loader',
+	options: { url: { filter: (url) => !url.startsWith('/') } },
+};
+
 
 const stylesHandler = isProduction ? MiniCssExtractPlugin.loader : 'style-loader';
 
@@ -20,6 +27,8 @@ const config = {
 	},
 	output: {
 		path: path.resolve(__dirname, 'dist'),
+		// Content hashes in chunk names, so a browser never serves an old copy of a page's code
+		chunkFilename: '[id].[contenthash:8].js',
 		assetModuleFilename: 'images/[name][ext][query]',
 		// Relative paths: the built site works from any folder on any server
 		publicPath: 'auto',
@@ -33,16 +42,19 @@ const config = {
 		new HtmlWebpackPlugin({
 			template: 'index.html',
 			filename: 'index.html',
+			hash: true, // adds ?<build hash> to main.js/main.css links, for the same reason
 			chunks: ['home'],
 		}),
 		new HtmlWebpackPlugin({
 			template: 'template.html',
 			filename: 'template.html',
+			hash: true, // adds ?<build hash> to main.js/main.css links, for the same reason
 			chunks: ['main'],
 		}),
 		new HtmlWebpackPlugin({
 			template: 'builder.html',
 			filename: 'builder.html',
+			hash: true, // adds ?<build hash> to main.js/main.css links, for the same reason
 			chunks: ['builder'],
 		}),
 	],
@@ -68,11 +80,18 @@ const config = {
 				test: /\.css$/i,
 				resourceQuery: { not: [/raw/] },
 				sideEffects: true, // keep CSS imports from packages marked sideEffects:false (e.g. lenis)
-				use: [stylesHandler, 'css-loader', 'less-loader'],
+				use: [stylesHandler, cssLoader, 'less-loader'],
       },
 		{
+				// "file.less?inline" compiles the Less and imports the CSS as a string, to inject into a shadow root
 				test: /\.less$/i,
-				use: [stylesHandler, 'css-loader', 'less-loader'],
+				resourceQuery: /inline/,
+				use: [{ loader: 'css-loader', options: { exportType: 'string', url: false } }, 'less-loader'],
+			},
+			{
+				test: /\.less$/i,
+				resourceQuery: { not: [/inline/] },
+				use: [stylesHandler, cssLoader, 'less-loader'],
 			},
 				{
 				test: /\.(woff2?|ttf|eot)(\?v=\w+)?$/,

@@ -1,0 +1,195 @@
+<div class="pattern-page pattern-page--tabs pattern-page--gallery" data-page-script="pattern-examples" data-keep-eia-classes>
+    <div class="pattern-intro">
+        <p>Tabs break content into sections that swap in place to save space, much like an accordion.</p>
+        <h2>How the tabs markup works</h2>
+        <ol>
+            <li><strong>The tabs</strong> themselves go in an ordered (<code>&lt;ol&gt;</code>) or unordered (<code>&lt;ul&gt;</code>) list.</li>
+            <li><strong>Each tab title</strong> goes in a list item (<code>&lt;li&gt;</code>), wrapped by an anchor (<code>&lt;a&gt;</code>) with an <code>href</code>.</li>
+            <li><strong>Each tab panel</strong> can be any element, but its <code>id</code> must match the hash in its tab's anchor.</li>
+        </ol>
+    </div>
+    <section class="example" id="tabs">
+        <h2 class="example__title">No Script Tabs (EIA default style)</h2>
+
+        <div class="example__preview">
+            <!-- start eia tabs -->
+            <div class="eia-tabs">
+                <input type="radio" id="section-one-eia-tab-1" name="section-one" checked="" />
+                <input type="radio" id="section-one-eia-tab-2" name="section-one" />
+                <input type="radio" id="section-one-eia-tab-3" name="section-one" />
+                <ul class="l-margin-bottom">
+                    <li><label for="section-one-eia-tab-1">Tab 1</label></li>
+                    <li><label for="section-one-eia-tab-2">Tab 2</label></li>
+                    <li><label for="section-one-eia-tab-3">Tab 3</label></li>
+                </ul>
+                <div class="tab-content">
+                    <div class="l-row l-full-width-col">
+                        <div class="l-col article">
+                            <ul>
+                                <li>Tab 1 content</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content">
+                    <div class="l-row l-full-width-col">
+                        <div class="l-col article">
+                            <ul>
+                                <li>Tab 2 content</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content">
+                    <div class="l-row l-full-width-col">
+                        <div class="l-col article">
+                            <ul>
+                                <li>Tab 3 content</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- end -->
+        </div>
+    </section>
+    <section class="example" id="flat-tabs">
+        <h2 class="example__title">Flat Tabs</h2>
+
+        <div class="example__preview">
+            <!-- start Flat tabs: the same markup as the standard tabs, plus the eia-flat-tabs class.
+                 Needs style.less, then eia-flat-tabs.less.
+                 Give each tab group its own radio name and ids. -->
+            <div class="eia-tabs eia-flat-tabs">
+                <input type="radio" id="section-two-eia-tab-1" name="section-two" checked>
+                <input type="radio" id="section-two-eia-tab-2" name="section-two">
+                <input type="radio" id="section-two-eia-tab-3" name="section-two">
+                <input type="radio" id="section-two-eia-tab-4" name="section-two">
+                <ul class="l-margin-bottom">
+                    <li><label for="section-two-eia-tab-1">Tab 1</label></li>
+                    <li><label for="section-two-eia-tab-2">Tab 2</label></li>
+                    <li><label for="section-two-eia-tab-3">Tab 3</label></li>
+                    <li><label for="section-two-eia-tab-4">Tab 4</label></li>
+                </ul>
+                <div class="tab-content">
+                    <div class="l-row l-full-width-col">
+                        <div class="l-col article">
+                            <ul>
+                                <li>Tab 1 content</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content">
+                    <div class="l-row l-full-width-col">
+                        <div class="l-col article">
+                            <ul>
+                                <li>Tab 2 content</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content">
+                    <div class="l-row l-full-width-col">
+                        <div class="l-col article">
+                            <ul>
+                                <li>Tab 3 content</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content">
+                    <div class="l-row l-full-width-col">
+                        <div class="l-col article">
+                            <ul>
+                                <li>Tab 4 content</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- end -->
+             
+            
+            
+        </div>
+    </section>
+    <!--section class="example" id="keyboard-interaction">
+        <h2 class="example__title">Keyboard Interaction</h2>
+        <div class="example__desc">
+            <p>When focus is on a tab:</p>
+            <ul>
+                <li><code>UP</code>/<code>LEFT</code>: move focus to the previous tab (wraps to the last tab) and activate it after a short delay.</li>
+                <li><code>DOWN</code>/<code>RIGHT</code>: move focus to the next tab (wraps to the first tab) and activate it after a short delay.</li>
+                <li><code>CTRL</code> + <code>UP</code>/<code>LEFT</code>: move focus to the previous tab (wraps); activate it manually.</li>
+                <li><code>CTRL</code> + <code>DOWN</code>/<code>RIGHT</code>: move focus to the next tab (wraps); activate it manually.</li>
+                <li><code>HOME</code>: move focus to the first tab and activate it after a short delay.</li>
+                <li><code>END</code>: move focus to the last tab and activate it after a short delay.</li>
+                <li><code>CTRL</code> + <code>HOME</code>: move focus to the first tab; activate it manually.</li>
+                <li><code>CTRL</code> + <code>END</code>: move focus to the last tab; activate it manually.</li>
+                <li><code>SPACE</code>: activate the panel for the focused tab.</li>
+                <li><code>ENTER</code>: activate or toggle the panel for the focused tab.</li>
+                <li><code>ALT</code>/<code>OPTION</code> + <code>PAGE UP</code>: move focus to the previous tab and activate it immediately.</li>
+                <li><code>ALT</code>/<code>OPTION</code> + <code>PAGE DOWN</code>: move focus to the next tab and activate it immediately.</li>
+            </ul>
+            <p>When focus is in a panel:</p>
+            <ul>
+                <li><code>CTRL</code> + <code>UP</code>: move focus to the panel's tab.</li>
+                <li><code>ALT</code>/<code>OPTION</code> + <code>PAGE UP</code>: move focus to the previous tab and activate it immediately.</li>
+                <li><code>ALT</code>/<code>OPTION</code> + <code>PAGE DOWN</code>: move focus to the next tab and activate it immediately.</li>
+            </ul>
+        </div>
+    </section>
+    <section class="example" id="fake-tabs">
+        <h2 class="example__title">Responsive Fake Tabs</h2>
+        <div class="example__desc">
+            <p>Use <code>.fake-tabs</code> with a <code>ul.responsive</code>. Mark the current tab <code>.tab-nav-active</code> and the others <code>.tab-nav</code>.</p>
+        </div>
+        <div class="example__switcher" role="group" aria-label="Column style">
+            <button type="button" data-class="article" aria-pressed="true">Article</button>
+            <button type="button" data-class="primary" aria-pressed="false">Primary</button>
+            <button type="button" data-class="primary-alt" aria-pressed="false">Primary-alt</button>
+            <button type="button" data-class="secondary" aria-pressed="false">Secondary</button>
+            <button type="button" data-class="secondary-alt" aria-pressed="false">Secondary-alt</button>
+        </div>
+        <div class="example__preview">
+            <div class="article">
+                <div class="fake-tabs">
+                    <ul class="responsive">
+                        <li class="tab-nav-active"><a href="#">Consumption</a></li>
+                        <li class="tab-nav"><a href="#">Electricity</a></li>
+                        <li class="tab-nav"><a href="#">Production</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <p>Consumption content.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="example" id="sub-tabs">
+        <h2 class="example__title">Sub Tabs</h2>
+        <div class="example__desc">
+            <p>Use <code>.sub-tabs</code>. Mark the current tab <code>.sub-tab-nav-active</code> and the others <code>.sub-tab-nav</code>. The color follows the parent column class: <code>.article</code>, <code>.primary</code>, <code>.primary-alt</code>, <code>.secondary</code> or <code>.secondary-alt</code>.</p>
+        </div>
+        <div class="example__switcher" role="group" aria-label="Column style">
+            <button type="button" data-class="article" aria-pressed="true">Article</button>
+            <button type="button" data-class="primary" aria-pressed="false">Primary</button>
+            <button type="button" data-class="primary-alt" aria-pressed="false">Primary-alt</button>
+            <button type="button" data-class="secondary" aria-pressed="false">Secondary</button>
+            <button type="button" data-class="secondary-alt" aria-pressed="false">Secondary-alt</button>
+        </div>
+        <div class="example__preview">
+            <div class="article">
+                <div class="sub-tabs">
+                    <ul>
+                        <li class="sub-tab-nav-active"><a href="#">Key takeaways from the Reference case and side cases</a></li>
+                        <li class="sub-tab-nav"><a href="#">The <em>Annual Energy Outlook 2022</em> explores long-term energy trends in the United States</a></li>
+                        <li class="sub-tab-nav"><a href="#">What is the AEO2022 Reference case?</a></li>
+                        <li class="sub-tab-nav"><a href="#">What are the side cases?</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section-->
+</div>

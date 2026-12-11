@@ -13,6 +13,9 @@
 	--line: #e3e6ee;
 	--paper: #f5f6fa;
 	--card: #ffffff;
+	--navy-deep: #1d2238;
+	--eia-green: #29d97e;
+	--radius: 14px;
 	--note: #fff6e5;
 	--note-line: #f0b44c;
 	--mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
@@ -278,4 +281,264 @@
 .pattern-page .example__preview,
 .pattern-page .example__preview :not(.ico, [class*="ico-"], [class*="-icon"]) {
 	font-family: "Jost", "Open Sans", system-ui, sans-serif !important;
+}
+
+/* ==========================================================================
+   Gallery look (.pattern-page--gallery), matching Base > Icons (styles/icons-gallery.css):
+   a soft gray frame, a stats strip, the intro as a white card, and each example as a
+   card in a responsive grid, with its preview on top and its HTML below.
+   ========================================================================== */
+.pattern-page.pattern-page--gallery {
+	padding: 1.5rem 1rem;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--paper);
+}
+
+/* ---------- Stats ---------- */
+.pattern-page--gallery .pattern-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin: 0 0 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+
+.pattern-page--gallery .pattern-stats li {
+	display: flex;
+	align-items: baseline;
+	gap: 0.45rem;
+	margin: 0;
+	padding: 0.65rem 1.1rem;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: #fff;
+	font-size: 0.9rem;
+	color: var(--muted);
+	box-shadow: 0 1px 2px rgba(29, 34, 56, 0.05);
+}
+
+.pattern-page--gallery .pattern-stats li::before {
+	content: none;
+}
+
+.pattern-page--gallery .pattern-stats strong {
+	font-size: 1.5rem;
+	line-height: 1;
+	color: var(--navy);
+}
+
+/* ---------- Intro card ---------- */
+.pattern-page--gallery .pattern-intro {
+	max-width: none;
+	margin: 0 0 2rem;
+	padding: 1.1rem 1.25rem 1.25rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: #fff;
+	font-size: 0.95rem;
+	color: var(--muted);
+}
+
+.pattern-page--gallery .pattern-intro > p:first-child {
+	margin-top: 0;
+	font-size: 1.05rem;
+	color: var(--ink);
+}
+
+.pattern-page--gallery .pattern-intro h2 {
+	margin: 1rem 0 0.6rem;
+	font-size: 1.1rem;
+	color: var(--navy);
+}
+
+.pattern-page--gallery .pattern-intro ol,
+.pattern-page--gallery .pattern-intro ul {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0;
+	padding-left: 1.25rem;
+}
+
+.pattern-page--gallery .pattern-intro li {
+	margin: 0;
+}
+
+.pattern-page--gallery .pattern-intro strong {
+	color: var(--ink);
+}
+
+.pattern-page--gallery .pattern-intro code,
+.pattern-page--gallery .example__desc code {
+	padding: 0;
+	background: none;
+	color: var(--navy);
+}
+
+/* ---------- Jump list and class switchers as chips ---------- */
+.pattern-page--gallery .pattern-toc button,
+.pattern-page--gallery .example__switcher .pe-btn {
+	min-height: 36px;
+	padding: 0 0.95rem;
+	border-radius: 999px;
+	background: #fff;
+	font-weight: 600;
+	color: var(--muted);
+}
+
+.pattern-page--gallery .pattern-toc button:hover,
+.pattern-page--gallery .example__switcher .pe-btn:hover {
+	border-color: #c9cede;
+	color: var(--ink);
+}
+
+.pattern-page--gallery .example__switcher button[aria-pressed="true"] {
+	background: var(--navy);
+	border-color: var(--navy);
+	color: #fff;
+}
+
+/* ---------- Cards: one per row, full width ---------- */
+.pattern-page--gallery .example-grid {
+	display: grid;
+	grid-template-columns: 100%;
+	gap: 1rem;
+}
+
+.pattern-page--gallery .example {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	margin: 0;
+	padding-bottom: 1rem;
+	border-radius: var(--radius);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pattern-page--gallery .example {
+		transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+	}
+
+	.pattern-page--gallery .example:hover {
+		transform: translateY(-3px);
+		border-color: #cfe7f3;
+		box-shadow: 0 14px 28px -16px rgba(29, 34, 56, 0.35);
+	}
+}
+
+/* Card order: preview, title, notes, switcher, HTML, buttons */
+.pattern-page--gallery .example__preview {
+	order: 0;
+}
+.pattern-page--gallery .example__title {
+	order: 1;
+}
+.pattern-page--gallery .example__desc,
+.pattern-page--gallery .example__live {
+	order: 2;
+}
+.pattern-page--gallery .example__switcher {
+	order: 3;
+}
+.pattern-page--gallery .example__code {
+	order: 4;
+}
+.pattern-page--gallery .example__tools {
+	order: 5;
+}
+
+.pattern-page--gallery .example > * {
+	margin: 0 1rem;
+}
+
+/* Preview: the top of the card, on a soft tinted backdrop */
+.pattern-page--gallery .example > .example__preview {
+	margin: 0;
+	min-height: 140px;
+	padding: 1.5rem;
+	border: 0;
+	border-bottom: 1px solid var(--line);
+	border-radius: 0;
+	background:
+		radial-gradient(circle at 50% 120%, rgba(27, 186, 225, 0.12), transparent 70%),
+		#fafbfd;
+}
+
+.pattern-page--gallery .example__title {
+	padding: 0;
+	font-size: 1.05rem;
+	color: var(--navy);
+	background: none;
+}
+
+.pattern-page--gallery .example__desc {
+	padding: 0;
+	font-size: 0.92rem;
+	color: var(--muted);
+}
+
+.pattern-page--gallery .example__live {
+	padding: 0;
+}
+
+/* HTML: dark code block, like the icon cards */
+.pattern-page--gallery .example__code pre {
+	max-height: 22rem;
+	border-radius: 8px;
+	background: var(--navy-deep);
+	font-size: 0.75rem;
+}
+
+.pattern-page--gallery .example__code code {
+	padding: 0.7rem 0.8rem;
+	background: none;
+	color: #d7def0;
+	tab-size: 2;
+	white-space: pre-wrap; /* wrap at spaces only, like the icon cards */
+}
+
+/* Buttons: full width, like the icon cards' copy button */
+.pattern-page--gallery .example__tools {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.5rem;
+}
+
+.pattern-page--gallery .example__tools .pe-btn {
+	justify-content: center;
+	min-height: 40px;
+	border-radius: 9px;
+	background: #fff;
+	font-weight: 700;
+	color: var(--navy);
+}
+
+.pattern-page--gallery .example__tools .pe-btn:hover {
+	border-color: var(--cyan);
+	color: #0b6f88;
+}
+
+.pattern-page--gallery .example__tools .pe-btn.is-copied {
+	background: #e7f9ef;
+	border-color: var(--eia-green);
+	color: #12744a;
+}
+
+/* Let open dropdowns (eia-select) spill out of the preview and over the next card */
+.pattern-page--gallery .example {
+	position: relative;
+	overflow: visible;
+}
+
+.pattern-page--gallery .example:focus-within,
+.pattern-page--gallery .example:has(.select--expand:checked) {
+	z-index: 5;
+}
+
+.pattern-page--gallery .example > .example__preview {
+	position: relative;
+	z-index: 2;
+	overflow: visible;
+	border-radius: var(--radius) var(--radius) 0 0;
 }

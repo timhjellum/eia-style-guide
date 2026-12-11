@@ -1,0 +1,192 @@
+@import "eia-variables";
+
+// ---------------------------------------------------------------
+// EIA tabs — CSS-only, radio-driven.
+// All values come from the --eia-tab-* properties in eia-variables.less.
+//
+// Markup: N radios, then a <ul> of N labels, then N .tab-content panels,
+// all direct children of .eia-tabs. No tab-count attribute needed.
+//
+// Keyboard: Tab moves focus to the tab group, arrow keys switch tabs
+// (native radio-group behavior). The radios are visually hidden but stay
+// focusable, and the focused tab's label gets the focus ring.
+// ---------------------------------------------------------------
+
+#view-toggle {
+  position: relative;
+  //overflow-x: hidden;
+  //padding-bottom: var(--eia-tabs-padding-bottom);
+  width: 100%;
+border-bottom-width: var(--eia-tab-border-bottom-width);
+        border-bottom-style: var(--eia-tab-border-style);
+        border-bottom-color: var(--eia-tab-border-color);
+  display: flex;
+  flex-direction: row;
+  > button {
+    //display: block;
+    margin-bottom: var(--eia-tab-border-bottom-margin);
+    padding: var(--eia-tab-padding);
+    border-width: var(--eia-tab-border-width);
+    border-style: var(--eia-tab-border-style);
+    border-color: var(--eia-tab-border-color-inactive);
+    border-bottom-width: var(--eia-tab-border-bottom-width);
+    border-bottom-color: var(--eia-tab-border-bottom-color-inactive);
+    background: var(--eia-tab-background-color-inactive);
+    color: var(--eia-tab-color-inactive);
+    font-weight: var(--eia-tab-font-weight);
+    letter-spacing: var(--eia-tab-letter-spacing);
+    cursor: pointer;
+    transition: var(--eia-tab-transition);
+&.is-active {
+border-width: var(--eia-tab-border-width);
+      border-style: var(--eia-tab-border-style);
+      border-color: var(--eia-tab-border-color-active);
+      border-bottom-width: var(--eia-tab-border-bottom-width);
+      border-bottom-color: var(--eia-tab-border-bottom-color-active);
+      background: var(--eia-tab-background-color-active);
+      color: var(--eia-tab-color-active);
+}
+    &:hover {
+      color: var(--eia-tab-color-inactive-hover);
+    }
+  }
+}
+#measure-toggle {
+  margin-top: 1.3em;
+  display: flex;
+  flex-direction: row;
+  button {
+    border: none;
+    background-color: transparent;
+    color: var(--eia-508-link-color);
+    margin-right: 1.5em;
+    &:last-child {
+margin-right: 0;
+    }
+    &:hover {
+      text-decoration: underline;
+    }
+    &.is-active {
+      color: var(--eia-tab-color-active);
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Most tabs a single group supports. Raise it if a group ever needs more.
+@eia-tab-max: 7;
+
+@media (min-width: 1px) {
+  .eia-tabs {
+    position: relative; // anchors the visually hidden radios
+    overflow-x: hidden;
+    padding-bottom: var(--eia-tabs-padding-bottom);
+    width: 100%;
+
+    // Visually hidden, still focusable (display: none removes them from keyboard navigation)
+    [type="radio"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      opacity: 0;
+
+      &:checked ~ ul > li:hover label {
+        color: var(--eia-tab-color-active-hover);
+      }
+    }
+
+    > ul {
+      display: flex;
+      width: 100%;
+      list-style: none;
+      padding: 0;
+      border-bottom-width: var(--eia-tab-border-bottom-width);
+      border-bottom-style: var(--eia-tab-border-style);
+      border-bottom-color: var(--eia-tab-border-color);
+
+      li {
+        label {
+          display: block;
+          margin-bottom: var(--eia-tab-border-bottom-margin);
+          padding: var(--eia-tab-padding);
+          border-width: var(--eia-tab-border-width);
+          border-style: var(--eia-tab-border-style);
+          border-color: var(--eia-tab-border-color-inactive);
+          border-bottom-width: var(--eia-tab-border-bottom-width);
+          border-bottom-color: var(--eia-tab-border-bottom-color-inactive);
+          background: var(--eia-tab-background-color-inactive);
+          color: var(--eia-tab-color-inactive);
+          font-weight: var(--eia-tab-font-weight);
+          letter-spacing: var(--eia-tab-letter-spacing);
+          cursor: pointer;
+          transition: var(--eia-tab-transition);
+        }
+
+        &:hover label {
+          color: var(--eia-tab-color-inactive-hover);
+        }
+      }
+    }
+
+    .tab-content {
+      display: none;
+    }
+  }
+
+  // Selected tab, focus ring and visible panel for tabs 1 … @eia-tab-max
+  each(range(@eia-tab-max), {
+    // selected tab
+    .eia-tabs [type=radio]:nth-of-type(@{value}):checked ~ ul > li:nth-of-type(@{value}) label {
+      border-width: var(--eia-tab-border-width);
+      border-style: var(--eia-tab-border-style);
+      border-color: var(--eia-tab-border-color-active);
+      border-bottom-width: var(--eia-tab-border-bottom-width);
+      border-bottom-color: var(--eia-tab-border-bottom-color-active);
+      background: var(--eia-tab-background-color-active);
+      color: var(--eia-tab-color-active);
+    }
+
+    // keyboard focus ring
+    .eia-tabs [type=radio]:nth-of-type(@{value}):focus-visible ~ ul > li:nth-of-type(@{value}) label {
+      outline: var(--eia-tab-focus-ring);
+      outline-offset: var(--eia-tab-focus-ring-offset);
+    }
+
+    // visible panel
+    .eia-tabs [type=radio]:nth-of-type(@{value}):checked ~ .tab-content:nth-of-type(@{value}) {
+      display: block;
+    }
+  });
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eia-tabs > ul li label {
+    transition: none;
+  }
+}

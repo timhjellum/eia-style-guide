@@ -1,0 +1,416 @@
+//@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+
+@font-face {
+  font-family: jost;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-weight: 125 950;
+  src: url(/fonts/Jost-VariableFont_wght.ttf) format("truetype");
+}
+
+@font-face {
+  font-family: jost;
+  font-stretch: 75% 125%;
+  font-style: italic;
+  font-weight: 125 950;
+  src: url(/fonts/Jost-Italic-VariableFont_wght.ttf) format("truetype");
+}
+
+:root {
+  --base-font-size: 16px;
+  --xxsm: 0.688rem;
+  --xsm: 0.75rem;
+  --sm: 0.813rem;
+  --med: 0.875rem;
+  --lrg: 0.938rem;
+  --xlrge: 1rem;
+  --100: 100;
+  --200: 200;
+  --300: 300;
+  --400: 400;
+  --500: 500;
+  --600: 600;
+  --700: 700;
+  --800: 800;
+  --900: 900;
+  --normal: normal;
+  --italic: italic;
+  --bolder: bolder;
+}
+
+:root {
+  --select-bg-color-inactive: var(--eia-white);
+  --select-bg-color-hover: var(--eia-white);
+  --select-bg-color-focus: var(--eia-white);
+  --select-border-inactive: 2px solid var(--eia-blue);
+  --select-border-hover: 2px solid var(--eia-blue);
+  --select-border-expanded: 2px solid var(--eia-blue);
+  --select-color-inactive: var(--eia-blue);
+  --select-color-hover: var(--eia-blue);
+  --select-drop-active-color: var(--eia-white);
+  --select-drop-active-color-hover: var(--eia-white);
+  --select-drop-active-bg-color: var(--eia-blue);
+  --select-drop-active-bg-color-hover: var(--eia-blue);
+  --select-tabs-active-color: var(--eia-black);
+  --select-tabs-active-color-hover: var(--eia-black);
+  --select-tabs-active-bg-color: var(--eia-white);
+  --select-tabs-active-bg-color-hover: var(--eia-white);
+  --select-drop-color: var(--eia-blue);
+  --select-drop-color-hover: var(--eia-blue);
+  --select-drop-bg-color-hover: rgba(var(--eia-blue), 0.1);
+  --select-drop-bg-color: var(--eia-white);
+  --arrow-color-inactive: var(--eia-blue);
+  --arrow-color-hover: var(--eia-blue);
+  --arrow-color: #007eb5;
+  --select-border-radius: 4px;
+  --select-height: 36px;
+  --font-family: "Jost", sans-serif;
+}
+:root {
+  --eia-blue-1: #9ed7f0;
+  --eia-blue-2: #73c5e9;
+  --eia-blue-3: #4db6e3;
+  --eia-blue-4: #26a6dd;
+  --eia-blue: #0096d7;
+  --eia-blue-6: #0080b7;
+  --eia-blue-7: #006997;
+  --eia-blue-8: #005376;
+  --eia-blue-9: #003952;
+  --eia-red-1: #dcb1b6;
+  --eia-red-2: #cc8f96;
+  --eia-red-3: #bf7079;
+  --eia-red-4: #b1525d;
+  --eia-red: #a33340;
+  --eia-red-6: #8b2b36;
+  --eia-red-7: #72242d;
+  --eia-red-8: #5a1c23;
+  --eia-red-9: #3e1318;
+  --eia-green-1: #c1d7b1;
+  --eia-green-2: #a6c68e;
+  --eia-green-3: #8eb670;
+  --eia-green-4: #75a751;
+  --eia-green: #5d9732;
+  --eia-green-6: #4f802b;
+  --eia-green-7: #416a23;
+  --eia-green-8: #33531c;
+  --eia-green-9: #233913;
+  --eia-yellow-1: #ffea9f;
+  --eia-yellow-2: #ffe074;
+  --eia-yellow-3: #ffd84e;
+  --eia-yellow-4: #ffcf28;
+  --eia-yellow: #ffc702;
+  --eia-yellow-6: #d9a902;
+  --eia-yellow-7: #b38b01;
+  --eia-yellow-8: #8c6d01;
+  --eia-yellow-9: #614c01;
+  --eia-orange-1: #ffc8aa;
+  --eia-orange-2: #ffb084;
+  --eia-orange-3: #ff9a62;
+  --eia-orange-4: #ff8541;
+  --eia-orange: #ff6f1f;
+  --eia-orange-6: #d95e1a;
+  --eia-orange-7: #b34e16;
+  --eia-orange-8: #8c3d11;
+  --eia-orange-9: #612a0c;
+  --eia-brown-1: #e6caae;
+  --eia-brown-2: #dbb28a;
+  --eia-brown-3: #d19d6a;
+  --eia-brown-4: #c7884a;
+  --eia-brown: #bd732a;
+  --eia-brown-6: #a16224;
+  --eia-brown-7: #84511d;
+  --eia-brown-8: #683f17;
+  --eia-brown-9: #482c10;
+  --eia-purple-1: #bdb5cc;
+  --eia-purple-2: #9f94b6;
+  --eia-purple-3: #8577a2;
+  --eia-purple-4: #6b598e;
+  --eia-purple: #513c7a;
+  --eia-purple-6: #453368;
+  --eia-purple-7: #392a55;
+  --eia-purple-8: #2d2143;
+  --eia-purple-9: #1f172e;
+  --eia-grey-1: #e6e6e6;
+  --eia-grey-2: #ccc;
+  --eia-grey-3: #b3b3b3;
+  --eia-grey-4: #999;
+  --eia-grey: grey;
+  --eia-grey-6: #666;
+  --eia-grey-7: #4d4d4d;
+  --eia-grey-8: #333;
+  --eia-grey-9: #191919;
+  --eia-black: #000;
+  --eia-508-red-color: #892b36;
+  --eia-508-yellow-color: #876901;
+  --eia-508-yellow-bg-color: #fff4cc;
+  --eia-508-green-color: #467126;
+  --eia-508-call-out-bg-color: #ededed;
+  --eia-508-dark-grey: var(--eia-grey-8);
+  --transparent: transparent;
+  --eia-508-link-color: #007eb5;
+  --eia-508-hover-underline-color: #007eb5;
+  --eia-508-focus-bg-color: #007eb5;
+  --eia-link-color: #007eb5;
+  --eia-dark-link-color: #003c57;
+  --eia-white: #fff;
+  --report-green: #5e9c30;
+  --eia-muted-blue: #66a0b9;
+  --eia-muted-green: #92a753;
+  --eia-muted-brown: #a27d33;
+  --eia-yellow-mono: #d0d0d0;
+  --eia-blue-mono: #6e6e6e;
+  --eia-dash-color: #d6d6d6;
+  --eia-divider-color: #d6d6d6;
+  --eia-table-highlight-color: #f7f7f7;
+  --eia-darker-blue: #003c57;
+  --eia-dark-blue: #003953;
+  --eia-light-blue: #76d5ff;
+  --eia-dark-green: #2a4b11;
+  --eia-light-green: #bed5ad;
+  --eia-dark-red: #410e14;
+  --eia-light-red: #daadb3;
+  --eia-dark-yellow: #806401;
+  --eia-light-yellow: #ffe99a;
+  --eia-light-orange: #ffddc5;
+  --eia-dark-orange: #de611c;
+  --eia-dark-purple: #362852;
+  --eia-light-purple: #b9b1ca;
+  --gradient-background: #f6f6f6;
+  --eia-divider: #e3e5e6;
+  --button_green: #7da85b;
+  --eia-greyish-blue: #a9c1da;
+  --port-blue: #3380a2;
+  --eia-blue-module-background: #dff2fb;
+  --alert-background: #e8cccf;
+  --eia-date-light: #928b81;
+  --select-border-inactive: 2px solid var(--eia-grey-8);
+  --select-border-expanded: 2px solid var(--eia-link-color);
+  --select-color-inactive: #999;
+  --select-color-hover: var(--eia-black);
+  --select-drop-active-bg-color: var(--eia-link-color);
+  --select-drop-color: var(--eia-grey-8);
+  --arrow-color-inactive: #666;
+  --arrow-color: var(--eia-link-color);
+  --font-family: Jost, sans-serif;
+}
+  
+// ---------------------------------------------------------------
+// EIA tab variables
+// Either @import this file from eia-variables.less, or paste it in and
+// remove the old --eia-tab-* lines from the main :root block.
+// ---------------------------------------------------------------
+
+// Registered properties — typed, with a safe fallback.
+// If a value below is missing or invalid (a typo, or this file isn't loaded),
+// the browser uses initial-value instead of the property's own default
+// (for border-width that default would be "medium", about 3px).
+//
+// inherits must stay true: the values are set on :root and have to reach the tabs.
+// initial-value must be a literal (no var(), no em), so the colors are left unregistered
+// to keep the palette in one place.
+// Browsers without @property support ignore these rules; the variables still work.
+
+@property --eia-tab-border-style {
+  syntax: 'none | hidden | dotted | dashed | solid | double | groove | ridge | inset | outset';
+  inherits: true;
+  initial-value: solid;
+}
+
+@property --eia-tab-border-width {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+
+@property --eia-tab-border-bottom-width {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+
+@property --eia-tab-border-bottom-margin {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: -1px;
+}
+
+@property --eia-tab-letter-spacing {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+
+@property --eia-tab-focus-ring-offset {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: -4px;
+}
+
+@property --eia-tab-font-weight {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 600;
+}
+
+:root {
+  // text
+  --eia-tab-color-active: var(--eia-black);
+  --eia-tab-color-active-hover: var(--eia-blue);
+  --eia-tab-color-inactive: var(--eia-blue);
+  --eia-tab-color-inactive-hover: var(--eia-blue);
+  --eia-tab-font-weight: var(--600);
+  --eia-tab-letter-spacing: 1px;
+
+  // borders
+  --eia-tab-border-style: solid;
+  --eia-tab-border-width: 1px;
+  --eia-tab-border-bottom-width: 1px;
+  --eia-tab-border-bottom-margin: -1px; // pulls tabs down over the strip line
+  --eia-tab-border-color: var(--eia-blue); // the line under the whole tab strip
+  --eia-tab-border-color-active: var(--eia-blue);
+  --eia-tab-border-color-inactive: var(--eia-white);
+  --eia-tab-border-bottom-color-active: var(--eia-white);
+  --eia-tab-border-bottom-color-inactive: var(--eia-blue);
+
+  // backgrounds
+  --eia-tab-background-color-active: var(--eia-white);
+  --eia-tab-background-color-inactive: var(--eia-white);
+
+  // spacing and motion
+  --eia-tabs-padding-bottom: 2em;
+  --eia-tab-padding: 6px 1em;
+  --eia-tab-transition: all .3s;
+
+  // keyboard focus (508)
+  --eia-tab-focus-ring: 2px solid var(--eia-508-focus-bg-color);
+  --eia-tab-focus-ring-offset: -4px; // drawn inside the tab so overflow-x can't clip it
+}
+/*
+:root {
+// Flat-only variables
+  --eia-flat-tab-rule: 4px solid silver;                       // full-width line under the tabs
+  --eia-flat-tab-indicator-height: 4px;
+  --eia-flat-tab-indicator-color: var(--eia-tab-border-color-active);
+  --eia-flat-tab-indicator-radius: 1px;
+  --eia-flat-tab-indicator-transition: all .33s cubic-bezier(0.38, 0.8, 0.32, 1.07);
+  --eia-flat-tab-content-padding: 1.5em 0.5em;
+  --eia-flat-tab-content-line-height: 1.4;
+  --eia-flat-tab-content-animation: eia-flat-tab-content .3s ease-in-out 1;
+}
+*/
+:root {
+  --default-page-width: 990px;
+  --header-height: 94;
+  --header-shrunk-height: 50;
+  --header-mobile-height: 40;
+  --search-panel-height: 40;
+  --header-full-wdth-height: 50;
+}
+
+*,
+:after,
+:before {
+  box-sizing: border-box;
+}
+
+html {
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+html a {
+  text-decoration: none;
+}
+
+html a,
+html a:hover {
+  color: var(--eia-508-link-color);
+}
+
+html a:hover {
+  text-decoration: underline;
+}
+
+body {
+  font-family: var(--font-family), sans-serif;
+  font-size: var(--base-font-size);
+  font-weight: var(--400);
+  line-height: 1.1;
+}
+
+@media (max-width: 1080px) {
+}
+
+@media (min-width: 1px) {
+  .l-body-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .l-outer-wrapper {
+    min-width: 320px;
+    padding: 0;
+  }
+
+  .l-outer-wrapper,
+  .l-outer-wrapper .l-inner-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    width: 100%;
+  }
+
+  .l-outer-wrapper .l-inner-wrapper {
+    margin: 0;
+    padding: 39px 0 3em;
+  }
+
+  .container {
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+}
+
+@media (min-width: 1025px) {
+  .l-outer-wrapper {
+    border: 0;
+    margin: 0 auto;
+    padding: 0;
+    width: 990px;
+  }
+
+  .l-outer-wrapper .l-inner-wrapper {
+    background-color: #fff;
+    margin: 0;
+    padding: 94px 1em 3em;
+    width: 990px;
+  }
+
+  .container {
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1px) {
+}
+
+@media (min-width: 480px) {
+}
+
+@media (min-width: 600px) {
+}
+
+@media (min-width: 801px) {
+}
+
+@media (min-width: 1025px) {
+}

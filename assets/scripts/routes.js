@@ -29,50 +29,77 @@ function runPageScripts(shadow) {
 	});
 }
 
-// 2. Build the Navigation Sidebar automatically
+// 2. Build the Navigation Sidebar automatically: one collapsible group per topic folder.
+// Behavior (open/close, filter, remembering open groups) lives in navigation.js.
+const CHEVRON =
+	'<svg class="nav-group__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>';
+
+function escapeHtml(text) {
+	return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
 function generateSidebar() {
 	const sidebar = document.getElementById("sidebar-nav");
 	if (!sidebar) return;
 
-	// Group paths by their topic title
+	// Group paths by their topic
 	const topics = {};
 	for (const [path, info] of Object.entries(routeConfig)) {
-		if (!topics[info.topic]) {
-			topics[info.topic] = [];
-		}
-		topics[info.topic].push({ path, title: info.title });
+		(topics[info.topic] ||= []).push({ path, title: info.title });
 	}
 
-	// Generate HTML blocks for each topic heading and its links
-	let sidebarHTML = "";
-	for (const [topicName, pages] of Object.entries(topics)) {
-		sidebarHTML += `<div><button id="${topicName}"><h3 class="nav-topic-heading">${topicName}</h3>
-						<svg class="arrow-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M6.34317 7.75732L4.92896 9.17154L12 16.2426L19.0711 9.17157L17.6569 7.75735L12 13.4142L6.34317 7.75732Z" fill="currentColor"></path>
-						</svg>
-					</button><ul id="${topicName}-sub-nav" class="sub-nav">`;
-		pages.forEach((page) => {
-			sidebarHTML += `
-        <li><a href="#${page.path}" class="nav-link" data-path="${page.path}">
-          ${page.title}
-        </a></li>
-      `;
-		});
-		sidebarHTML += `</ul></div>`;
-	}
+	sidebar.innerHTML = Object.entries(topics)
+		.map(([topic, pages]) => {
+			const id = `nav-${topic}`;
+			const links = pages
+				.map(
+					(page) =>
+						`<li><a href="#${page.path}" class="nav-link" data-path="${page.path}">${escapeHtml(page.title)}</a></li>`,
+				)
+				.join("");
+			return `<section class="nav-group" data-topic="${topic}">
+				<h2 class="nav-group__heading">
+					<button type="button" class="nav-group__toggle" aria-expanded="false" aria-controls="${id}">
+						<span class="nav-group__label">${escapeHtml(topic)}</span>
+						<span class="nav-group__count">${pages.length}</span>
+						${CHEVRON}
+					</button>
+				</h2>
+				<div class="nav-group__panel" id="${id}" inert>
+					<ul class="nav-group__list">${links}</ul>
+				</div>
+			</section>`;
+		})
+		.join("");
 
-	sidebar.innerHTML = sidebarHTML;
+	document.dispatchEvent(new CustomEvent("pg:sidebar-ready"));
 }
 
-// 3. Highlight the actively viewed link in the sidebar
+// Highlight the page being viewed, open its group, and update the header breadcrumb
 function updateActiveLink(currentPath) {
-	document.querySelectorAll("nav .nav-link").forEach((link) => {
-		if (link.getAttribute("data-path") === currentPath) {
-			link.classList.add("active");
+	let activeLink = null;
+	document.querySelectorAll("#sidebar-nav .nav-link").forEach((link) => {
+		const isActive = link.getAttribute("data-path") === currentPath;
+		link.classList.toggle("active", isActive);
+		if (isActive) {
+			link.setAttribute("aria-current", "page");
+			activeLink = link;
 		} else {
-			link.classList.remove("active");
+			link.removeAttribute("aria-current");
 		}
 	});
+
+	const info = routeConfig[currentPath];
+	const breadcrumb = document.getElementById("breadcrumb");
+	if (breadcrumb) {
+		breadcrumb.innerHTML = info
+			? `<span class="breadcrumb__topic">${escapeHtml(info.topic)}</span><span class="breadcrumb__sep" aria-hidden="true">/</span><span class="breadcrumb__page">${escapeHtml(info.title)}</span>`
+			: "";
+	}
+
+	if (activeLink) {
+		document.dispatchEvent(new CustomEvent("pg:active-link", { detail: { link: activeLink } }));
+	}
 }
 
 // 3. Asynchronous Render Engine
