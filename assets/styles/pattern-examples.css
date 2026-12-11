@@ -542,3 +542,17 @@
 	overflow: visible;
 	border-radius: var(--radius) var(--radius) 0 0;
 }
+
+/* Small screens (320px to 900px, same breakpoint as the library's sidebar overlay):
+   drop the page's own padding and the gallery frame, so the cards use the full width */
+@media (min-width: 320px) and (max-width: 900px) {
+	.pattern-page {
+		padding: 0;
+	}
+
+	.pattern-page.pattern-page--gallery {
+		padding: 0;
+		border: none;
+		background: none;
+	}
+}

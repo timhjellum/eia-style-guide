@@ -506,3 +506,18 @@ header .home-link {
 		animation: none !important;
 	}
 }
+
+// ---------- Small screens (320px to 900px, same breakpoint as the sidebar overlay) ----------
+// The content uses the full width: narrow side margins and no inner frame padding.
+// (The .pattern-page rules for the same range live in pattern-examples.css, because the
+// previews are in a shadow root that these styles can't reach.)
+@media (min-width: 320px) and (max-width: 900px) {
+	main {
+		width: calc(100% - 24px); // 100% minus the two 12px side margins, so it doesn't overflow
+		margin: 0 12px var(--spacing) 12px;
+	}
+	main section > div {
+		margin: 0;
+		padding: 0;
+	}
+}
