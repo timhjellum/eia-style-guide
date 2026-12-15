@@ -1,0 +1,219 @@
+<!-- The library runs scripts/page-scripts/pattern-examples.js and nested-flat-tabs--demo.js for this page (data-page-script) -->
+<div class="pattern-page pattern-page--tabs" data-page-script="pattern-examples" data-keep-eia-classes>
+	<div class="pattern-intro">
+		<p></p>
+	</div>
+	<section class="example" id="tabs-jquery-ui">
+		<h2 class="example__title">jQuery UI Tabs (legacy)</h2>
+		<div class="example__desc">
+			<p>jQuery UI (legacy) Tabs</p>
+		</div>
+		<div class="example__preview">
+			<!-- start preview -->
+<div class="tabs">
+			<ul>
+				<li><a href="/">Tab One</a></li>
+				<li><a href="/">Tab Two</a></li>
+			</ul>
+			<div id="tabOne">
+				<div class="tab-content">
+					<!-- tab one content here -->
+				</div>
+			</div>
+			<div id="tabTwo">
+				<div class="tab-content">
+					<!-- tab one content here -->
+				</div>
+			</div>
+		</div>
+            <!-- end preview -->
+		</div>
+		<div class="example__desc">
+<pre><code class="language-html" id="tabs">&lt;div class="tabs"&gt;
+  &lt;ul&gt;
+	&lt;li&gt;&lt;a href="/"&gt;Tab One&lt;/a&gt;&lt;/li&gt;
+	&lt;li&gt;&lt;a href="/"&gt;Tab Two&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div id="tabOne"&gt;
+	&lt;div class="tab-content"&gt;
+	&lt;!-- tab one content here --&gt;
+	&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id="tabTwo"&gt;
+	&lt;div class="tab-content"&gt;
+	&lt;!-- tab one content here --&gt;
+	&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+		</div>
+	</section>
+
+    	<section class="example" id="fake-tabs-responsive">
+		<h2 class="example__title">Fake Tabs - Responsive</h2>
+		<div class="example__desc">
+			<p>description</p>
+		</div>
+		<div class="example__preview">
+			<!-- start preview -->
+<div class="fake-tabs">
+				<ul class="responsive">
+					<li class="tab-nav-active">
+						<a>Consumption</a>
+					</li>
+					<li class="tab-nav">
+						<a>Electricity</a>
+					</li>
+					<li class="tab-nav">
+						<a>Production</a>
+					</li>
+				</ul>
+				<div class="tab-content">
+					<!-- tab one content here -->
+				</div>
+				<div class="tab-content">
+					<!-- tab two content here -->
+				</div>
+				<div class="tab-content">
+					<!-- tab two content here -->
+				</div>
+			</div>
+            <!-- end preview -->
+		</div>
+	</section>
+    
+    	<section class="example" id="all-closed">
+		<h2 class="example__title">Fake Tabs</h2>
+		<div class="example__desc">
+			<p>description</p>
+		</div>
+		<div class="example__preview">
+			<!-- start preview -->
+             
+            <!-- end preview -->
+		</div>
+	</section>
+    
+    	<section class="example" id="flat-tabs-slider" data-page-script="nested-flat-tabs--demo">
+		<h2 class="example__title">Flat Tabs - Slider Animation</h2>
+		<div class="example__desc">
+			<p>description</p>
+		</div>
+		<div class="example__preview">
+			<!-- start preview -->
+<div class="reserves">
+          <div id="view-toggle" class="reserves__toggle eia-nested-flat-tabs slider-animation">
+            <button
+              type="button"
+              data-value="Total"
+              class="is-active"
+              aria-pressed="true"
+            >
+              All mines
+            </button>
+            <button
+              type="button"
+              data-value="Surface"
+              aria-pressed="false"
+              class=""
+            >
+              Surface mines
+            </button>
+            <button type="button" data-value="Underground" aria-pressed="false">
+              Underground mines
+            </button>
+          </div>
+          <div id="measure-toggle" class="reserves__toggle eia-nested-flat-tabs slider-animation">
+            <button
+              type="button"
+              data-value="demonstrated"
+              class="is-active"
+              aria-pressed="true"
+            >
+              Demonstrated reserve base
+            </button>
+            <button type="button" data-value="estimated" aria-pressed="false">
+              Estimated recoverable reserves
+            </button>
+            <button type="button" data-value="producing" aria-pressed="false">
+              Recoverable reserves at producing mines
+            </button>
+				</div>
+			</div>
+            <!-- end preview -->
+		</div>
+	</section>
+    
+    	<section class="example" id="flat-tabs-fade">
+		<h2 class="example__title">Flat Tabs - Fade in-out Animation</h2>
+		<div class="example__desc">
+			<p>description</p>
+		</div>
+		<div class="example__preview">
+			<!-- start preview -->
+<div class="reserves">
+          <div id="view-toggle" class="reserves__toggle eia-nested-flat-tabs fade-in-out-animation">
+            <button
+              type="button"
+              data-value="Total"
+              class="is-active"
+              aria-pressed="true"
+            >
+              All mines
+            </button>
+            <button
+              type="button"
+              data-value="Surface"
+              aria-pressed="false"
+              class=""
+            >
+              Surface mines
+            </button>
+            <button type="button" data-value="Underground" aria-pressed="false">
+              Underground mines
+            </button>
+          </div>
+          <div id="measure-toggle" class="reserves__toggle eia-nested-flat-tabs fade-in-out-animation">
+            <button
+              type="button"
+              data-value="demonstrated"
+              class="is-active"
+              aria-pressed="true"
+            >
+              Demonstrated reserve base
+            </button>
+            <button type="button" data-value="estimated" aria-pressed="false">
+              Estimated recoverable reserves
+            </button>
+            <button type="button" data-value="producing" aria-pressed="false">
+              Recoverable reserves at producing mines
+            </button>
+				</div>
+			</div>
+            <!-- end preview -->
+		</div>
+	</section>
+    
+        	<section class="example" id="all-closed">
+		<h2 class="example__title">title</h2>
+		<div class="example__desc">
+			<p>description</p>
+		</div>
+		<div class="example__preview">
+			<!-- start preview -->
+             
+            <!-- end preview -->
+		</div>
+	</section>
+    
+        	<section class="example" id="all-closed">
+		<h2 class="example__title">title</h2>
+		<div class="example__desc">
+			<p>description</p>
+		</div>
+		<div class="example__preview">
+			<!-- start preview -->
+             
+            <!-- end preview -->
+		</div>
+	</section>
+</div>

@@ -1,0 +1,97 @@
+.eia-nested-flat-tabs.slider-animation {
+  --eia-tab-padding: 0.25em 1em;
+  --eia-tab-font-weight: var(--400);
+  --eia-tab-letter-spacing: 0px;
+  --eia-flat-tab-indicator-height: 4px;
+  --eia-flat-tab-indicator-transition: transform 0.33s
+    cubic-bezier(0.38, 0.8, 0.32, 1.07);
+  --eia-nested-tab-index: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  &:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: calc(100% / 3);
+    height: var(--eia-flat-tab-indicator-height);
+    background: var(--eia-tab-border-color-active);
+    transform: translateX(calc(var(--eia-nested-tab-index) * 100%));
+    transition: var(--eia-flat-tab-indicator-transition);
+    pointer-events: none;
+  }
+
+  &:has(> button:nth-of-type(2).is-active) {
+    --eia-nested-tab-index: 1;
+  }
+  &:has(> button:nth-of-type(3).is-active) {
+    --eia-nested-tab-index: 2;
+  }
+
+  button {
+    margin: 0;
+    padding: var(--eia-tab-padding);
+    border: 0;
+    border-bottom: var(--eia-flat-tab-indicator-height) solid transparent;
+    background: var(--eia-tab-background-color-inactive);
+    color: var(--eia-tab-color-inactive);
+    font: inherit;
+    font-weight: var(--eia-tab-font-weight);
+    letter-spacing: var(--eia-tab-letter-spacing);
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+    &.is-active {
+      color: var(--eia-tab-color-active);
+      cursor: default;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eia-nested-flat-tabs.slider-animation::after,
+  .eia-nested-flat-tabs.slider-animation button {
+    transition: none;
+  }
+}
+
+
+.eia-nested-flat-tabs.fade-in-out-animation {
+  --eia-tab-padding: 0.25em 1em;
+  --eia-tab-font-weight: var(--400);
+  --eia-tab-letter-spacing: 0px;
+  --eia-flat-tab-indicator-height: 4px;
+  --eia-nested-tab-fade: 0.3s ease-in-out;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+}
+
+.eia-nested-flat-tabs.fade-in-out-animation button {
+  margin: 0;
+  padding: var(--eia-tab-padding);
+  border: 0;
+  border-bottom: var(--eia-flat-tab-indicator-height) solid transparent;
+  background: var(--eia-tab-background-color-inactive);
+  color: var(--eia-tab-color-inactive);
+  font: inherit;
+  font-weight: var(--eia-tab-font-weight);
+  letter-spacing: var(--eia-tab-letter-spacing);
+  cursor: pointer;
+  transition:
+    color var(--eia-nested-tab-fade),
+    border-bottom-color var(--eia-nested-tab-fade);
+}
+
+.eia-nested-flat-tabs.fade-in-out-animation button.is-active {
+  border-bottom-color: var(--eia-tab-border-color-active);
+  color: var(--eia-tab-color-active);
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eia-nested-flat-tabs.fade-in-out-animation button {
+    transition: none;
+  }
+}

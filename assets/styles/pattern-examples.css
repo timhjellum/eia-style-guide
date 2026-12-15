@@ -556,3 +556,80 @@
 		background: none;
 	}
 }
+
+/* ==========================================================================
+   Spacing page (.pattern-page--spacing, Layouts > Margins Padding Borders)
+   Shades padding (green) and margin (orange) so EIA's spacing classes are visible.
+   Rules on the demo element use :where() (no specificity), so EIA's l-* classes always win.
+   ========================================================================== */
+.pattern-page--spacing .eia-spacing-values {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 0.5rem;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.85rem;
+}
+
+.pattern-page--spacing .eia-spacing-values li {
+	list-style: none;
+	margin: 0;
+	padding: 0.2rem 0.55rem;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: var(--paper);
+	color: var(--muted);
+}
+
+.pattern-page--spacing .eia-spacing-values li::before,
+.pattern-page--spacing .eia-spacing-values li::marker {
+	content: none;
+}
+
+.pattern-page--spacing .eia-spacing-values code {
+	color: var(--ink);
+	font-weight: 600;
+}
+
+/* Padding: content stays white, the padding band is green */
+:where(.pattern-page--spacing .example--padding .example__preview > *) {
+	margin: 0;
+	background: linear-gradient(#fff, #fff) content-box, #cfe8bf;
+	outline: 1px dashed #5d8a47;
+	color: var(--ink);
+}
+
+/* Margin: the preview is the container, shaded orange; the element is the white box */
+.pattern-page--spacing .example--margin .example__preview {
+	display: flow-root;
+	padding: 0;
+	border-style: solid;
+	border-color: #e2a66a;
+	background: #fbe0c3;
+}
+
+:where(.pattern-page--spacing .example--margin .example__preview > *) {
+	margin: 0;
+	padding: 0.75em;
+	background: #fff;
+	outline: 1px solid #c07d3c;
+	color: var(--ink);
+}
+
+/* Normal specificity here: EIA's element styles would otherwise stretch the box to 100% */
+.pattern-page--spacing .example--margin-auto .example__preview > * {
+	width: 50%;
+}
+
+/* Borders: a light box; the remove example starts with a gray border on every side */
+:where(.pattern-page--spacing .example--border .example__preview > *) {
+	margin: 0;
+	padding: 1em;
+	background: var(--paper);
+	color: var(--ink);
+}
+
+:where(.pattern-page--spacing .example--border-remove .example__preview > *) {
+	border: 3px solid #8a90a3;
+}

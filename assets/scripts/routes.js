@@ -14,6 +14,7 @@ const pageScripts = {
 	"layouts-demo": () => import("./page-scripts/layouts-demo.js"),
 	"color-palette": () => import("./page-scripts/color-palette.js"),
 	"pattern-examples": () => import("./page-scripts/pattern-examples.js"),
+	"nested-flat-tabs--demo": () => import("./page-scripts/nested-flat-tabs--demo.js"),
 };
 
 function runPageScripts(shadow) {
