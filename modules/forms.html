@@ -1,0 +1,612 @@
+<div class="pattern-page pattern-page--forms pattern-page--gallery" data-page-script="pattern-examples" data-keep-eia-classes>
+	<div class="pattern-intro">
+		<p>Form controls with EIA styling, the attributes that configure them, and the accessibility requirements for each.</p>
+	</div>
+	<!-- To do (examples not written yet): disabled, dropdown-select, enctype, form-label, form-placeholder, images. Fieldset has its own page. -->
+
+	<!-- ===== Checkboxes, radio buttons and selects ===== -->
+	<section class="example" id="eia-branded-checkbox">
+		<h2 class="example__title">EIA Branded Checkbox</h2>
+		<div class="example__desc">
+			<p>A toggle checkbox that can only be one of two states: checked or unchecked. The value is only submitted by the form if the checkbox is checked.</p>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<ul class="checkbox-container">
+						<li class="custom-checkbox">
+							<input type="checkbox" name="elements" class="custom-checkbox-input" value="Item One" id="elementOne">
+							<label for="elementOne" class="custom-checkbox-label"><span class="custom-checkbox-label-inside">Item One</span></label>
+						</li>
+						<li class="custom-checkbox">
+							<input type="checkbox" name="elements" class="custom-checkbox-input" value="Item Two" id="elementTwo">
+							<label for="elementTwo" class="custom-checkbox-label"><span class="custom-checkbox-label-inside">Item Two</span></label>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="accessible-eia-branded-select">
+		<h2 class="example__title">Accessible EIA Branded Select</h2>
+		<div class="example__desc">
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>The <code>for="previousReports"</code> associates the label with the form input.</li>
+					<li>The <code>id="previousReports"</code> must match the label's <code>for="previousReports"</code>.</li>
+					<li>Wrap the control in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.</li>
+				</ul>
+			</div>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col">
+					<div class="form-container do-not-print">
+						<fieldset>
+							<legend>Previous reports</legend>
+							<div class="dropdown-container">
+								<div class="dropdown-button">
+									<span class="text" for="previousReports">Select Year</span>
+									<span class="eia ico d-arrow"><span>dropdown arrow</span></span>
+								</div>
+								<div class="dropdown-menu">
+									<ul id="previousReports">
+										<li class="eia ico pdf"><a href="/">2020</a></li>
+										<li class="eia ico pdf"><a href="/">2019</a></li>
+										<li class="eia ico pdf"><a href="/">2018</a></li>
+										<li><a href="/">See all</a></li>
+									</ul>
+								</div>
+							</div>
+						</fieldset>
+					</div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="accessible-checkbox-group">
+		<h2 class="example__title">Accessible Checkbox Group</h2>
+		<div class="example__desc">
+			<p>Use checkboxes when the user picks from a list of options. Checkboxes always allow more than one selection.</p>
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>The <code>for="itemX"</code> associates the label with the form input <code>id="itemX"</code>.</li>
+					<li>Give every checkbox in the group the same <code>name</code>, here <code>name="items"</code>.</li>
+				</ul>
+				<p>Clicking a label moves focus to its control. This helps on small screens and helps people with motor disabilities hit small checkboxes and radio buttons. It's also a quick test: if clicking the label focuses or activates the control, the label is programmatically associated.</p>
+			</div>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<fieldset>
+						<legend>Select your items:</legend>
+						<div class="form-container"><label for="itemOne">Item One</label><input id="itemOne" type="checkbox" name="items" value="Item One"></div>
+						<div class="form-container"><label for="itemTwo">Item Two</label><input id="itemTwo" type="checkbox" name="items" value="Item Two"></div>
+						<div class="form-container"><label for="itemThree">Item Three</label><input id="itemThree" type="checkbox" name="items" value="Item Three"></div>
+						<div class="form-container"><label for="itemFour">Item Four</label><input id="itemFour" type="checkbox" name="items" value="Item Four"></div>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="accessible-stand-alone-checkbox">
+		<h2 class="example__title">Accessible Stand-alone Checkbox</h2>
+		<div class="example__desc">
+			<p>Use a stand-alone checkbox when the user has a single option. Word the label positively, never negatively: "Active" rather than "Not active", "Yes" rather than "No".</p>
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>The <code>for="itemX"</code> associates the label with the form input.</li>
+					<li>The <code>id="itemX"</code> must match the label's <code>for="itemX"</code>.</li>
+				</ul>
+				<p>Clicking a label moves focus to its control. This helps on small screens and helps people with motor disabilities hit small checkboxes and radio buttons. It's also a quick test: if clicking the label focuses or activates the control, the label is programmatically associated.</p>
+			</div>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="form-container"><input type="checkbox" name="terms" value="Terms" id="terms"> <label for="terms">I accept the terms</label></div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="accessible-radio-button-group">
+		<h2 class="example__title">Accessible Radio Button Group</h2>
+		<div class="example__desc">
+			<p>Use radio buttons when the user picks exactly one option from a list.</p>
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>The <code>for="itemX"</code> associates the label with the form input <code>id="itemX"</code>.</li>
+					<li>Give every radio button in the group the same <code>name</code>, here <code>name="radioItems"</code>.</li>
+				</ul>
+				<p>Clicking a label moves focus to its control. This helps on small screens and helps people with motor disabilities hit small checkboxes and radio buttons. It's also a quick test: if clicking the label focuses or activates the control, the label is programmatically associated.</p>
+			</div>
+		</div>
+		<div class="example__preview">
+			<fieldset>
+				<legend>Select an item:</legend>
+				<div class="form-container"><label for="radioItemOne">Item One</label><input id="radioItemOne" type="radio" name="radioItems" value="Item One"></div>
+				<div class="form-container"><label for="radioItemTwo">Item Two</label><input id="radioItemTwo" type="radio" name="radioItems" value="Item Two"></div>
+				<div class="form-container"><label for="radioItemThree">Item Three</label><input id="radioItemThree" type="radio" name="radioItems" value="Item Three"></div>
+				<div class="form-container"><label for="radioItemFour">Item Four</label><input id="radioItemFour" type="radio" name="radioItems" value="Item Four"></div>
+			</fieldset>
+		</div>
+	</section>
+
+	<!-- ===== Buttons ===== -->
+	<section class="example" id="accessible-button">
+		<h2 class="example__title">Accessible Button</h2>
+		<div class="example__desc">
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>Use a native <code>&lt;button&gt;</code>. It's already announced as a button and reachable by keyboard, so it needs no <code>role</code> or <code>tabindex</code>.</li>
+					<li>The <code>id="submitFeedback"</code> should describe what the button does.</li>
+				</ul>
+			</div>
+		</div>
+		<div class="example__preview">
+			<div class="button-container"><button type="submit" id="submitFeedback" class="submit">This is a button</button></div>
+		</div>
+	</section>
+
+	<!-- ===== Text inputs ===== -->
+	<section class="example" id="accessible-label-and-input">
+		<h2 class="example__title">Accessible Label and Input</h2>
+		<div class="example__desc">
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>The <code>for="name"</code> associates the label with the form input.</li>
+					<li>The <code>id="name"</code> must match the label's <code>for="name"</code>.</li>
+				</ul>
+				<p>Clicking a label moves focus to its control. This helps on small screens and helps people with motor disabilities hit small checkboxes and radio buttons. It's also a quick test: if clicking the label focuses or activates the control, the label is programmatically associated.</p>
+			</div>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="l-row l-two-col-left-narrow full-width">
+						<div class="l-col"><label for="firstName">First Name:</label></div>
+						<div class="l-col"><input name="firstName" id="firstName" type="text" autocomplete="given-name"></div>
+					</div>
+					<div class="l-row l-two-col-left-narrow full-width">
+						<div class="l-col"><label for="lastName">Last Name:</label></div>
+						<div class="l-col"><input name="lastName" id="lastName" type="text" autocomplete="family-name"></div>
+					</div>
+					<div class="l-row l-two-col-left-narrow full-width">
+						<div class="l-col"><label for="email">Email:</label></div>
+						<div class="l-col"><input name="email" id="email" type="email" autocomplete="email"></div>
+					</div>
+					<div class="l-row l-two-col-left-narrow full-width">
+						<div class="l-col"><label for="favoriteColor">Favorite Color:</label></div>
+						<div class="l-col"><input name="favoriteColor" id="favoriteColor" type="text" autocomplete="off"></div>
+					</div>
+					<div class="l-row l-two-col-left-narrow full-width">
+						<div class="l-col"><label for="telephone">Phone Number:</label></div>
+						<div class="l-col"><input name="telephone" id="telephone" type="tel" autocomplete="tel"></div>
+					</div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="input-text">
+		<h2 class="example__title">Input Text</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>type="text"</code> is a single-line text input that accepts any character.</li>
+			</ul>
+		</div>
+	</section>
+	<section class="example" id="input-number">
+		<h2 class="example__title">Input Number</h2>
+		<div class="example__desc">
+			<ul>
+				<li>With <code>type="number"</code> the browser tries to allow only valid numbers.</li>
+				<li>On mobile devices, <code>type="number"</code> shows the number keyboard.</li>
+			</ul>
+		</div>
+	</section>
+	<section class="example" id="input-email">
+		<h2 class="example__title">Input Email</h2>
+		<div class="example__desc">
+			<ul>
+				<li>With <code>type="email"</code> the browser tries to allow only valid email addresses.</li>
+				<li>On mobile devices, <code>type="email"</code> shows the email keyboard.</li>
+			</ul>
+		</div>
+	</section>
+	<section class="example" id="input-telephone">
+		<h2 class="example__title">Input Telephone</h2>
+		<div class="example__desc">
+			<ul>
+				<li>With <code>type="tel"</code> the browser tries to allow only valid phone numbers.</li>
+				<li>On mobile devices, <code>type="tel"</code> shows the numeric keyboard.</li>
+			</ul>
+		</div>
+	</section>
+	<section class="example" id="text-input-autocomplete">
+		<h2 class="example__title">Text Input Autocomplete</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>autocomplete="on"</code> <strong>enables</strong> the browser's autocomplete.</li>
+				<li><code>autocomplete="off"</code> <strong>disables</strong> the browser's autocomplete.</li>
+			</ul>
+			<p>Which controls accept which values: <a href="https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#inappropriate-for-the-control">HTML spec, autofill</a>.</p>
+		</div>
+	</section>
+	<section class="example" id="text-input-autofocus">
+		<h2 class="example__title">Text Input Autofocus</h2>
+		<div class="example__desc">
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>Don't use <code>autofocus</code>.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="text-input-disabled">
+		<h2 class="example__title">Text Input Disabled</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>disabled</code> disables the input.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="form-area">
+				<div class="l-row l-two-col-left-narrow full-width">
+					<div class="l-col"><label for="inputDisabled">Label:</label></div>
+					<div class="l-col">
+						<div class="form-container"><input id="inputDisabled" type="text" placeholder="Disabled" disabled></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="text-input-maxlength">
+		<h2 class="example__title">Text Input Max-Length</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>maxlength</code> sets the most characters allowed, as an <strong>integer</strong>, e.g. <code>maxlength="10"</code>.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="form-area">
+				<div class="l-row l-two-col-left-narrow full-width">
+					<div class="l-col"><label for="inputMaxlength">Label:</label></div>
+					<div class="l-col">
+						<div class="form-container"><input id="inputMaxlength" type="text" placeholder="maxlength = 10" maxlength="10"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="text-input-minlength">
+		<h2 class="example__title">Text Input Min-Length</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>minlength</code> sets the fewest characters the input needs to be valid, as an <strong>integer</strong>, e.g. <code>minlength="15"</code>.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="form-area">
+				<div class="l-row l-two-col-left-narrow full-width">
+					<div class="l-col"><label for="inputMinlength">Label:</label></div>
+					<div class="l-col">
+						<div class="form-container"><input id="inputMinlength" type="text" placeholder="minlength = 15" minlength="15"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="text-input-placeholder">
+		<h2 class="example__title">Text Input Placeholder</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>placeholder</code> sets hint text that shows only while the input is empty, e.g. <code>placeholder="Leave feedback"</code>.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="form-area">
+				<div class="l-row l-two-col-left-narrow full-width">
+					<div class="l-col"><label for="inputPlaceholder">Label:</label></div>
+					<div class="l-col">
+						<div class="form-container"><input id="inputPlaceholder" type="text" placeholder="Leave feedback"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="text-input-spellcheck">
+		<h2 class="example__title">Text Input Spellcheck</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>spellcheck="true"</code> turns on the browser's spell checker.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="form-area">
+				<div class="l-row l-two-col-left-narrow full-width">
+					<div class="l-col"><label for="inputSpellcheck">Label:</label></div>
+					<div class="l-col">
+						<div class="form-container"><input id="inputSpellcheck" type="text" spellcheck="true"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===== Textareas ===== -->
+	<section class="example" id="textarea">
+		<h2 class="example__title">Textarea</h2>
+		<div class="example__desc">
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>Give every <code>&lt;textarea&gt;</code> a <code>&lt;label&gt;</code> whose <code>for</code> matches its <code>id</code>.</li>
+				</ul>
+				<p>Clicking a label moves focus to its control. This helps on small screens and helps people with motor disabilities. It's also a quick test: if clicking the label focuses the control, the label is programmatically associated.</p>
+			</div>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="form-container"><label for="address">Enter your address:</label><br><textarea id="address" autocomplete="street-address"></textarea></div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="textarea-autocomplete">
+		<h2 class="example__title">Textarea Autocomplete</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>autocomplete="on"</code> <strong>enables</strong> the browser's autocomplete.</li>
+				<li><code>autocomplete="off"</code> <strong>disables</strong> the browser's autocomplete.</li>
+			</ul>
+			<p>Which controls accept which values: <a href="https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#inappropriate-for-the-control">HTML spec, autofill</a>.</p>
+		</div>
+	</section>
+	<section class="example" id="textarea-autofocus">
+		<h2 class="example__title">Textarea Autofocus</h2>
+		<div class="example__desc">
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>Don't use <code>autofocus</code>.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="textarea-cols">
+		<h2 class="example__title">Textarea Cols</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>cols</code> sets the width in characters, as an <strong>integer</strong>, e.g. <code>cols="40"</code>.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="form-container"><label for="textareaCols">Label:</label><br><textarea id="textareaCols" cols="40" rows="10"></textarea></div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="textarea-disabled">
+		<h2 class="example__title">Textarea Disabled</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>disabled</code> disables the textarea.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="form-container"><label for="textareaDisabled">Label:</label><br><textarea id="textareaDisabled" cols="40" rows="5" placeholder="Disabled" disabled></textarea></div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="textarea-maxlength">
+		<h2 class="example__title">Textarea Max-Length</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>maxlength</code> sets the most characters allowed, as an <strong>integer</strong>, e.g. <code>maxlength="10"</code>.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="form-container"><label for="textareaMaxlength">Label:</label><br><textarea id="textareaMaxlength" cols="40" rows="5" placeholder="maxlength = 10" maxlength="10"></textarea></div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="textarea-minlength">
+		<h2 class="example__title">Textarea Min-Length</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>minlength</code> sets the fewest characters the textarea needs to be valid, as an <strong>integer</strong>, e.g. <code>minlength="15"</code>.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="form-container"><label for="textareaMinlength">Label:</label><br><textarea id="textareaMinlength" cols="40" rows="5" placeholder="minlength = 15" minlength="15"></textarea></div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="textarea-placeholder">
+		<h2 class="example__title">Textarea Placeholder</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>placeholder</code> sets hint text that shows only while the textarea is empty, e.g. <code>placeholder="Leave feedback"</code>.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="form-container"><label for="textareaPlaceholder">Label:</label><br><textarea id="textareaPlaceholder" cols="40" rows="5" placeholder="Leave feedback"></textarea></div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="textarea-rows">
+		<h2 class="example__title">Textarea Rows</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>rows</code> sets the height in lines, as an <strong>integer</strong>, e.g. <code>rows="5"</code>.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="form-container"><label for="textareaRows">Label:</label><br><textarea id="textareaRows" cols="40" rows="5"></textarea></div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="textarea-spellcheck">
+		<h2 class="example__title">Textarea Spellcheck</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>spellcheck="true"</code> turns on the browser's spell checker.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="form-container"><label for="textareaSpellcheck">Label:</label><br><textarea id="textareaSpellcheck" cols="40" rows="10" spellcheck="true"></textarea></div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="textarea-wrap">
+		<h2 class="example__title">Textarea Wrap</h2>
+		<div class="example__desc">
+			<ul>
+				<li><code>wrap</code> sets how the text wraps when the form is submitted.</li>
+				<li><code>wrap="hard"</code> always wraps at the <code>cols</code> width (it needs <code>cols</code>).</li>
+				<li><code>wrap="soft"</code> only breaks lines where needed. This is the default.</li>
+			</ul>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<div class="form-container"><label for="textareaWrapHard">wrap="hard"</label><br><textarea id="textareaWrapHard" cols="40" rows="10" wrap="hard">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sodales suscipit ex, eu vulputate enim dictum quis. Morbi accumsan sem posuere justo placerat elementum. Vestibulum ac vulputate nisi. Maecenas cursus nec magna vitae auctor. Proin eu quam imperdiet, sagittis lorem vitae, volutpat velit.</textarea></div>
+					<div class="form-container"><label for="textareaWrapSoft">wrap="soft"</label><br><textarea id="textareaWrapSoft" cols="40" rows="10" wrap="soft">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sodales suscipit ex, eu vulputate enim dictum quis. Morbi accumsan sem posuere justo placerat elementum. Vestibulum ac vulputate nisi. Maecenas cursus nec magna vitae auctor. Proin eu quam imperdiet, sagittis lorem vitae, volutpat velit.</textarea></div>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===== Form and attribute reference ===== -->
+	<section class="example" id="name">
+		<h2 class="example__title">Name</h2>
+		<div class="example__desc">
+			<p><code>name</code> is the identifier for an input within its form. The server uses it to read each input's value on submit. <strong>Required</strong>, e.g. <code>name="first_name"</code>.</p>
+			<ul>
+				<li>The value must be unique within its <code>&lt;form&gt;</code> (except for checkbox and radio groups, which share one).</li>
+				<li>Use only letters, numbers and a few special characters such as <code>-</code> and <code>_</code>, with no spaces.</li>
+			</ul>
+		</div>
+	</section>
+	<section class="example" id="required">
+		<h2 class="example__title">Required</h2>
+		<div class="example__desc">
+			<p><code>required</code> tells the browser the input must be filled in. Add it with no value. The browser shows a warning if you submit the form with the input empty.</p>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<form>
+						<div class="form-container"><label for="requiredInput">Label:</label><input id="requiredInput" name="requiredInput" type="text" required></div>
+						<div class="button-container"><button type="submit" class="submit">OK</button></div>
+					</form>
+				</div>
+				<div class="l-col"></div>
+			</div>
+		</div>
+	</section>
+	<section class="example" id="novalidate">
+		<h2 class="example__title">No Validate</h2>
+		<div class="example__desc">
+			<p><code>novalidate</code> on the <code>&lt;form&gt;</code> tells the browser not to validate the form on submit.</p>
+		</div>
+	</section>
+	<section class="example" id="target">
+		<h2 class="example__title">Target</h2>
+		<div class="example__desc">
+			<p><code>target</code> sets which tab or window opens the response or the clicked link.</p>
+			<ul>
+				<li><code>"_blank"</code> opens a new browsing context, usually a <strong>new tab</strong>.</li>
+				<li><code>"_self"</code> opens in the current tab.</li>
+				<li><code>"_parent"</code> opens in the parent browsing context, or <code>_self</code> if there is none.</li>
+				<li><code>"_top"</code> opens in the top browsing context, or <code>_self</code> if there is none.</li>
+			</ul>
+		</div>
+	</section>
+
+	<!-- ===== Validation ===== -->
+	<section class="example" id="validation">
+		<h2 class="example__title">Validation</h2>
+		<div class="example__desc">
+			<p>Add <code>invalid</code> or <code>valid</code> to a control to show its validation state.</p>
+		</div>
+		<div class="example__preview">
+			<div class="l-row l-two-col-left-wide">
+				<div class="primary l-col form-area">
+					<form>
+						<div class="form-container"><label for="validationInvalid">Form label (invalid)</label><textarea id="validationInvalid" class="textarea invalid" rows="10" placeholder="e.g. Hello my name is Alex" name="messageInvalid"></textarea></div>
+						<div class="form-container"><label for="validationValid">Form label (valid)</label><textarea id="validationValid" class="textarea valid" rows="10" placeholder="e.g. Hello my name is Alex" name="messageValid"></textarea></div>
+						<fieldset class="form-container">
+							<legend>Title</legend>
+							<ul class="radio-container">
+								<li><label><input type="radio" name="title" value="mr"> Mr</label></li>
+								<li><label><input type="radio" name="title" value="mrs"> Mrs</label></li>
+								<li><label><input type="radio" name="title" value="miss"> Miss</label></li>
+							</ul>
+						</fieldset>
+						<div class="form-container"><label for="validationFirstName">First name</label><input id="validationFirstName" type="text" name="first_name" autocomplete="given-name"></div>
+						<div class="form-container"><label for="validationLastName">Last name</label><input id="validationLastName" type="text" name="last_name" autocomplete="family-name"></div>
+						<div class="form-container"><label for="validationEmail">Email</label><input id="validationEmail" type="email" name="email" autocomplete="email" required></div>
+						<div class="form-container"><label for="validationPhone">Phone number</label><input id="validationPhone" type="tel" name="phone" autocomplete="tel"></div>
+						<div class="form-container"><label for="validationPassword">Password</label><input id="validationPassword" type="password" name="password" autocomplete="new-password"></div>
+						<div class="form-container">
+							<label for="validationCountry">Country</label>
+							<div class="select-container">
+								<select id="validationCountry" name="country">
+									<option>China</option>
+									<option>India</option>
+									<option>United States</option>
+									<option>Indonesia</option>
+									<option>Brazil</option>
+								</select>
+							</div>
+						</div>
+						<div class="form-container"><label><input type="checkbox" name="terms" value="terms"> I agree to the <a href="/">terms and conditions</a></label></div>
+						<div class="button-container"><button type="submit">Sign up</button><button type="reset">Reset form</button></div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>

@@ -58,7 +58,7 @@
 	outline-offset: 2px;
 }
 
-/* Full width of the frame it's embedded in (.eia-container), with a small gutter */
+/* Full width of the frame it's embedded in (#pattern-view), with a small gutter */
 .wrap {
 	padding-inline: 1rem;
 }

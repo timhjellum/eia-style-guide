@@ -28,6 +28,25 @@
 	box-sizing: border-box;
 }
 
+/* ---------- Style-guide-only chrome (eia-*) ----------
+   An element with an eia-* class outside .example__preview is style-guide chrome, not EIA
+   markup. EIA's global.min.css is linked in this shadow root for the previews, so it would
+   also reach that chrome; this reverts every author style on it (and on everything inside
+   it), leaving browser defaults and values inherited from .pattern-page. Previews keep
+   global.min.css untouched.
+   Specificity is (0,3,0) (::before/::after (0,3,1)), so it beats EIA's element and class
+   rules. Style eia-* chrome with its own self-contained rules, written later in this file
+   and at least as specific, e.g. .pattern-page .example__desc .eia-name. */
+.pattern-page :is([class^="eia-"], [class*=" eia-"]):not(.example__preview *),
+.pattern-page :is([class^="eia-"], [class*=" eia-"]):not(.example__preview *) *,
+.pattern-page :is([class^="eia-"], [class*=" eia-"]):not(.example__preview *)::before,
+.pattern-page :is([class^="eia-"], [class*=" eia-"]):not(.example__preview *)::after,
+.pattern-page :is([class^="eia-"], [class*=" eia-"]):not(.example__preview *) *::before,
+.pattern-page :is([class^="eia-"], [class*=" eia-"]):not(.example__preview *) *::after {
+	all: revert;
+	box-sizing: border-box;
+}
+
 .pattern-page {
 	font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	color: var(--ink);
@@ -171,6 +190,27 @@
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: #8a5300;
+}
+
+/* One markup for every note, on every page:
+   <div class="a11y-note"><p class="a11y-note__title">Accessibility requirement</p><ul><li>…</li></ul>
+   then an optional <p> explaining why. */
+.pattern-page .a11y-note ul {
+	margin: 0 0 0.5rem;
+	padding-left: 1.25rem;
+}
+
+.pattern-page .a11y-note p:not(.a11y-note__title) {
+	margin: 0 0 0.5rem;
+	color: var(--ink);
+}
+
+.pattern-page .a11y-note li {
+	color: var(--ink);
+}
+
+.pattern-page .a11y-note > :last-child {
+	margin-bottom: 0;
 }
 
 /* ---------- Preview ---------- */
@@ -393,12 +433,6 @@
 	color: var(--ink);
 }
 
-.pattern-page--gallery .example__switcher button[aria-pressed="true"] {
-	background: var(--navy);
-	border-color: var(--navy);
-	color: #fff;
-}
-
 /* ---------- Cards: one per row, full width ---------- */
 .pattern-page--gallery .example-grid {
 	display: grid;
@@ -509,20 +543,7 @@
 	justify-content: center;
 	min-height: 40px;
 	border-radius: 9px;
-	background: #fff;
 	font-weight: 700;
-	color: var(--navy);
-}
-
-.pattern-page--gallery .example__tools .pe-btn:hover {
-	border-color: var(--cyan);
-	color: #0b6f88;
-}
-
-.pattern-page--gallery .example__tools .pe-btn.is-copied {
-	background: #e7f9ef;
-	border-color: var(--eia-green);
-	color: #12744a;
 }
 
 /* Let open dropdowns (eia-select) spill out of the preview and over the next card */
@@ -558,22 +579,104 @@
 }
 
 /* ==========================================================================
+   Button roles: each kind of control has its own color so it stands out.
+     Copy HTML  – green (solid)
+     Switchers  – orange (outlined; the chosen class is solid)
+     Show HTML  – black (solid; outlined while the code is open)
+   Colors come from eia-palette.less (all pass 4.5:1 with white text). Fallbacks are
+   the same values in case the palette isn't loaded. Kept last so it wins over the
+   gallery rules above.
+   ========================================================================== */
+:host {
+	--pe-copy: var(--eia-508-green-color, #467126);
+	--pe-copy-hover: var(--eia-green-8, #33531c);
+	--pe-switch: var(--eia-orange-7, #b34e16);
+	--pe-switch-hover: var(--eia-orange-8, #8c3d11);
+	--pe-switch-tint: var(--eia-light-orange, #ffddc5);
+	--pe-code: var(--eia-grey-9, #191919);
+	--pe-code-hover: var(--eia-grey-7, #4d4d4d);
+}
+
+.pattern-page .example__tools .pe-copy {
+	background: var(--pe-copy);
+	border-color: var(--pe-copy);
+	color: #fff;
+}
+
+.pattern-page .example__tools .pe-copy:hover,
+.pattern-page .example__tools .pe-copy.is-copied {
+	background: var(--pe-copy-hover);
+	border-color: var(--pe-copy-hover);
+	color: #fff;
+}
+
+.pattern-page .example__tools .pe-show {
+	background: var(--pe-code);
+	border-color: var(--pe-code);
+	color: #fff;
+}
+
+.pattern-page .example__tools .pe-show:hover {
+	background: var(--pe-code-hover);
+	border-color: var(--pe-code-hover);
+	color: #fff;
+}
+
+.pattern-page .example__tools .pe-show[aria-expanded="true"] {
+	background: #fff;
+	border-color: var(--pe-code);
+	color: var(--pe-code);
+}
+
+.pattern-page .example__tools .pe-show[aria-expanded="true"]:hover {
+	background: var(--eia-grey-1, #e6e6e6);
+}
+
+.pattern-page .example__switcher .pe-btn {
+	background: #fff;
+	border: 2px solid var(--pe-switch);
+	color: var(--pe-switch);
+}
+
+.pattern-page .example__switcher .pe-btn:hover {
+	background: var(--pe-switch-tint);
+	border-color: var(--pe-switch-hover);
+	color: var(--pe-switch-hover);
+}
+
+.pattern-page .example__switcher .pe-btn[aria-pressed="true"] {
+	background: var(--pe-switch);
+	border-color: var(--pe-switch);
+	color: #fff;
+}
+
+.pattern-page .example__switcher .pe-btn[aria-pressed="true"]:hover {
+	background: var(--pe-switch-hover);
+	border-color: var(--pe-switch-hover);
+}
+
+.pattern-page .example__tools .pe-btn:focus-visible,
+.pattern-page .example__switcher .pe-btn:focus-visible {
+	outline: 3px solid var(--eia-508-focus-bg-color, #007eb5);
+	outline-offset: 2px;
+}
+
+/* ==========================================================================
    Spacing page (.pattern-page--spacing, Layouts > Margins Padding Borders)
    Shades padding (green) and margin (orange) so EIA's spacing classes are visible.
    Rules on the demo element use :where() (no specificity), so EIA's l-* classes always win.
    ========================================================================== */
-.pattern-page--spacing .eia-spacing-values {
+.pattern-page .example__desc .eia-spacing-values {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.35rem 0.5rem;
-	margin: 0.5rem 0 0;
-	padding: 0;
+	margin: 0 0 0.75rem;
+	padding: 0 0 0 1.25rem;
 	list-style: none;
 	font-size: 0.85rem;
 }
 
-.pattern-page--spacing .eia-spacing-values li {
-	list-style: none;
+.pattern-page .example__desc .eia-spacing-values li {
 	margin: 0;
 	padding: 0.2rem 0.55rem;
 	border: 1px solid var(--line);
@@ -582,14 +685,14 @@
 	color: var(--muted);
 }
 
-.pattern-page--spacing .eia-spacing-values li::before,
-.pattern-page--spacing .eia-spacing-values li::marker {
-	content: none;
-}
-
-.pattern-page--spacing .eia-spacing-values code {
-	color: var(--ink);
+.pattern-page .example__desc .eia-spacing-values code {
+	font-family: var(--mono);
+	font-size: 0.875em;
 	font-weight: 600;
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+	background: var(--paper);
+	color: var(--ink);
 }
 
 /* Padding: content stays white, the padding band is green */
@@ -632,4 +735,43 @@
 
 :where(.pattern-page--spacing .example--border-remove .example__preview > *) {
 	border: 3px solid #8a90a3;
+}
+
+/* ==========================================================================
+   Logos page (.pattern-page--logos, Base > Logos)
+   The header logos are white, so their previews get the site header's dark blue
+   (--eia-darker-blue, #003c57; global.min.css sets it on :root, which a shadow root can't see).
+   .focus stands in for the real header focus style, which needs a <header> element
+   (global.min.css makes that position: fixed): 2px #0096d7 outline, inset 10px, 0 when shrunk.
+   ========================================================================== */
+.pattern-page--logos .example__preview--header {
+	padding: 1rem 0;
+	border: 0;
+	background: var(--eia-darker-blue, #003c57);
+}
+
+/* The site's nav is the page width (990px) centered; fit it to the preview instead */
+.pattern-page--logos .example__preview--header .primary-navigation {
+	width: auto;
+	margin: 0;
+}
+
+/* Print logo: inset the 30px mark like the header logos */
+.pattern-page--logos .example__preview--header > .print-logo {
+	display: block;
+	padding: 0 1.25rem;
+}
+
+/* Display-only pages have no toolbar under the preview, so the preview closes the card */
+.pattern-page[data-display-only] .example__preview:last-child {
+	margin-bottom: 1.25rem;
+}
+
+.pattern-page--logos .example__preview .logo.focus {
+	outline: 2px solid #0096d7;
+	outline-offset: -10px;
+}
+
+.pattern-page--logos .example__preview .shrink .logo.focus {
+	outline-offset: 0;
 }

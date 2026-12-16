@@ -5,10 +5,12 @@
      .example__desc     – notes about the pattern (optional, may repeat)
      .example__preview  – the pattern markup itself, rendered with EIA's stylesheet
      .example__switcher – optional buttons that swap a class on the preview's first element
+                          (or on the element matching its data-target selector inside the preview)
    This script adds "Copy HTML" and "Show HTML" to every preview. Copied HTML is the
    preview's markup, dedented, with style-guide-only classes (eia, eia-*) removed.
    Page options (on the .pattern-page element):
      data-keep-eia-classes   – keep eia-* classes in copied HTML (they're real EIA classes on that page)
+     data-display-only       – no Copy HTML / Show HTML buttons (the page only shows the patterns)
      .pattern-page--gallery  – the card gallery look of Base > Icons: a stats strip, examples in a
                                responsive grid of cards, and each card's HTML shown from the start
    ========================================================================== */
@@ -126,6 +128,7 @@ export default function mountPatternExamples(root) {
 	var sections = [].slice.call(page.querySelectorAll(".example"));
 	var keepClasses = page.hasAttribute("data-keep-eia-classes");
 	var gallery = page.classList.contains("pattern-page--gallery");
+	var displayOnly = page.hasAttribute("data-display-only");
 
 	// ---------- Gallery look: stats strip, and the examples in a grid of cards ----------
 	if (gallery && sections.length) {
@@ -170,8 +173,8 @@ export default function mountPatternExamples(root) {
 		else page.prepend(toc);
 	}
 
-	// ---------- Copy / Show HTML for every preview ----------
-	page.querySelectorAll(".example__preview").forEach(function (preview) {
+	// ---------- Copy / Show HTML for every preview (none on data-display-only pages) ----------
+	(displayOnly ? [] : page.querySelectorAll(".example__preview")).forEach(function (preview) {
 		var section = preview.closest(".example");
 		var titleEl = section && section.querySelector(".example__title");
 		var name = titleEl ? titleEl.textContent.trim() : "example";
@@ -240,7 +243,7 @@ export default function mountPatternExamples(root) {
 	// ---------- Class switchers: swap a class on the preview's first element ----------
 	page.querySelectorAll(".example__switcher").forEach(function (switcher) {
 		var preview = switcher.parentNode.querySelector(".example__preview");
-		var target = preview && preview.firstElementChild;
+		var target = preview && (switcher.dataset.target ? preview.querySelector(switcher.dataset.target) : preview.firstElementChild);
 		if (!target) return;
 		var buttons = [].slice.call(switcher.querySelectorAll("button[data-class]"));
 		var all = buttons.map(function (b) {

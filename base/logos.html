@@ -1,60 +1,94 @@
-<h1 class="eia-h1">Header Logos</h1>
+<!-- Display only: data-display-only turns off the Show HTML / Copy HTML buttons on this page.
+     The logos are drawn by eia.gov global.min.css. The markup mirrors the site header:
+     .beta (beta site) > .shrink (shrunk, scrolled header) > .primary-navigation > .logo.
+     .focus is a style-guide-only class that shows the header logo's keyboard focus outline
+     (see .pattern-page--logos in pattern-examples.css). -->
+<div class="pattern-page pattern-page--logos" data-page-script="pattern-examples" data-display-only>
+    <div class="pattern-intro">
+        <p>The EIA logo as it appears in the site header, full size and shrunk, on the main and beta sites, plus the print and white background logos. Use the size buttons to see the header shrink as it does when the page scrolls.</p>
+    </div>
 
-				<div class="eia-cardheader-logo">
+    <section class="example">
+        <h2 class="example__title">Header logo</h2>
+        <div class="example__switcher" role="group" aria-label="Header size">
+            <button type="button" data-class="logo-full-size" aria-pressed="true">Full size</button>
+            <button type="button" data-class="shrink" aria-pressed="false">Shrunk</button>
+        </div>
+        <div class="example__preview example__preview--header">
+            <div class="logo-full-size">
+                <div class="primary-navigation">
+                    <a class="logo"></a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-					<div class="logo-full-size">
-						<span class="logo"></span>
-					</div>
+    <section class="example">
+        <h2 class="example__title">Header logo focus</h2>
+        <div class="example__switcher" role="group" aria-label="Header size">
+            <button type="button" data-class="logo-full-size" aria-pressed="true">Full size</button>
+            <button type="button" data-class="shrink" aria-pressed="false">Shrunk</button>
+        </div>
+        <div class="example__preview example__preview--header">
+            <div class="logo-full-size">
+                <div class="primary-navigation">
+                    <a class="logo focus"></a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-					<h3>Shrunk Example</h3>
-					<div class="logo-shrink">
-						<span class="logo"></span>
-					</div>
-				</div>
+    <section class="example">
+        <h2 class="example__title">Beta header logo</h2>
+        <div class="example__switcher" role="group" aria-label="Header size" data-target=".beta > *">
+            <button type="button" data-class="logo-full-size" aria-pressed="true">Full size</button>
+            <button type="button" data-class="shrink" aria-pressed="false">Shrunk</button>
+        </div>
+        <div class="example__preview example__preview--header">
+            <div class="beta">
+                <div class="logo-full-size">
+                    <div class="primary-navigation">
+                        <a class="logo beta"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-		<h2 class="eia-h2">Header Logos Focus</h2>
+    <section class="example">
+        <h2 class="example__title">Beta header logo focus</h2>
+        <div class="example__switcher" role="group" aria-label="Header size" data-target=".beta > *">
+            <button type="button" data-class="logo-full-size" aria-pressed="true">Full size</button>
+            <button type="button" data-class="shrink" aria-pressed="false">Shrunk</button>
+        </div>
+        <div class="example__preview example__preview--header">
+            <div class="beta">
+                <div class="logo-full-size">
+                    <div class="primary-navigation">
+                        <a class="logo beta focus"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-		<div class="eia-cardheader-logo">
+    <section class="example">
+        <h2 class="example__title">Print logo</h2>
+        <div class="example__desc">
+            <p>The print logo is white, like the header logo, so it's shown on the header blue.</p>
+        </div>
+        <div class="example__preview example__preview--header">
+            <span class="print-logo"></span>
+        </div>
+    </section>
 
-			<div class="logo-full-size">
-				<span class="logo focus"></span>
-			</div>
-
-			<h3>Shrunk Example</h3>
-			<div class="logo-shrink">
-				<span class="logo focus"></span>
-			</div>
-		</div>
-
-		<h2 class="eia-h2">Beta Header Logos</h2>
-		<div class="eia-cardheader-logo">
-
-			<div class="logo-full-size">
-				<a class="logo beta"></a>
-			</div>
-
-			<h3>Shrunk Example</h3>
-			<div class="logo-shrink">
-				<a class="logo beta"></a>
-			</div>
-		</div>
-
-		<h2 class="eia-h2">Beta Header Logos</h2>
-		<div class="eia-cardheader-logo">
-
-			<div class="logo-full-size">
-				<a class="logo beta focus"></a>
-			</div>
-
-			<h3>Shrunk Example</h3>
-			<div class="logo-shrink">
-				<a class="logo beta focus"></a>
-			</div>
-		</div>
-
-		<h2 class="eia-h2">Print Logo</h2>
-
-			<div>Example</div>
-			<div class="logo-logo-white-background">
-				<span class="print-logo"></span>
-			</div>
+    <section class="example">
+        <h2 class="example__title">White background logo</h2>
+        <div class="example__desc">
+            <p>For white backgrounds. In global.min.css its letters use <code>fill='@eia-dark-grey'</code>, a Less variable that never got compiled, so browsers draw them black.</p>
+        </div>
+        <div class="example__preview">
+            <span class="logo-white-background"></span>
+        </div>
+    </section>
+</div>

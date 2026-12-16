@@ -1,0 +1,41 @@
+<div class="pattern-page pattern-page--fieldset pattern-page--gallery" data-page-script="pattern-examples">
+	<div class="pattern-intro">
+		<p>Use <code>&lt;fieldset&gt;</code> to group related form controls, and <code>&lt;legend&gt;</code> to name the group.</p>
+	</div>
+	<section class="example" id="fieldset">
+		<h2 class="example__title">Fieldset</h2>
+		<div class="example__desc">
+			<p>A <code>&lt;fieldset&gt;</code> draws a box around a group of related controls.</p>
+		</div>
+		<div class="example__preview">
+			<fieldset>
+				<div class="form-container">
+					<label for="fieldsetEmail">Email:</label>
+					<input id="fieldsetEmail" name="fieldsetEmail" type="email" autocomplete="email">
+				</div>
+			</fieldset>
+		</div>
+	</section>
+	<section class="example" id="legend">
+		<h2 class="example__title">Legend</h2>
+		<div class="example__desc">
+			<p>Put the <code>&lt;legend&gt;</code> first inside the <code>&lt;fieldset&gt;</code>.</p>
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>Group related controls, such as a set of checkboxes or radio buttons, in a <code>&lt;fieldset&gt;</code>.</li>
+					<li>Give every <code>&lt;fieldset&gt;</code> a <code>&lt;legend&gt;</code>. Screen readers read the legend along with each control in the group.</li>
+				</ul>
+			</div>
+		</div>
+		<div class="example__preview">
+			<fieldset>
+				<legend>Subscribe to the Newsletter</legend>
+				<div class="form-container">
+					<label for="legendEmail">Email:</label>
+					<input id="legendEmail" name="legendEmail" type="email" autocomplete="email">
+				</div>
+			</fieldset>
+		</div>
+	</section>
+</div>

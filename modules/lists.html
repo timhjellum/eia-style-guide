@@ -1,11 +1,11 @@
-<div class="pattern-page pattern-page--lists" data-page-script="pattern-examples">
+<div class="pattern-page pattern-page--lists pattern-page--gallery" data-page-script="pattern-examples" data-keep-eia-classes>
 	<div class="pattern-intro">
-		<p>List styles for content and side columns.</p>
+		<p>EIA list styles. Start with <code>.basic-list</code> on a <code>&lt;ul&gt;</code>, then add the classes below for bullets, heads, feet, spacing and numbering.</p>
 	</div>
 	<section class="example" id="basic-list">
 		<h2 class="example__title">Basic List</h2>
 		<div class="example__desc">
-			<p>Add <code>.basic-list</code> to the <code>ul</code> of any list to apply the responsive EIA style which consists of the spacing and padding.</p>
+			<p>Add <code>.basic-list</code> to the <code>&lt;ul&gt;</code> of any list to apply the responsive EIA spacing and padding.</p>
 		</div>
 		<div class="example__preview">
 			<ul class="basic-list">
@@ -15,10 +15,10 @@
 			</ul>
 		</div>
 	</section>
-	<section class="example" id="bulleted-list-forced">
+	<section class="example" id="bulleted-list">
 		<h2 class="example__title">Bulleted List (forced)</h2>
 		<div class="example__desc">
-			<p>Adding <code>.bulleted</code> to the <code>ul</code> of any list will <strong>force</strong> bullets to the responsive EIA unordered list.</p>
+			<p>Add <code>.bulleted</code> to the <code>&lt;ul&gt;</code> of any list to <strong>force</strong> bullets on the responsive EIA unordered list.</p>
 		</div>
 		<div class="example__preview">
 			<ul class="basic-list bulleted">
@@ -30,6 +30,9 @@
 	</section>
 	<section class="example" id="unordered-list">
 		<h2 class="example__title">Unordered List</h2>
+		<div class="example__desc">
+			<p>A plain <code>&lt;ul&gt;</code> with no classes.</p>
+		</div>
 		<div class="example__preview">
 			<ul>
 				<li>Lorem ipsum dolor sit amet</li>
@@ -41,39 +44,35 @@
 	<section class="example" id="list-head">
 		<h2 class="example__title">List Head</h2>
 		<div class="example__desc">
-			<p>Add <code>.head</code> to the <code>li</code> of any list item to apply <strong>bold</strong> to the font, and EIA styling based on the parent class of either <code>.primary</code>, <code>.primary-alt</code>, <code>.secondary</code>, <code>.secondary-alt</code>, or <code>.article</code>.</p>
+			<p>Add <code>.head</code> to the <code>&lt;li&gt;</code> of any list item to make it <strong>bold</strong>, styled by the parent column class: <code>.primary</code>, <code>.primary-alt</code>, <code>.secondary</code>, <code>.secondary-alt</code> or <code>.article</code>. See the column examples at the end of this page.</p>
 		</div>
 		<div class="example__preview">
-			<div class="primary">
-				<ul class="basic">
-					<li class="head">
-						<h2>Lorem ipsum dolor sit amet</h2>
-					</li>
-					<li>Lorem ipsum dolor sit amet</li>
-					<li>Lorem ipsum dolor sit amet</li>
-				</ul>
-			</div>
+			<ul class="basic-list">
+				<li class="head eia">
+					<h2>Lorem ipsum dolor sit amet</h2>
+				</li>
+				<li>Lorem ipsum dolor sit amet</li>
+				<li>Lorem ipsum dolor sit amet</li>
+			</ul>
 		</div>
 	</section>
 	<section class="example" id="list-foot">
 		<h2 class="example__title">List Foot</h2>
 		<div class="example__desc">
-			<p>Add <code>.foot</code> to the <code>li</code> of any list item to apply <strong>bold</strong> to the font, and an <a>›</a> to the end of a link.</p>
+			<p>Add <code>.foot</code> to the <code>&lt;li&gt;</code> of any list item to make it <strong>bold</strong> and add a <code>&rsaquo;</code> to the end of its link.</p>
 		</div>
 		<div class="example__preview">
-			<div class="primary">
-				<ul class="basic">
-					<li>Lorem ipsum dolor sit amet</li>
-					<li>Lorem ipsum dolor sit amet</li>
-					<li class="foot"><a href="#">See more lorem ipsum</a></li>
-				</ul>
-			</div>
+			<ul class="basic-list">
+				<li>Lorem ipsum dolor sit amet</li>
+				<li>Lorem ipsum dolor sit amet</li>
+				<li class="foot"><a href="/">See all</a></li>
+			</ul>
 		</div>
 	</section>
 	<section class="example" id="footnotes">
 		<h2 class="example__title">Footnotes</h2>
 		<div class="example__preview">
-			<ul class="footnotes">
+			<ul class="footnotes eia">
 				<li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
 				<li>Donec lorem massa, semper nec eros a, lacinia porttitor nunc.</li>
 				<li>Phasellus ex dolor, ultricies eu ornare ut, placerat non sapien.</li>
@@ -84,10 +83,10 @@
 	<section class="example" id="list-separator">
 		<h2 class="example__title">List Separator</h2>
 		<div class="example__desc">
-			<p>Add <code>.list-seperator</code> to the <code>li</code> of any list to apply a space between the lists.</p>
+			<p>Add an empty <code>&lt;li class="list-seperator"&gt;</code> between items to separate groups. (The class name is spelled <code>seperator</code> in the EIA stylesheet.)</p>
 		</div>
 		<div class="example__preview">
-			<ul class="basic">
+			<ul class="basic-list">
 				<li>Lorem ipsum dolor sit amet</li>
 				<li>Lorem ipsum dolor sit amet</li>
 				<li class="list-seperator"></li>
@@ -99,10 +98,10 @@
 	<section class="example" id="list-spacer">
 		<h2 class="example__title">List Spacer</h2>
 		<div class="example__desc">
-			<p>Add <code>.list-spacer</code> to the <code>li</code> of any list to apply a space between the lists.</p>
+			<p>Add an empty <code>&lt;li class="list-spacer"&gt;</code> between items to add space between groups.</p>
 		</div>
 		<div class="example__preview">
-			<ul class="basic">
+			<ul class="basic-list">
 				<li>Lorem ipsum dolor sit amet</li>
 				<li>Lorem ipsum dolor sit amet</li>
 				<li class="list-spacer"></li>
@@ -114,11 +113,11 @@
 	<section class="example" id="highlight">
 		<h2 class="example__title">Highlight</h2>
 		<div class="example__desc">
-			<p>Add <code>.highlight</code> to the <code>ul</code> of any list item to apply <strong>bold</strong> to the font, and EIA styling.</p>
+			<p>Add <code>.highlight</code> to the <code>&lt;ul&gt;</code> to apply the EIA highlight style.</p>
 		</div>
 		<div class="example__preview">
-			<ul class="basic highlight">
-				<li class="head">
+			<ul class="basic highlight eia">
+				<li class="head eia">
 					<h2>Lorem ipsum dolor sit amet</h2>
 				</li>
 				<li>Lorem ipsum dolor sit amet</li>
@@ -129,7 +128,7 @@
 	<section class="example" id="ordered-list">
 		<h2 class="example__title">Ordered List</h2>
 		<div class="example__desc">
-			<p><code>ol</code> makes a numbered list.</p>
+			<p><code>&lt;ol&gt;</code> makes a numbered list.</p>
 		</div>
 		<div class="example__preview">
 			<ol>
@@ -142,26 +141,23 @@
 	<section class="example" id="calculated-numbered">
 		<h2 class="example__title">Calculated Numbered</h2>
 		<div class="example__desc">
-			<p>Note adding the <code>.calculated-numbered</code> to the <code>&lt;ul"&gt;</code> will apply a sequential numerical pattern to the list.</p>
+			<p>Add <code>.calculated-numbered</code> to a <code>&lt;ul&gt;</code> to number its items in sequence.</p>
 		</div>
 		<div class="example__preview">
-			<div class="primary">
-				<ul class="calculated-numbered">
-					<li>Lorem ipsum dolor sit amet</li>
-					<li>Lorem ipsum dolor sit amet</li>
-					<li>Lorem ipsum dolor sit amet</li>
-				</ul>
-			</div>
+			<ul class="basic-list calculated-numbered">
+				<li>Lorem ipsum dolor sit amet</li>
+				<li>Lorem ipsum dolor sit amet</li>
+				<li>Lorem ipsum dolor sit amet</li>
+			</ul>
 		</div>
 	</section>
 	<section class="example" id="ordered-numerical-footnotes">
 		<h2 class="example__title">Ordered Numerical Footnotes</h2>
-		<p class="example__live">Live example: <a href="https://wwwdev.eia.gov/international/analysis/country/ECU/background">wwwdev.eia.gov/international/analysis/country/ECU/background</a></p>
 		<div class="example__desc">
-			<p>Note adding the <code>sup</code> to the footnotes class: <code>&lt;ol class="footnotes"&gt;</code> will apply a sequential numerical superscript to the footnotes.</p>
+			<p>Add <code>.sup</code> to <code>&lt;ol class="footnotes"&gt;</code> to number the footnotes with superscripts.</p>
 		</div>
 		<div class="example__preview">
-			<ol class="sup footnotes">
+			<ol class="sup footnotes eia">
 				<li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
 				<li>Donec lorem massa, semper nec eros a, lacinia porttitor nunc.</li>
 				<li>Phasellus ex dolor, ultricies eu ornare ut, placerat non sapien.</li>
@@ -169,57 +165,57 @@
 			</ol>
 		</div>
 	</section>
-	<section class="example" id="list-head-in-primary">
-		<h2 class="example__title">List Head in .primary</h2>
+	<section class="example" id="primary">
+		<h2 class="example__title">List in Primary</h2>
 		<div class="example__desc">
-			<p><code>.primary</code></p>
+			<p>A list with a <code>.head</code> inside a <code>.primary</code> column.</p>
 		</div>
 		<div class="example__preview">
 			<div class="l-row l-two-col-left-wide">
 				<div class="l-col primary">
-					<ul class="basic">
-						<li class="head">
+					<ul class="basic-list">
+						<li class="head eia">
 							<h2>Lorem ipsum dolor sit amet</h2>
 						</li>
 						<li>Lorem ipsum dolor sit amet</li>
 						<li>Lorem ipsum dolor sit amet</li>
 					</ul>
 				</div>
-				<div class="l-col"><br></div>
+				<div class="l-col"></div>
 			</div>
 		</div>
 	</section>
-	<section class="example" id="list-head-in-primary-alt">
-		<h2 class="example__title">List Head in .primary-alt</h2>
+	<section class="example" id="primary-alt">
+		<h2 class="example__title">List in Primary-Alt</h2>
 		<div class="example__desc">
-			<p><code>.primary-alt</code></p>
+			<p>A list with a <code>.head</code> inside a <code>.primary-alt</code> column.</p>
 		</div>
 		<div class="example__preview">
 			<div class="l-row l-two-col-left-wide">
 				<div class="l-col primary-alt">
-					<ul class="basic">
-						<li class="head">
+					<ul class="basic-list">
+						<li class="head eia">
 							<h2>Lorem ipsum dolor sit amet</h2>
 						</li>
 						<li>Lorem ipsum dolor sit amet</li>
 						<li>Lorem ipsum dolor sit amet</li>
 					</ul>
 				</div>
-				<div class="l-col"><br></div>
+				<div class="l-col"></div>
 			</div>
 		</div>
 	</section>
-	<section class="example" id="list-head-in-secondary">
-		<h2 class="example__title">List Head in .secondary</h2>
+	<section class="example" id="secondary">
+		<h2 class="example__title">List in Secondary</h2>
 		<div class="example__desc">
-			<p><code>.secondary</code></p>
+			<p>A list with a <code>.head</code> inside a <code>.secondary</code> column.</p>
 		</div>
 		<div class="example__preview">
 			<div class="l-row l-two-col-left-wide">
-				<div class="l-col"><br></div>
+				<div class="l-col"></div>
 				<div class="l-col secondary">
-					<ul class="basic">
-						<li class="head">
+					<ul class="basic-list">
+						<li class="head eia">
 							<h2>Lorem ipsum dolor sit amet</h2>
 						</li>
 						<li>Lorem ipsum dolor sit amet</li>
@@ -229,17 +225,17 @@
 			</div>
 		</div>
 	</section>
-	<section class="example" id="list-head-in-secondary-alt">
-		<h2 class="example__title">List Head in .secondary-alt</h2>
+	<section class="example" id="secondary-alt">
+		<h2 class="example__title">List in Secondary-Alt</h2>
 		<div class="example__desc">
-			<p><code>.secondary-alt</code></p>
+			<p>A list with a <code>.head</code> inside a <code>.secondary-alt</code> column.</p>
 		</div>
 		<div class="example__preview">
 			<div class="l-row l-two-col-left-wide">
-				<div class="l-col"><br></div>
+				<div class="l-col"></div>
 				<div class="l-col secondary-alt">
-					<ul class="basic">
-						<li class="head">
+					<ul class="basic-list">
+						<li class="head eia">
 							<h2>Lorem ipsum dolor sit amet</h2>
 						</li>
 						<li>Lorem ipsum dolor sit amet</li>
@@ -249,23 +245,23 @@
 			</div>
 		</div>
 	</section>
-	<section class="example" id="list-head-in-article">
-		<h2 class="example__title">List Head in .article</h2>
+	<section class="example" id="article">
+		<h2 class="example__title">List in Article</h2>
 		<div class="example__desc">
-			<p><code>.article</code>.</p>
+			<p>A list with a <code>.head</code> inside an <code>.article</code> column.</p>
 		</div>
 		<div class="example__preview">
 			<div class="l-row l-two-col-left-wide">
 				<div class="l-col article">
-					<ul class="basic">
-						<li class="head">
+					<ul class="basic-list">
+						<li class="head eia">
 							<h2>Lorem ipsum dolor sit amet</h2>
 						</li>
 						<li>Lorem ipsum dolor sit amet</li>
 						<li>Lorem ipsum dolor sit amet</li>
 					</ul>
 				</div>
-				<div class="l-col"><br></div>
+				<div class="l-col"></div>
 			</div>
 		</div>
 	</section>

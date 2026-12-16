@@ -1,9 +1,9 @@
-<div class="pattern-page pattern-page--tables" data-page-script="pattern-examples">
+<div class="pattern-page pattern-page--tables pattern-page--gallery" data-page-script="pattern-examples">
 	<div class="pattern-intro">
-		<p>Data tables use <code>&lt;div class="basic-table"&gt;</code> around <code>&lt;table class="basic-table"&gt;</code>.</p>
+		<p>EIA data tables. Wrap the table in <code>&lt;div class="basic-table"&gt;</code>, give the <code>&lt;table&gt;</code> the class <code>basic-table</code>, then add the row, column and cell classes below.</p>
 	</div>
-	<section class="example" id="introduction">
-		<h2 class="example__title">Introduction</h2>
+	<section class="example" id="basic-table">
+		<h2 class="example__title">Basic Table</h2>
 		<div class="example__preview">
 			<div class="basic-table">
 				<table class="basic-table full-width">
@@ -35,7 +35,7 @@
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr>
-							<td scope="row"><code>left aligned</code></td>
+							<th scope="row"><code>left aligned</code></th>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
@@ -43,9 +43,7 @@
 					</tbody>
 					<tfoot>
 						<tr>
-							<td colspan="4" scope="colgroup">
-								<code>left aligned</code>
-							</td>
+							<td colspan="4" scope="colgroup"><code>left aligned</code></td>
 						</tr>
 					</tfoot>
 				</table>
@@ -55,8 +53,7 @@
 	<section class="example" id="full-width">
 		<h2 class="example__title">Full Width</h2>
 		<div class="example__desc">
-			<p>
-			Adding a <code>&lt;full-width&gt;</code> to the table class ( &lt;table class="basic-table full-width&gt;). </p>
+			<p>Add <code>full-width</code> to the table class: <code>&lt;table class="basic-table full-width"&gt;</code>.</p>
 		</div>
 		<div class="example__preview">
 			<div class="basic-table">
@@ -71,25 +68,25 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td scope="row"><code>left aligned</code></td>
+							<th scope="row"><code>left aligned</code></th>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr>
-							<td scope="row"><code>left aligned</code></td>
+							<th scope="row"><code>left aligned</code></th>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr>
-							<td scope="row"><code>left aligned</code></td>
+							<th scope="row"><code>left aligned</code></th>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr>
-							<td scope="row"><code>left aligned</code></td>
+							<th scope="row"><code>left aligned</code></th>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
@@ -97,8 +94,7 @@
 					</tbody>
 					<tfoot>
 						<tr>
-							<td colspan="4" scope="colgroup"><code>left aligned</code>
-							</td>
+							<td colspan="4" scope="colgroup"><code>left aligned</code></td>
 						</tr>
 					</tfoot>
 				</table>
@@ -108,16 +104,12 @@
 	<section class="example" id="caption">
 		<h2 class="example__title">Caption</h2>
 		<div class="example__desc">
-			<p><code>caption</code></p>
+			<p>Name the table with a <code>&lt;caption&gt;</code>, the first element inside the <code>&lt;table&gt;</code>.</p>
 		</div>
 		<div class="example__preview">
 			<div class="basic-table">
 				<table class="basic-table full-width">
-					<caption>
-						Primary Caption Goes Here
-						<br>
-						<span>(Secondary Caption if needed)</span>
-					</caption>
+					<caption>Primary Caption Goes Here <br> <span>(Secondary Caption if needed)</span></caption>
 					<thead>
 						<tr>
 							<th scope="col">...</th>
@@ -141,81 +133,59 @@
 	<section class="example" id="table-head">
 		<h2 class="example__title">Table Head</h2>
 		<div class="example__desc">
-			<p><code>&lt;head&gt;...&lt;/head&gt;</code></p>
-			<ul>
-				<li>
-					<div class="prototype-table">
-						<div class="prototype-table-inside">
-							<div class="prototype-table-cell active">
-								<div class="prototype-column">head</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">foot</div>
-							</div>
-						</div>
-					</div>
-				</li>
-			</ul>
+			<p>Column headings go in <code>&lt;thead&gt;...&lt;/thead&gt;</code>, each one a <code>&lt;th scope="col"&gt;</code>.</p>
+		</div>
+		<div class="example__preview">
+			<div class="basic-table">
+				<table class="basic-table full-width">
+					<thead class="double-header">
+						<tr>
+							<th scope="col"><code>left aligned</code></th>
+							<th scope="col"><code>right aligned</code></th>
+							<th scope="col"><code>right aligned</code></th>
+							<th scope="col"><code>right aligned</code></th>
+							<th scope="col"><code>right aligned</code></th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row"><code>left aligned</code></th>
+							<td><code>right aligned</code></td>
+							<td><code>right aligned</code></td>
+							<td><code>right aligned</code></td>
+							<td><code>right aligned</code></td>
+						</tr>
+						<tr>
+							<th scope="row"><code>left aligned</code></th>
+							<td><code>right aligned</code></td>
+							<td><code>right aligned</code></td>
+							<td><code>right aligned</code></td>
+							<td><code>right aligned</code></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
 		</div>
 	</section>
 	<section class="example" id="double-head">
 		<h2 class="example__title">Double Head</h2>
 		<div class="example__desc">
+			<p>Add <code>double-header</code> to the <code>&lt;thead&gt;</code> for two rows of headings.</p>
 			<div class="a11y-note">
 				<p class="a11y-note__title">Accessibility requirement</p>
-				<p class="accessibility p">
-					Add a <code>scope="colgroup"</code> whenever you use a <code>colspan="x"</code>.
-				</p>
+				<ul>
+					<li>Add <code>scope="colgroup"</code> whenever you use <code>colspan="x"</code>.</li>
+				</ul>
 			</div>
 		</div>
 		<div class="example__preview">
 			<div class="basic-table">
 				<table class="basic-table full-width">
 					<thead class="double-header">
-						<tr scope="colgroup">
-							<th scope="col"></th>
-							<th colspan="2" scope="colgroup"><code>left aligned</code>
-							</th>
-							<th colspan="2" scope="colgroup"><code>left aligned</code>
-							</th>
+						<tr>
+							<td></td>
+							<th colspan="2" scope="colgroup"><code>left aligned</code></th>
+							<th colspan="2" scope="colgroup"><code>left aligned</code></th>
 						</tr>
 						<tr>
 							<th scope="col"><code>left aligned</code></th>
@@ -227,14 +197,14 @@
 					</thead>
 					<tbody>
 						<tr>
-							<td scope="row"><code>left aligned</code></td>
+							<th scope="row"><code>left aligned</code></th>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr>
-							<td scope="row"><code>left aligned</code></td>
+							<th scope="row"><code>left aligned</code></th>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
@@ -245,17 +215,15 @@
 			</div>
 		</div>
 	</section>
-	<section class="example" id="row-head">
-		<h2 class="example__title">Row head</h2>
+	<section class="example" id="section-head">
+		<h2 class="example__title">Section Head</h2>
 		<div class="example__desc">
-			<p>
-				Adding a <code>class="sectionhead"</code> to the table row.
-			</p>
+			<p>Add <code>class="sectionhead"</code> to a table row, or to a cell that spans the row.</p>
 			<div class="a11y-note">
 				<p class="a11y-note__title">Accessibility requirement</p>
-				<p class="accessibility p">
-					Add a <code>scope="colgroup"</code> whenever you use a <code>colspan="x"</code>.
-				</p>
+				<ul>
+					<li>Add <code>scope="colgroup"</code> whenever you use <code>colspan="x"</code>.</li>
+				</ul>
 			</div>
 		</div>
 		<div class="example__preview">
@@ -277,9 +245,7 @@
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr>
-							<td colspan="4" scope="colgroup" class="sectionhead">
-								Aligned-left
-							</td>
+							<td colspan="4" scope="colgroup" class="sectionhead">Aligned-left</td>
 						</tr>
 						<tr>
 							<th scope="row"><code>left aligned</code></th>
@@ -287,7 +253,6 @@
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 						</tr>
-
 						<tr class="sectionhead">
 							<th scope="row"><code>left aligned</code></th>
 							<td><code>right aligned</code></td>
@@ -305,77 +270,16 @@
 			</div>
 		</div>
 	</section>
-	<section class="example" id="table-rows">
-		<h2 class="example__title">Table Rows</h2>
+	<section class="example" id="bold-row">
+		<h2 class="example__title">Bold Row</h2>
 		<div class="example__desc">
-			<p><code>    &lt;tbody&gt;...    &lt;/tbody&gt;</code></p>
-			<p><code>&lt;head&gt;...&lt;/head&gt;</code></p>
-			<ul>
-				<li>
-					<div class="prototype-table">
-						<div class="prototype-table-inside">
-							<div class="prototype-table-cell">
-								<div class="prototype-column">head</div>
-							</div>
-							<div class="prototype-table-cell active">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell active">
-								<div class="prototype-column">2</div>
-							</div>
-							<div class="prototype-table-cell active">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell active">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell active">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell active">
-								<div class="prototype-column">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">foot</div>
-							</div>
-						</div>
-					</div>
-				</li>
-			</ul>
-		</div>
-	</section>
-	<section class="example" id="row-bold">
-		<h2 class="example__title">Row Bold</h2>
-		<div class="example__desc">
-			<p>
-				Adding a <code>class="bold"</code> to the table row ( &lt;tr&gt;).
-			</p>
-			<p class="accessibility p">
-				<strong>
-					<span class="accessibility-requirement">Accessibility requirement</span>
-				</strong>
-				Add a <code>scope="colgroup"</code> whenever you use a <code>colspan="x"</code>.
-			</p>
+			<p>Add <code>class="bold"</code> to a table row (<code>&lt;tr&gt;</code>) in the <code>&lt;tbody&gt;</code>.</p>
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>Add <code>scope="colgroup"</code> whenever you use <code>colspan="x"</code>.</li>
+				</ul>
+			</div>
 		</div>
 		<div class="example__preview">
 			<div class="basic-table">
@@ -402,9 +306,7 @@
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr class="bold">
-							<td colspan="4" scope="colgroup">
-								Aligned-left
-							</td>
+							<td colspan="4" scope="colgroup">Aligned-left</td>
 						</tr>
 						<tr>
 							<th scope="row"><code>left aligned</code></th>
@@ -423,15 +325,16 @@
 			</div>
 		</div>
 	</section>
-	<section class="example" id="row-head-2">
+	<section class="example" id="row-head">
 		<h2 class="example__title">Row Head</h2>
 		<div class="example__desc">
-			<span class="accessibility-requirement">Accessibility requirement</span>
-			<p>
-				Adding a <code>        &lt;th scope="row"&gt;&lt;/th&gt;</code> to the first cell ( &lt;th&gt; or &lt;td&gt;) in a table row.
-				<br>
-				<strong>Note:</strong> This does not change the appearance and is ony added for accessibility.
-			</p>
+			<p>Make the first cell of each body row a row heading. This doesn't change how the table looks.</p>
+			<div class="a11y-note">
+				<p class="a11y-note__title">Accessibility requirement</p>
+				<ul>
+					<li>Use <code>&lt;th scope="row"&gt;</code>, not <code>&lt;td&gt;</code>, for the first cell in each table row.</li>
+				</ul>
+			</div>
 		</div>
 		<div class="example__preview">
 			<div class="basic-table">
@@ -483,9 +386,7 @@
 	<section class="example" id="row-indent">
 		<h2 class="example__title">Row Indent</h2>
 		<div class="example__desc">
-			<p>
-				Adding a <code>class="level-1/2/3-indent"</code> to the first table cell.
-			</p>
+			<p>Add <code>class="level-1-indent"</code>, <code>level-2-indent</code> or <code>level-3-indent</code> to the first cell of a row.</p>
 		</div>
 		<div class="example__preview">
 			<div class="basic-table">
@@ -512,25 +413,19 @@
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr>
-							<th scope="row" class="level-1-indent">
-								Indent-one, aligned-left
-							</th>
+							<th scope="row" class="level-1-indent">Indent-one, aligned-left</th>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr>
-							<th scope="row" class="level-2-indent">
-								Indent-two, aligned-left
-							</th>
+							<th scope="row" class="level-2-indent">Indent-two, aligned-left</th>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr>
-							<th scope="row" class="level-3-indent">
-								Indent-three, aligned-left
-							</th>
+							<th scope="row" class="level-3-indent">Indent-three, aligned-left</th>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
 							<td><code>right aligned</code></td>
@@ -540,17 +435,15 @@
 			</div>
 		</div>
 	</section>
-	<section class="example" id="row-horizontal-divider">
+	<section class="example" id="row-divider">
 		<h2 class="example__title">Row (Horizontal) Divider</h2>
 		<div class="example__desc">
-			<p>
-				Adding a <code>class="divider"</code> to the table row.
-			</p>
+			<p>Add <code>class="divider"</code> to a table row.</p>
 			<div class="a11y-note">
 				<p class="a11y-note__title">Accessibility requirement</p>
-				<p class="accessibility p">
-					Add a <code>scope="colgroup"</code> whenever you use a <code>colspan="x"</code>.
-				</p>
+				<ul>
+					<li>Add <code>scope="colgroup"</code> whenever you use <code>colspan="x"</code>.</li>
+				</ul>
 			</div>
 		</div>
 		<div class="example__preview">
@@ -585,9 +478,7 @@
 							<td><code>right aligned</code></td>
 						</tr>
 						<tr class="divider">
-							<td colspan="4" scope="colgroup">
-								Divider
-							</td>
+							<td colspan="4" scope="colgroup">Divider</td>
 						</tr>
 						<tr>
 							<th scope="row"><code>left aligned</code></th>
@@ -602,6 +493,9 @@
 	</section>
 	<section class="example" id="row-total">
 		<h2 class="example__title">Row Total</h2>
+		<div class="example__desc">
+			<p>Add <code>class="totals"</code> to a table row.</p>
+		</div>
 		<div class="example__preview">
 			<div class="basic-table">
 				<table class="basic-table full-width">
@@ -637,70 +531,10 @@
 			</div>
 		</div>
 	</section>
-	<section class="example" id="table-columns">
-		<h2 class="example__title">Table Columns</h2>
-		<div class="example__desc">
-			<p><code>    &lt;tbody&gt;...    &lt;/tbody&gt;</code></p>
-			<ul>
-				<li>
-					<div class="prototype-table">
-						<div class="prototype-table-inside">
-							<div class="prototype-table-cell">
-								<div class="prototype-column">head</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column active">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column active">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column active">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column active">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell active">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column active">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">foot</div>
-							</div>
-						</div>
-					</div>
-				</li>
-			</ul>
-		</div>
-	</section>
 	<section class="example" id="column-align">
 		<h2 class="example__title">Column Align</h2>
 		<div class="example__desc">
-			<p>
-				Adding a <code>class="align-left-col-1/2/3/4/5/6/7/8/9/10"</code> to the to the table class (Note, this may not have the desired effect if there are spanned columns).
-			</p>
+			<p>Add <code>class="align-left-col-N"</code> (N from 1 to 10) to the table to left-align that column. This may not work as expected when columns are spanned.</p>
 		</div>
 		<div class="example__preview">
 			<div class="basic-table">
@@ -737,12 +571,10 @@
 			</div>
 		</div>
 	</section>
-	<section class="example" id="column-vertical-divider">
-		<h2 class="example__title">Column (Vertical) divider</h2>
+	<section class="example" id="column-divider">
+		<h2 class="example__title">Column (Vertical) Divider</h2>
 		<div class="example__desc">
-			<p>
-				Adding a <code>class="vertical-divider-after-col-1/2/3/4/5/6/7/8/9/10"</code> to the to the table class (Note, this may not have the desired effect if there are spanned columns).
-			</p>
+			<p>Add <code>class="vertical-divider-after-col-N"</code> (N from 1 to 10) to the table to draw a line after that column. This may not work as expected when columns are spanned.</p>
 		</div>
 		<div class="example__preview">
 			<div class="basic-table">
@@ -795,9 +627,7 @@
 					</tbody>
 					<tfoot>
 						<tr>
-							<td scope="colgroup" colspan="99" class="footnotes">
-								Footnotes: Aligned-left
-							</td>
+							<td scope="colgroup" colspan="99" class="footnotes">Footnotes: Aligned-left</td>
 						</tr>
 					</tfoot>
 				</table>
@@ -807,12 +637,10 @@
 	<section class="example" id="column-hide">
 		<h2 class="example__title">Column Hide</h2>
 		<div class="example__desc">
-			<p>
-				Hiding a column (head, body and foot) can be accomplished by adding a <code>class="hide-col-1/2/3/4/5..."</code> to the table class.
-			</p>
-			<h3 class="example__subhead">Before</h3>
+			<p>Add <code>class="hide-col-N"</code> to the table to hide that column in the head, body and foot. Here columns 2 and 4 are highlighted so you can see which ones are hidden.</p>
 		</div>
 		<div class="example__preview">
+			<h4>Before</h4>
 			<div class="basic-table">
 				<table class="basic-table full-width highlight-col-2 highlight-col-4">
 					<thead>
@@ -839,11 +667,7 @@
 					</tbody>
 				</table>
 			</div>
-		</div>
-		<div class="example__desc">
-			<h3 class="example__subhead">After</h3>
-		</div>
-		<div class="example__preview">
+			<h4>After</h4>
 			<div class="basic-table">
 				<table class="basic-table full-width hide-col-2 hide-col-4 highlight-col-2 highlight-col-4">
 					<thead>
@@ -875,9 +699,7 @@
 	<section class="example" id="column-highlight">
 		<h2 class="example__title">Column Highlight</h2>
 		<div class="example__desc">
-			<p>
-				Highlighting a column can be accomplished by adding a <code>class="highlight-col-1/2/3/4/5..."</code> to the to the table class.
-			</p>
+			<p>Add <code>class="highlight-col-N"</code> to the table to highlight that column.</p>
 		</div>
 		<div class="example__preview">
 			<div class="basic-table">
@@ -908,66 +730,11 @@
 			</div>
 		</div>
 	</section>
-	<section class="example" id="table-foot-notes">
-		<h2 class="example__title">Table Foot Notes</h2>
-		<div class="example__desc">
-			<p><code>&lt;foot&gt;...&lt;/foot&gt;</code></p>
-			<ul>
-				<li>
-					<div class="prototype-table">
-						<div class="prototype-table-inside">
-							<div class="prototype-table-cell">
-								<div class="prototype-column">head</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell active">
-								<div class="prototype-column">foot</div>
-							</div>
-						</div>
-					</div>
-				</li>
-			</ul>
-		</div>
-	</section>
 	<section class="example" id="table-foot">
 		<h2 class="example__title">Table Foot</h2>
+		<div class="example__desc">
+			<p>Footer rows go in <code>&lt;tfoot&gt;...&lt;/tfoot&gt;</code>.</p>
+		</div>
 		<div class="example__preview">
 			<div class="basic-table">
 				<table class="basic-table full-width">
@@ -1001,6 +768,9 @@
 	</section>
 	<section class="example" id="footnotes">
 		<h2 class="example__title">Footnotes</h2>
+		<div class="example__desc">
+			<p>Put footnotes in a <code>&lt;ul class="footnotes"&gt;</code> inside a <code>&lt;tfoot&gt;</code> cell that spans every column.</p>
+		</div>
 		<div class="example__preview">
 			<div class="basic-table">
 				<table class="basic-table full-width">
@@ -1041,114 +811,7 @@
 		</div>
 	</section>
 	<section class="example" id="multiple-tables">
-		<h2 class="example__title">Multiple Tables</h2>
-		<div class="example__preview">
-			<ul>
-				<li>
-					<div class="prototype-table">
-						<div class="prototype-table-inside">
-							<div class="prototype-table-cell">
-								<div class="prototype-column">head</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">foot</div>
-							</div>
-						</div>
-					</div>
-				</li>
-				<li>
-					<div class="prototype-table">
-						<div class="prototype-table-inside">
-							<div class="prototype-table-cell">
-								<div class="prototype-column">head</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">1</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">2</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">3</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">4</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">5</div>
-							</div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">6</div>
-							</div>
-							<div class="flex-break"></div>
-							<div class="prototype-table-cell">
-								<div class="prototype-column">foot</div>
-							</div>
-						</div>
-					</div>
-				</li>
-			</ul>
-		</div>
-	</section>
-	<section class="example" id="stacked">
-		<h2 class="example__title">Stacked</h2>
+		<h2 class="example__title">Multiple Tables Stacked</h2>
 		<div class="example__preview">
 			<div class="basic-table">
 				<table class="basic-table full-width">
@@ -1167,7 +830,6 @@
 						</tr>
 					</tbody>
 				</table>
-
 				<table class="basic-table full-width">
 					<caption>Table Two</caption>
 					<thead>
@@ -1184,7 +846,6 @@
 						</tr>
 					</tbody>
 				</table>
-
 				<table class="basic-table full-width">
 					<caption>Table Three</caption>
 					<thead>
@@ -1198,131 +859,6 @@
 						</tr>
 						<tr>
 							<td>...</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</section>
-	<section class="example" id="custom-tables">
-		<h2 class="example__title">Custom Tables</h2>
-		<div class="example__preview">
-			<div class="basic-table">
-				<table class="basic-table schedule full-width align-left-col-2 align-left-col-3 align-left-col-4 align-left-col-5">
-					<thead>
-						<tr>
-							<th scope="col">Data for the week ending</th>
-							<th scope="col">Alternate Release Date</th>
-							<th scope="col">Release Day</th>
-							<th scope="col">Release Time</th>
-							<th scope="col">Holiday</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr class="past-holiday">
-							<th scope="row">December 28, 2018</th>
-							<td>January 4, 2019</td>
-							<td>Friday</td>
-							<td>11:00 a.m.</td>
-							<td>New Year's</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">January 18, 2019</th>
-							<td>January 24, 2019</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>Martin Luther King Jr.</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">February 15, 2019</th>
-							<td>February 21, 2019</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>President's</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">May 24, 2019</th>
-							<td>May 30, 2019</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>Memorial</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">August 30, 2019</th>
-							<td>September 5, 2019</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>Labor</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">October 11, 2019</th>
-							<td>October 17, 2019</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>Columbus</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">November 8, 2019</th>
-							<td>November 14, 2019</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>Veterans</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">December 20, 2019</th>
-							<td>December 27, 2019</td>
-							<td>Friday</td>
-							<td>11:00 a.m.</td>
-							<td>Christmas</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">December 27, 2019</th>
-							<td>January 3, 2020</td>
-							<td>Friday</td>
-							<td>11:00 a.m.</td>
-							<td>New Year's</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">January 17, 2020</th>
-							<td>January 23, 2020</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>Martin Luther King Jr.</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">February 14, 2020</th>
-							<td>February 20, 2020</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>President's</td>
-						</tr>
-						<tr class="past-holiday">
-							<th scope="row">May 22, 2020</th>
-							<td>May 28, 2020</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>Memorial</td>
-						</tr>
-						<tr>
-							<th scope="row">September 4, 2020</th>
-							<td>September 10, 2020</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>Labor</td>
-						</tr>
-						<tr>
-							<th scope="row">October 9, 2020</th>
-							<td>October 15, 2020</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>Columbus</td>
-						</tr>
-						<tr>
-							<th scope="row">November 6, 2020</th>
-							<td>November 12, 2020</td>
-							<td>Thursday</td>
-							<td>11:00 a.m.</td>
-							<td>Veterans</td>
 						</tr>
 					</tbody>
 				</table>
